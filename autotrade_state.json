@@ -8,8 +8,8 @@
   "start_equity": 1612.9,
   "stopped": false
  },
- "open_positions": 0,
- "open_risk_aed": 0,
+ "open_positions": 1,
+ "open_risk_aed": 29.23,
  "risk_usd": 8.168822328114365,
  "trades": {
   "BRENT|2026-11-27|1:00 pm|SELL|Rule B \u00b7 day after US holiday": {
@@ -424,6 +424,26 @@
    "side": "BUY",
    "state": "closed",
    "stop": 158.667
+  },
+  "USDJPY|2026-11-30|3:05 am|BUY|WGAP (weekend-gap fade)": {
+   "desk_price": 159.445,
+   "market": "USDJPY",
+   "opened_at": "Mon 30 Nov 3:06 AM",
+   "overnight": false,
+   "part": {
+    "id": "00000000-774e-2537-0495-7fc60004511e",
+    "level": 159.461,
+    "open": true,
+    "size": 2700.0,
+    "tp": 159.711
+   },
+   "part_x": 1.0,
+   "px_adj": 0.0,
+   "risk_aed": 29.23,
+   "risk_usd": 8.17,
+   "side": "BUY",
+   "state": "open",
+   "stop": 158.975
   }
  },
  "untracked_seen": {}
