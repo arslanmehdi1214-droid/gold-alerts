@@ -1,19 +1,5 @@
 [
  {
-  "action": "close rest",
-  "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (desk: eod) {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 21:00, 23:00",
-  "market": "US100",
-  "ok": false,
-  "t": "Fri 27 Nov 1:27 AM"
- },
- {
-  "action": "close rest",
-  "detail": "GOLD|2026-11-26|2:17 pm|SELL|G14 sq2husd (watchdog: past day-end 10:50 PM broker) {\"errorCode\":\"Rejected. GOLD is currently closed. Timetable in place: UTC; Mon - 21:59, 23:00 -; Tue - 21:59, 23:00 -; Wed - 21:59, 23:00 -; Thu - 19:30, 23:00 ",
-  "market": "GOLD",
-  "ok": false,
-  "t": "Fri 27 Nov 1:27 AM"
- },
- {
   "action": "close part",
   "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (watchdog: past day-end 11:00 PM broker) {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 21:00, 23:00",
   "market": "US100",
@@ -2798,5 +2784,19 @@
   "market": "US500",
   "ok": true,
   "t": "Mon 30 Nov 6:41 PM"
+ },
+ {
+  "action": "OPEN BUY part",
+  "detail": "US100|2026-11-30|10:19 pm|BUY|US+10 L1 daily trend EMA20>50: first touch of EMA20 from 1am -> break size 0.005 at 27184.5 stop 26795.6 target 27384.6 | trade risk 28.71 AED",
+  "market": "US100",
+  "ok": true,
+  "t": "Mon 30 Nov 10:20 PM"
+ },
+ {
+  "action": "OPEN BUY rest",
+  "detail": "US100|2026-11-30|10:19 pm|BUY|US+10 L1 daily trend EMA20>50: first touch of EMA20 from 1am -> break size 0.015 at 27184.7 stop 26795.6 | trade risk 28.71 AED",
+  "market": "US100",
+  "ok": true,
+  "t": "Mon 30 Nov 10:20 PM"
  }
 ]

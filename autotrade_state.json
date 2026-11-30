@@ -1,15 +1,15 @@
 {
- "balance": 1619.54,
+ "balance": 1618.19,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-11-30",
-  "pl": 29.84,
+  "pl": 27.14,
   "start_balance": 1612.9,
   "start_equity": 1612.9,
   "stopped": false
  },
- "open_positions": 5,
- "open_risk_aed": 86.56,
+ "open_positions": 7,
+ "open_risk_aed": 115.27,
  "risk_usd": 8.168822328114365,
  "trades": {
   "BRENT|2026-11-27|1:00 pm|SELL|Rule B \u00b7 day after US holiday": {
@@ -364,6 +364,33 @@
    "side": "BUY",
    "state": "closed",
    "stop": 26188.8
+  },
+  "US100|2026-11-30|10:19 pm|BUY|US+10 L1 daily trend EMA20>50: first touch of EMA20 from 1am -> break": {
+   "desk_price": 27186.5,
+   "market": "US100",
+   "opened_at": "Mon 30 Nov 10:20 PM",
+   "overnight": false,
+   "part": {
+    "id": "00000000-7795-8fad-0495-7fc60004511e",
+    "level": 27184.5,
+    "open": true,
+    "size": 0.005,
+    "tp": 27384.6
+   },
+   "part_x": 0.25,
+   "px_adj": 0.0,
+   "rest": {
+    "id": "00000000-7795-8fc0-0495-7fc60004511e",
+    "level": 27184.7,
+    "open": true,
+    "size": 0.015,
+    "tp": null
+   },
+   "risk_aed": 28.71,
+   "risk_usd": 8.17,
+   "side": "BUY",
+   "state": "open",
+   "stop": 26795.6
   },
   "US100|2026-11-30|3:06 pm|BUY|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am": {
    "desk_price": 27000.0,
