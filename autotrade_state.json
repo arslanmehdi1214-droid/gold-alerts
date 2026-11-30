@@ -1,15 +1,15 @@
 {
- "balance": 1606.92,
+ "balance": 1600.18,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-11-30",
-  "pl": -0.76,
+  "pl": -14.24,
   "start_balance": 1612.9,
   "start_equity": 1612.9,
   "stopped": false
  },
- "open_positions": 5,
- "open_risk_aed": 57.42,
+ "open_positions": 2,
+ "open_risk_aed": 29.07,
  "risk_usd": 8.168822328114365,
  "trades": {
   "BRENT|2026-11-27|1:00 pm|SELL|Rule B \u00b7 day after US holiday": {
@@ -280,26 +280,48 @@
    "opened_at": "Mon 30 Nov 10:20 PM",
    "overnight": false,
    "part": {
+    "closed_by": "desk: eod",
     "id": "00000000-7795-8fad-0495-7fc60004511e",
     "level": 27184.5,
-    "open": true,
+    "open": false,
     "size": 0.005,
     "tp": 27384.6
    },
    "part_x": 0.25,
    "px_adj": 0.0,
    "rest": {
+    "closed_by": "desk: eod",
     "id": "00000000-7795-8fc0-0495-7fc60004511e",
     "level": 27184.7,
-    "open": true,
+    "open": false,
     "size": 0.015,
     "tp": null
    },
    "risk_aed": 28.71,
    "risk_usd": 8.17,
    "side": "BUY",
-   "state": "open",
+   "state": "closed",
    "stop": 26795.6
+  },
+  "US100|2026-11-30|12:59 am|BUY|N754": {
+   "desk_price": 27043.0,
+   "market": "US100",
+   "opened_at": "Tue 1 Dec 1:00 AM",
+   "overnight": true,
+   "part": {
+    "id": "00000000-7796-e607-0495-7fc60004511e",
+    "level": 27005.6,
+    "open": true,
+    "size": 0.022,
+    "tp": 27365.4
+   },
+   "part_x": 1.0,
+   "px_adj": 0.0,
+   "risk_aed": 29.07,
+   "risk_usd": 8.17,
+   "side": "BUY",
+   "state": "open",
+   "stop": 26683.2
   },
   "US100|2026-11-30|3:06 pm|BUY|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am": {
    "desk_price": 27000.0,
@@ -307,25 +329,27 @@
    "opened_at": "Mon 30 Nov 3:07 PM",
    "overnight": false,
    "part": {
+    "closed_by": "desk: eod",
     "id": "00000000-7753-e3cb-0495-7fc60004511e",
     "level": 27009.5,
-    "open": true,
+    "open": false,
     "size": 0.005,
     "tp": 27198.1
    },
    "part_x": 0.25,
    "px_adj": 0.0,
    "rest": {
+    "closed_by": "desk: eod",
     "id": "00000000-7753-e3da-0495-7fc60004511e",
     "level": 27009.4,
-    "open": true,
+    "open": false,
     "size": 0.015,
     "tp": null
    },
    "risk_aed": 28.71,
    "risk_usd": 8.17,
    "side": "BUY",
-   "state": "open",
+   "state": "closed",
    "stop": 26609.1
   },
   "US500|2026-11-27|6:40 pm|SELL|S&P 9:40 am New York opening move": {
