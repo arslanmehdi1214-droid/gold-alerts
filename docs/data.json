@@ -1566,8 +1566,8 @@
     "days": "\u2014",
     "perday": "\u2014",
     "win": "\u2014",
-    "pnl": "$465,836 net",
-    "source": "MT4 backtest v2.22 (DT223_GOLD_N4N11GATE.set, Gold chat agreed-best), his run 2 Jan 2018\u201330 Oct 2026: net $465,836.05, profit factor 1.31, max drawdown 4.57%, 3,643 trades. Days-green and win figures not given for this run. Card v2.24 adds volume sizing (MT4 passed, run numbers not given)"
+    "pnl": "$478,200 net",
+    "source": "MT4 backtest v2.32 (DT236_GOLD_BANKWINS: ML confidence gate + volume sizing, correct v2.32 build), his run 2 Jan 2017\u201330 Oct 2026: net $478,199.62 (was $465,836.05 on v2.22), profit factor 1.39 (was 1.31), max drawdown 2.53% (was 4.57%), 3,202 trades. Days-green and win figures not given for this run."
    },
    "journal": {
     "since": "03 Oct 2026",
@@ -2974,8 +2974,8 @@
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "buy",
    "message": "PAPER SELL day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close.",
-   "price": 159.599,
-   "change_pips": 15.4,
+   "price": 159.608,
+   "change_pips": 16.3,
    "atr_pips": 78.3,
    "entries": [
     {
@@ -4404,6 +4404,13 @@
      159.582,
      159.609,
      159.568
+    ],
+    [
+     "6:40 pm",
+     159.608,
+     159.598,
+     159.609,
+     159.586
     ]
    ],
    "journal": {
@@ -7075,8 +7082,8 @@
    "net_label": "Net $ per barrel (v1.18)",
    "state": "sell",
    "message": "PAPER SELL day \u2014 later signals today are SELL only. Supply day: hold the whole sell (no part-close), the stop stays where it is; everything closes at 11:00 pm Dubai. No new trades after 5:30 pm (one late first trade allowed).",
-   "price": 83.685,
-   "change": 0.82,
+   "price": 83.695,
+   "change": 0.83,
    "entries": [
     {
      "time": "12:13 pm",
@@ -8439,6 +8446,13 @@
      84.13,
      84.19,
      83.55
+    ],
+    [
+     "6:40 pm",
+     83.69,
+     83.68,
+     83.69,
+     83.59
     ]
    ],
    "journal": {
@@ -10042,7 +10056,7 @@
    ],
    "feed_error": false,
    "epic": "OIL_CRUDE",
-   "live_spread": 0.045,
+   "live_spread": 0.04,
    "history_note": "history to 2026-11-29 (60 days)"
   },
   "US500": {
@@ -10073,11 +10087,37 @@
    "what_note": "Tracks whether live S&P signals do as well as the v1.12 MT4 test (500109 + Night V3 + Night V4 + Night V5 + Night V6 + Night V7). Decision after about 3 months.",
    "cost_note": "Results are index points per trade after 0.8 points of cost (Capital.com spread + slippage).",
    "net_label": "Net points (v1.12 rules)",
-   "state": "waiting",
-   "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). No night trade today (not a high-fear night, no gold+WTI shock, no weak-close + volume spike, no dollar-weak + breadth-narrow, no dollar-basket-weak + Europe-shock, no materials-weak + communications-rally, no credit-de-risking + industrials-weak, no duration-curve-steepening + tech-weak, no bank-loan-weak + E-mini COT net-long, no DJIA-COT-bullish-fast + crypto-risk-off, no MSCI-EM-COT-extreme-long + communications-weak, no Brazilian-Real-COT-bullish-fast + UST-2yr-COT-falling-fast, no UST5yr-COT-falling-fast + credit-de-risking, no Micro-Bitcoin-COT-slow + nat-gas-vs-WTI-divergence, no Ultra-T-Bond-COT-extreme-long + MSCI-EM-COT-extreme-long, no ES-asset-manager-COT-fast-bullish + staples-weak, no VIX-other-reportables-COT-fast-long-vol + CHF-COT-fast-bearish, no UST2yr-retail-COT-falling-fast + MSCI-EM-COT-falling-fast, no Utilities-retail-COT-falling-fast + transports-weak, no Sugar-COT-net-long + financials-weak, no Feeder-Cattle-COT-rising-fast + credit-de-risking, no VIX-Legacy-commercial-COT-fast-long-vol + Dollar-Index-COT-fast-bullish, no EURJPY-Legacy-noncommercial-COT-falling-fast + Bitcoin-rising-fast, no jobless-claims-falling-flat + EURJPY-Legacy-noncommercial-COT-falling-fast, no VVIX-vol-of-vol-falling-flat + defense-aerospace-vs-market-falling, no SPY-RSP-mega-cap-concentration-rising-fast + EURJPY-Legacy-noncommercial-COT-falling-fast, no TLT-SPY-flight-to-safety-rising-fast + AUD-Other-Reportables-COT-falling-fast, no XLE-SPY-energy-underperforming + CAD-leveraged-money-COT-falling-fast, no IWM-SPY-small-cap-breadth-weak + 3mo-T-bill-yield-falling-fast, no MTUM-SPY-momentum-running-hot + MXN-Other-Reportables-COT-falling-fast).",
-   "price": 7326.7,
-   "change": 21.7,
-   "entries": [],
+   "state": "sell",
+   "message": "PAPER SELL day: 1 trade today (1 running). Only SELL signals count today (max 3; no 2nd/3rd trade from 11:00 am New York or once the day is up half a stop). Each trade keeps its stop, no half-close; everything closes at 12:30 am Dubai (3:30 pm New York). No night trade today (not a high-fear night, no gold+WTI shock, no weak-close + volume spike, no dollar-weak + breadth-narrow, no dollar-basket-weak + Europe-shock, no materials-weak + communications-rally, no credit-de-risking + industrials-weak, no duration-curve-steepening + tech-weak, no bank-loan-weak + E-mini COT net-long, no DJIA-COT-bullish-fast + crypto-risk-off, no MSCI-EM-COT-extreme-long + communications-weak, no Brazilian-Real-COT-bullish-fast + UST-2yr-COT-falling-fast, no UST5yr-COT-falling-fast + credit-de-risking, no Micro-Bitcoin-COT-slow + nat-gas-vs-WTI-divergence, no Ultra-T-Bond-COT-extreme-long + MSCI-EM-COT-extreme-long, no ES-asset-manager-COT-fast-bullish + staples-weak, no VIX-other-reportables-COT-fast-long-vol + CHF-COT-fast-bearish, no UST2yr-retail-COT-falling-fast + MSCI-EM-COT-falling-fast, no Utilities-retail-COT-falling-fast + transports-weak, no Sugar-COT-net-long + financials-weak, no Feeder-Cattle-COT-rising-fast + credit-de-risking, no VIX-Legacy-commercial-COT-fast-long-vol + Dollar-Index-COT-fast-bullish, no EURJPY-Legacy-noncommercial-COT-falling-fast + Bitcoin-rising-fast, no jobless-claims-falling-flat + EURJPY-Legacy-noncommercial-COT-falling-fast, no VVIX-vol-of-vol-falling-flat + defense-aerospace-vs-market-falling, no SPY-RSP-mega-cap-concentration-rising-fast + EURJPY-Legacy-noncommercial-COT-falling-fast, no TLT-SPY-flight-to-safety-rising-fast + AUD-Other-Reportables-COT-falling-fast, no XLE-SPY-energy-underperforming + CAD-leveraged-money-COT-falling-fast, no IWM-SPY-small-cap-breadth-weak + 3mo-T-bill-yield-falling-fast, no MTUM-SPY-momentum-running-hot + MXN-Other-Reportables-COT-falling-fast).",
+   "price": 7334.1,
+   "change": 29.1,
+   "entries": [
+    {
+     "time": "6:40 pm",
+     "side": "SELL",
+     "name": "S&P yesterday high swept (2pm scan), back inside -> reverse",
+     "src": "S&P",
+     "leg": 1,
+     "night": false,
+     "price": 7327.0,
+     "entry": 7327.0,
+     "stop": 7457.5,
+     "stop0": 7457.5,
+     "stop_pts": 130.5,
+     "half_px": null,
+     "half": false,
+     "size": "full",
+     "status": "open",
+     "exit": null,
+     "exit_time": null,
+     "res": null,
+     "res_sized": null,
+     "r": null,
+     "r_sized": null,
+     "live": -7.9,
+     "spread": 0.8
+    }
+   ],
    "spark": [
     [
      "3:00 am",
@@ -11394,14 +11434,21 @@
      7335.7,
      7346.7,
      7323.6
+    ],
+    [
+     "6:40 pm",
+     7334.1,
+     7327.0,
+     7334.9,
+     7327.0
     ]
    ],
    "journal": {
     "since": "26 Nov 2026",
     "weekdays": 3,
-    "trades": 1,
-    "days": 33.3,
-    "perday": 0.33,
+    "trades": 2,
+    "days": 66.7,
+    "perday": 0.67,
     "closed": 1,
     "win": 0.0,
     "pf": 0.0,
@@ -11415,7 +11462,17 @@
      "picks_seen": {
       "2026-11-30 13:06:00|1": "2026-11-30 13:07:11.424488"
      },
-     "legs_frozen": [],
+     "legs_frozen": [
+      {
+       "t": "2026-11-30 16:40:00",
+       "dir": -1,
+       "src": 1,
+       "name": "S&P yesterday high swept (2pm scan), back inside -> reverse",
+       "leg": 1,
+       "entry": 7327.0,
+       "sd": 130.5
+      }
+     ],
      "stress": false,
      "v3": false,
      "v4": false,
@@ -11443,8 +11500,34 @@
      "date": "2026-11-30",
      "rules": "v1.27",
      "label": "Mon 30 Nov",
-     "side": null,
-     "trades": [],
+     "side": "SELL",
+     "trades": [
+      {
+       "time": "6:40 pm",
+       "side": "SELL",
+       "name": "S&P yesterday high swept (2pm scan), back inside -> reverse",
+       "src": "S&P",
+       "leg": 1,
+       "night": false,
+       "price": 7327.0,
+       "entry": 7327.0,
+       "stop": 7457.5,
+       "stop0": 7457.5,
+       "stop_pts": 130.5,
+       "half_px": null,
+       "half": false,
+       "size": "full",
+       "status": "open",
+       "exit": null,
+       "exit_time": null,
+       "res": null,
+       "res_sized": null,
+       "r": null,
+       "r_sized": null,
+       "live": -7.9,
+       "spread": 0.8
+      }
+     ],
      "final": false
     },
     {
@@ -14056,8 +14139,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "buy",
    "message": "1 paper trade today (1 running). Each closes 25% (buys) / 15% (sells) at its part level, then the stop goes to the entry and trails 0.45 x range behind the best price; everything closes at the 1:00 am Dubai close. At most 2 trades a day.",
-   "price": 26959.9,
-   "change": 146.3,
+   "price": 26994.1,
+   "change": 180.5,
    "entries": [
     {
      "time": "3:06 pm",
@@ -14082,7 +14165,7 @@
      "res_sized": null,
      "r": null,
      "r_sized": null,
-     "live": -41.9,
+     "live": -7.7,
      "rwf": null,
      "spread": 1.8,
      "spread_live": 1.8
@@ -15404,6 +15487,13 @@
      26980.0,
      27052.4,
      26940.1
+    ],
+    [
+     "6:40 pm",
+     26994.1,
+     26960.6,
+     27004.1,
+     26950.1
     ]
    ],
    "journal": {
@@ -15451,7 +15541,7 @@
        "res_sized": null,
        "r": null,
        "r_sized": null,
-       "live": -41.9,
+       "live": -7.7,
        "rwf": null,
        "spread": 1.8,
        "spread_live": 1.8
@@ -16931,8 +17021,8 @@
    "regime": 0.404,
    "gap": -0.244,
    "message": "PAPER SELL at 1.30732 (12:00 pm Dubai). Stop 1.30682, no target - it closes at 1:45 am Dubai. Stop now locked at 1.30682 (entry + 5 pips) since 5:01 pm Dubai. (Side set by the v1.09 AUD rule: Australian-dollar hedge funds made a big 1-week move - on calm days we follow them.)",
-   "price": 1.30287,
-   "change": -0.00805,
+   "price": 1.30295,
+   "change": -0.00797,
    "entries": [
     {
      "time": "12:00 pm",
@@ -16958,7 +17048,7 @@
      "res": null,
      "res_sized": null,
      "r": null,
-     "live": 43.0,
+     "live": 42.2,
      "spread": 1.5,
      "next": "Hold \u00b7 stop MOVED to 1.30682 (entry + 5 pips, locked) \u00b7 no target \u00b7 closes at 1:45 am Dubai"
     }
@@ -18363,6 +18453,13 @@
      1.30308,
      1.3032,
      1.30277
+    ],
+    [
+     "6:40 pm",
+     1.30295,
+     1.30289,
+     1.30323,
+     1.30289
     ]
    ],
    "journal": {
@@ -18411,7 +18508,7 @@
        "res": null,
        "res_sized": null,
        "r": null,
-       "live": 43.0,
+       "live": 42.2,
        "spread": 1.5,
        "next": "Hold \u00b7 stop MOVED to 1.30682 (entry + 5 pips, locked) \u00b7 no target \u00b7 closes at 1:45 am Dubai"
       }
@@ -19936,25 +20033,25 @@
    "live": false,
    "paper": true,
    "status": "Paper",
-   "version": "v1.15 + watch v1.13W",
+   "version": "v1.16 + watch v1.13W",
    "live_rules": "v1.15",
    "unit": "usd",
    "dp": 2,
    "stats": {
     "direction": "\u2014",
-    "days": "~47% of days (~2.35/week)",
-    "perday": "0.80",
-    "win": "55% closed in profit",
-    "pf": "1.65",
-    "net": "+$143,597 at 0.30 lot (equity max drawdown $12,228 = 1.16%) - v1.15 full EA",
-    "source": "MT4 BRENT_WED_HOL v1.15 (BRENT_WED_HOL_v115.mq4 md5 0149f41e75298717227385d9a9cf389c), his run 27 Nov 2026, 2018-01-02..2026-10-30, spread 8 ($0.08/bbl), 0.30 lot: 1,832 trades, net +$143,597, PF 1.65, max equity DD $12,228 (1.16%), 55.1% closed in profit. Closed-trade basis, same method for both: v1.10 net $78,669 / DD $8,696 = 9.05; v1.15 $143,597 / $8,933 = 16.08 (+78%); 2018-21 $16,239 -> $37,203, 2022-26 $62,430 -> $106,394. Trade days/week 2.58 (v1.10) -> 2.35 (v1.15: the mid-range skip removes some days)."
+    "days": "~47% of days (~2.35/week, v1.15 basis)",
+    "perday": "\u2014",
+    "win": "\u2014",
+    "pf": "\u2014",
+    "net": "+$147,255 at 0.30 lot, net/DD 16.69 - v1.16 full EA (MT4, his run 30 Nov 2026)",
+    "source": "MT4 BRENT_WED_HOL v1.16 (BRENT_WED_HOL_v116.mq4 md5 2ea1ae63ad304d7acd3df1271e84085c), his run 30 Nov 2026, 2018-01-02..2026-10-30, 0.30 lot: net +$147,255, net/DD 16.69 (v1.15 was +$143,597 = 16.08; v1.10 +$78,669 = 9.05). U9 alone (Monday gap fade): 82 trades, +$8,873 (2018-21 +$2,190, 2022-26 +$6,683). The v1.15 run detail (1,832 trades, PF 1.65, equity DD $12,228 = 1.16%, 55.1% closed in profit) is in the v1.15 panel; the v1.16 run's own PF / drawdown were not given."
    },
    "pass_bar": {
     "pf": 1.1,
     "months": 3
    },
-   "day_note": "STOP 1.0 x 20-day average daily range, no target (rule C: 2.0x) \u00b7 exit 21:30 broker (Dubai: see the trade times) if not stopped first \u00b7 rules can fire together the same day (separate trades, same stop/exit) - an opposite signal closes an already-open trade and is itself skipped: A) Wednesday - 10:00\u219214:00 move > 0.5x its own 60-day spread, trade that direction at 14:00 \u00b7 B) SELL 11:00 the first trading day after a US federal holiday \u00b7 C) 20-day range break - price inside the range at 09:00, first 1-min close beyond it 09:00-19:00, follow (stop 2.0x) \u00b7 D) BUY 11:00 on a UK bank holiday the market trades, SELL 11:00 the next trading day \u00b7 E) SELL 10:00 the 2nd trading day after a UK bank holiday \u00b7 F) BUY 19:00 the trading day before a US federal or UK bank holiday \u00b7 K+) NEW 9 Nov 2026, thin before 2026 - overextension fade: price 0.8x the 20-day range away from its own 09:00 or 10:00 broker price (first touch, before 18:00) -> fade back, stop 2.0x the range, exit 19:00 broker. Independent of A-F - its own position, never conflict-closed, skipped on Wednesday/calendar days or if rule C already opened today \u00b7 AW) NEW 9 Nov 2026, 2022-heavy - Wednesday re-entry: only on rule A's own signal days; if price closes back through the 14:00 price within 30 min AGAINST rule A's direction -> a 2nd trade IN rule A's direction, stop 2.0x the range, exit 21:30 broker \u00b7 K2) NEW 9 Nov 2026, 2022-heavy - K+ add-on at HALF size: only after a K+ trade; if price runs a further 0.5x the range beyond K+'s own trigger price in the same direction as the original stretch -> a 2nd fade, same direction as K+, HALF the normal size, stop 2.0x the range, exit 21:30 broker (not K+'s own 19:00). AW and K2 are each independent of A-F/K+/each other - own position, never conflict-closed, skipped on calendar days (K2 also skips on Wednesday or if rule C already traded today) \u00b7 WATCH W1-W5) NEW 19 Nov 2026 (W5 added 21 Nov), DEMO / FORWARD TEST ONLY, own positions, never conflict-closed, no target (close 21:30 broker): W1 BUY 15:00 on the 4th-last trading day of the month (no stop in the test; the demo order carries a far 2.0x safety stop) \u00b7 W2 SELL 15:00 on the first trading day of the month (stop 2.0x) \u00b7 W3 SELL 11:00 on a Germany/France-only holiday (stop 1.0x) \u00b7 W4 follow the first daily 21:29 close beyond the last 150 closes, entry 03:20 broker (stop 1.0x) \u00b7 W5 BUY 10:00 the day before Brent options expiry (stop 1.0x) \u00b7 v1.15 UPGRADES (his push 27 Nov 2026, trading from Mon 30 Nov 2026; MT4 net/DD 16.08 vs 9.05) - each add-on is its own position, never conflict-closed, stop 1.0x, exit 21:30 broker: A16) rule A traded + the 10:00\u219216:00 move still has its sign \u2192 2nd trade in A's direction at 16:00 \u00b7 B12) rule B's sell is in profit at 12:00 \u2192 2nd SELL \u00b7 C14) rule C opened before 14:00 and is in profit at 14:00 \u2192 2nd trade in its direction \u00b7 A12K) Wednesday: 10:00\u219212:00 move > 0.5x its own 60-day spread \u2192 trade it at 12:00, kept only if rule A fires the same way at 14:00, else closed at 14:00 \u00b7 D) UK-holiday BUY at 2x size, as a limit 0.05x the range under the 11:00 price (market at 11:30 if not filled) \u00b7 E) the 2nd-day-after-UK-holiday SELL at 2x size when the 09:59 price is at/above the 03:00 close \u00b7 MID-RANGE SKIP) yesterday's close in the middle third (33-67%) of its past-250-day range \u2192 rule A, AW, A16 and A12K sit out that Wednesday",
-   "what_note": "Tracks whether live Brent signals do as well as the v1.05 MT4 test (this build's own v1.06 B/D/C/conflict-close deltas were only MT4-tested bundled with the dropped rule G, never alone - see the backtest note). v1.07a (9 Nov 2026) added rule K+ on top, unchanged A-F; K+ has its own isolated MT4 proof - new and thin before 2026, see the K+ panel. v1.10 (9 Nov 2026) adds rules AW + K2 on top of THAT, A-F and K+ themselves unchanged - their own isolated MT4 proof is new and 2022-heavy, see the AW+K2 panel (v1.10 technically misses the strict $10,000 max-drawdown cap by $241 but wins on the equal-drawdown rule - his go-ahead 9 Nov 2026). Copied to the Capital.com DEMO account by the auto-trader, same as Gold/USDJPY/Oil/Nasdaq/S&P500/GBPUSD (his 6 Nov go-ahead, reversing his earlier same-day \"signals only\" instruction); up to 3 Brent positions can be open at once (e.g. A-F + K+ + K2, or A + C + AW) - autotrade.py's own per-trade keying already supports it, no autotrade.py change needed. v1.12W (19 Nov 2026) adds four WATCH rules W1-W4 on top, DEMO forward test only, live v1.10 rules unchanged - own journal, see the watch panel; v1.13W (21 Nov 2026) adds a fifth watch rule W5 (day before Brent options expiry, BUY), same demo-only treatment. v1.15 (27 Nov 2026, live from Mon 30 Nov) stacks eight upgrades on the live rules - A16, B12, C14, A12K add-ons, UK-holiday BUY at 2x with a limit entry, E at 2x on rallies and the mid-range skip - his MT4 run: net +$143,597 vs +$78,669 for v1.10, net/DD 16.08 vs 9.05, both eras up; it trades on slightly fewer days (2.35 vs 2.58 a week). Decision after about 3 months.",
+   "day_note": "STOP 1.0 x 20-day average daily range, no target (rule C: 2.0x) \u00b7 exit 21:30 broker (Dubai: see the trade times) if not stopped first \u00b7 rules can fire together the same day (separate trades, same stop/exit) - an opposite signal closes an already-open trade and is itself skipped: A) Wednesday - 10:00\u219214:00 move > 0.5x its own 60-day spread, trade that direction at 14:00 \u00b7 B) SELL 11:00 the first trading day after a US federal holiday \u00b7 C) 20-day range break - price inside the range at 09:00, first 1-min close beyond it 09:00-19:00, follow (stop 2.0x) \u00b7 D) BUY 11:00 on a UK bank holiday the market trades, SELL 11:00 the next trading day \u00b7 E) SELL 10:00 the 2nd trading day after a UK bank holiday \u00b7 F) BUY 19:00 the trading day before a US federal or UK bank holiday \u00b7 K+) NEW 9 Nov 2026, thin before 2026 - overextension fade: price 0.8x the 20-day range away from its own 09:00 or 10:00 broker price (first touch, before 18:00) -> fade back, stop 2.0x the range, exit 19:00 broker. Independent of A-F - its own position, never conflict-closed, skipped on Wednesday/calendar days or if rule C already opened today \u00b7 AW) NEW 9 Nov 2026, 2022-heavy - Wednesday re-entry: only on rule A's own signal days; if price closes back through the 14:00 price within 30 min AGAINST rule A's direction -> a 2nd trade IN rule A's direction, stop 2.0x the range, exit 21:30 broker \u00b7 K2) NEW 9 Nov 2026, 2022-heavy - K+ add-on at HALF size: only after a K+ trade; if price runs a further 0.5x the range beyond K+'s own trigger price in the same direction as the original stretch -> a 2nd fade, same direction as K+, HALF the normal size, stop 2.0x the range, exit 21:30 broker (not K+'s own 19:00). AW and K2 are each independent of A-F/K+/each other - own position, never conflict-closed, skipped on calendar days (K2 also skips on Wednesday or if rule C already traded today) \u00b7 WATCH W1-W5) NEW 19 Nov 2026 (W5 added 21 Nov), DEMO / FORWARD TEST ONLY, own positions, never conflict-closed, no target (close 21:30 broker): W1 BUY 15:00 on the 4th-last trading day of the month (no stop in the test; the demo order carries a far 2.0x safety stop) \u00b7 W2 SELL 15:00 on the first trading day of the month (stop 2.0x) \u00b7 W3 SELL 11:00 on a Germany/France-only holiday (stop 1.0x) \u00b7 W4 follow the first daily 21:29 close beyond the last 150 closes, entry 03:20 broker (stop 1.0x) \u00b7 W5 BUY 10:00 the day before Brent options expiry (stop 1.0x) \u00b7 v1.15 UPGRADES (his push 27 Nov 2026, trading from Mon 30 Nov 2026; MT4 net/DD 16.08 vs 9.05) - each add-on is its own position, never conflict-closed, stop 1.0x, exit 21:30 broker: A16) rule A traded + the 10:00\u219216:00 move still has its sign \u2192 2nd trade in A's direction at 16:00 \u00b7 B12) rule B's sell is in profit at 12:00 \u2192 2nd SELL \u00b7 C14) rule C opened before 14:00 and is in profit at 14:00 \u2192 2nd trade in its direction \u00b7 A12K) Wednesday: 10:00\u219212:00 move > 0.5x its own 60-day spread \u2192 trade it at 12:00, kept only if rule A fires the same way at 14:00, else closed at 14:00 \u00b7 D) UK-holiday BUY at 2x size, as a limit 0.05x the range under the 11:00 price (market at 11:30 if not filled) \u00b7 E) the 2nd-day-after-UK-holiday SELL at 2x size when the 09:59 price is at/above the 03:00 close \u00b7 MID-RANGE SKIP) yesterday's close in the middle third (33-67%) of its past-250-day range \u2192 rule A, AW, A16 and A12K sit out that Wednesday \u00b7 v1.16 U9 MGAP) his push 30 Nov 2026, trading from Mon 7 Dec 2026 - Monday weekend-gap fade: gap = the 09:59 broker price minus the previous trading day's 21:29 close; if bigger than 0.5x the 20-day range -> trade AGAINST the gap at 10:00 broker (SELL if up, BUY if down), stop 2.0x, exit 21:30 broker; own position, never conflict-closed",
+   "what_note": "Tracks whether live Brent signals do as well as the v1.05 MT4 test (this build's own v1.06 B/D/C/conflict-close deltas were only MT4-tested bundled with the dropped rule G, never alone - see the backtest note). v1.07a (9 Nov 2026) added rule K+ on top, unchanged A-F; K+ has its own isolated MT4 proof - new and thin before 2026, see the K+ panel. v1.10 (9 Nov 2026) adds rules AW + K2 on top of THAT, A-F and K+ themselves unchanged - their own isolated MT4 proof is new and 2022-heavy, see the AW+K2 panel (v1.10 technically misses the strict $10,000 max-drawdown cap by $241 but wins on the equal-drawdown rule - his go-ahead 9 Nov 2026). Copied to the Capital.com DEMO account by the auto-trader, same as Gold/USDJPY/Oil/Nasdaq/S&P500/GBPUSD (his 6 Nov go-ahead, reversing his earlier same-day \"signals only\" instruction); up to 3 Brent positions can be open at once (e.g. A-F + K+ + K2, or A + C + AW) - autotrade.py's own per-trade keying already supports it, no autotrade.py change needed. v1.12W (19 Nov 2026) adds four WATCH rules W1-W4 on top, DEMO forward test only, live v1.10 rules unchanged - own journal, see the watch panel; v1.13W (21 Nov 2026) adds a fifth watch rule W5 (day before Brent options expiry, BUY), same demo-only treatment. v1.15 (27 Nov 2026, live from Mon 30 Nov) stacks eight upgrades on the live rules - A16, B12, C14, A12K add-ons, UK-holiday BUY at 2x with a limit entry, E at 2x on rallies and the mid-range skip - his MT4 run: net +$143,597 vs +$78,669 for v1.10, net/DD 16.08 vs 9.05, both eras up; it trades on slightly fewer days (2.35 vs 2.58 a week). v1.16 (30 Nov 2026, live from Mon 7 Dec) adds U9, the Monday weekend-gap fade - his MT4 run: net +$147,255, net/DD 16.69 (v1.15: 16.08); U9 alone 82 trades +$8,873, both eras up. Decision after about 3 months.",
    "cost_note": "Results are $ per barrel (0.30-lot backtest scale, K2 at half that - 0.15 lot; the v1.15 UK-holiday BUY and E-on-rallies run at 2x - the per-barrel figure is for one unit), from the signal price after the live Capital.com spread (at least 2 cents).",
    "net_label": "Net $ per barrel (v1.15)",
    "kfade": {
@@ -20200,6 +20297,26 @@
      }
     ],
     "source": "MT4 BRENT_WED_HOL_v115.mq4, his run 27 Nov 2026 (per-upgrade $ = the new trades vs the v1.10 run, 2018-21 / 2022-26, from the Brent chat's r559.py). Passed his pre-set bar: net/DD >= 15% better than v1.10 (+78%), net positive in both eras, no upgrade line clearly negative. U8 removes trade days (2.58 -> 2.35 per week)."
+   },
+   "v116_backtest": {
+    "full": {
+     "net": 147255,
+     "ratio": 16.69,
+     "v115_net": 143597,
+     "ratio115": 16.08
+    },
+    "live_from": "Mon 7 Dec 2026",
+    "upgrade": {
+     "code": "U9",
+     "tag": "MGAP",
+     "name": "Monday weekend-gap fade",
+     "n": 82,
+     "y1": 2190,
+     "y2": 6683,
+     "net": 8873,
+     "rule": "Mondays: gap = 09:59 close minus the previous trading day's 21:29 close; if bigger than 0.5x the 20-day range -> trade AGAINST it at 10:00, stop 2.0x, exit 21:30 broker"
+    },
+    "source": "MT4 BRENT_WED_HOL_v116.mq4, his run 30 Nov 2026. Replay of the desk port on his M1 file (my Python, not MT4): 80 trades, +$9,482."
    },
    "state": "none",
    "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break).",
@@ -21522,6 +21639,13 @@
      91.95,
      91.99,
      91.42
+    ],
+    [
+     "6:40 pm",
+     91.55,
+     91.52,
+     91.55,
+     91.45
     ]
    ],
    "journal": {
@@ -22074,6 +22198,11 @@
     "close": "11:30 pm"
    },
    "range_usd": 4.83,
+   "v116": {
+    "live_from": "2026-12-07",
+    "active": false,
+    "prev_close": 90.728
+   },
    "v115": {
     "live_from": "2026-11-30",
     "active": true,

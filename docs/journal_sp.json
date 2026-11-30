@@ -2577,7 +2577,17 @@
    "picks_seen": {
     "2026-11-30 13:06:00|1": "2026-11-30 13:07:11.424488"
    },
-   "legs_frozen": [],
+   "legs_frozen": [
+    {
+     "t": "2026-11-30 16:40:00",
+     "dir": -1,
+     "src": 1,
+     "name": "S&P yesterday high swept (2pm scan), back inside -> reverse",
+     "leg": 1,
+     "entry": 7327.0,
+     "sd": 130.5
+    }
+   ],
    "stress": false,
    "v3": false,
    "v4": false,
@@ -2605,17 +2615,43 @@
    "date": "2026-11-30",
    "rules": "v1.27",
    "label": "Mon 30 Nov",
-   "side": null,
-   "trades": [],
+   "side": "SELL",
+   "trades": [
+    {
+     "time": "6:40 pm",
+     "side": "SELL",
+     "name": "S&P yesterday high swept (2pm scan), back inside -> reverse",
+     "src": "S&P",
+     "leg": 1,
+     "night": false,
+     "price": 7327.0,
+     "entry": 7327.0,
+     "stop": 7457.5,
+     "stop0": 7457.5,
+     "stop_pts": 130.5,
+     "half_px": null,
+     "half": false,
+     "size": "full",
+     "status": "open",
+     "exit": null,
+     "exit_time": null,
+     "res": null,
+     "res_sized": null,
+     "r": null,
+     "r_sized": null,
+     "live": -7.9,
+     "spread": 0.8
+    }
+   ],
    "final": false
   }
  ],
  "summary": {
   "since": "26 Nov 2026",
   "weekdays": 3,
-  "trades": 1,
-  "days": 33.3,
-  "perday": 0.33,
+  "trades": 2,
+  "days": 66.7,
+  "perday": 0.67,
   "closed": 1,
   "win": 0.0,
   "pf": 0.0,
