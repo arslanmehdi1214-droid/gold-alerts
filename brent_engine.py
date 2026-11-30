@@ -16,6 +16,7 @@ its own tag, appended after the conflict-close step like K+/AW/K2 (the EA's Open
   U8       mid-range skip: pos = (yesterday's 21:29 close - min of the last 250 daily closes) / (max - min) (window includes yesterday, needs >=120
            closes). If 0.33 <= pos <= 0.67 -> skip rule A today and with it AW, A16 and A12K. (Unavailable closes = no skip, as the EA with <120 days.)
 The upgrades apply from broker day V115_FROM on (see below); run_day(v115=False) reproduces the v1.10 engine exactly.
+v1.16 (30 Nov 2026, his "push Brent v1.16"): + U9 MGAP, the Monday weekend-gap fade (see V116_FROM below), live from Mon 7 Dec 2026; run_day(v116=False) = v1.15 exactly.
 Brent Oil (BRENT) dashboard SIGNAL engine - BRENT v1.07a rules (A-F unchanged + new rule K+ added 9 Nov 2026 on
 top of the live v1.06 A-F build, his explicit request - "keep A-F exactly as they are"; rule G and the
 conflict-close rule's interaction with it were part of the EA bundle but dropped from this port - his 8 Nov
@@ -258,6 +259,13 @@ D_BUY_LOT_X, D_LIMIT_X, D_LIMIT_WAIT = 2.0, 0.05, 30    # U5/U6: EA lines 73-76
 E_RALLY_LOT_X, E03_MIN = 2.0, 3 * 60                    # U7: EA line 77
 MID_LOW, MID_HIGH, MID_DAYS, MID_MIN_CLOSES = 0.33, 0.67, 250, 120   # U8: EA lines 79-81
 
+# ---- v1.16 upgrade (30 Nov 2026, his "push Brent v1.16"; EA BRENT_WED_HOL_v116.mq4 md5 2ea1ae63ad304d7acd3df1271e84085c lines 83-86, handoff BRENT_v116_desk_handoff.md) ----
+# U9 MGAP = Monday weekend-gap fade: at 10:00 broker, gap = (09:59 close) - (previous trading day's 21:29 close); if |gap| > 0.5 x A -> trade AGAINST the gap
+# (SELL if up, BUY if down), stop 2.0 x A, exit 21:30 broker. Own position (EA magic +24), never conflict-closed, normal size.
+V116_FROM = pd.Timestamp('2026-12-07')                  # first Monday after the push (30 Nov 2026 10:00 had already passed)
+USE_MGAP = True
+GAP_MIN_MULT, GAP_ENTRY_MIN, GAP_STOP_MULT = 0.5, 10 * 60, 2.0   # EA lines 84-86
+
 # ---- v1.12W WATCH rules (new 19 Nov 2026, demo forward test only - independent of every live rule) ----
 W_M4_DAYS = (
     "2018.01.26,2018.02.23,2018.03.26,2018.04.25,2018.05.28,2018.06.26,2018.07.26,2018.08.28,2018.09.25,2018.10.26,"
@@ -331,6 +339,7 @@ RULE_NAME = {'A': 'Rule A · Wednesday momentum', 'B': 'Rule B · day after US h
              'K2': 'Rule K2 · K+ add-on fade, half size (new 9 Nov 2026 - 2022-heavy)',
              'A16': 'Rule A16 · Wednesday add-on at 16:00 (v1.15)', 'B12': 'Rule B12 · day-after-US-holiday add-on at 12:00 (v1.15)',
              'C14': 'Rule C14 · range-break add-on at 14:00 (v1.15)', 'A12K': 'Rule A12K · early Wednesday start at 12:00 (v1.15)',
+             'MGAP': 'Rule MGAP · Monday weekend-gap fade (v1.16)',
              'WM4': 'W1 · month-end buy (DEMO forward test)', 'WM1': 'W2 · first-day-of-month sell (DEMO forward test)',
              'WEU': 'W3 · Europe-only holiday sell (DEMO forward test)', 'WN150': 'W4 · 150-day close break (DEMO forward test)',
              'WLTD4': 'W5 · day before Brent options expiry buy (DEMO forward test)'}
@@ -712,7 +721,7 @@ def apply_conflict_close(trades):
     for k in kept: k.pop('_closed', None)
     return kept
 
-def run_day(b, day, dt, A, hi, lo, sd, cost=0.08, dcl=None, watch=True, sd12=float('nan'), mid=False, v115=False):
+def run_day(b, day, dt, A, hi, lo, sd, cost=0.08, dcl=None, watch=True, sd12=float('nan'), mid=False, v115=False, v116=False, pclose=None):
     """b: today's closed minute bars. dt = day_type(...) for the day. A = ADR20; (hi,lo) = rule C's 20-day channel;
     sd = rule A's 60-day move std. Returns the list of trade dicts that fired today (0-N; A-F+C conflict-closed,
     K+ (v1.07a) and AW/K2 (v1.10) appended after - all three independent, never conflict-closed, see
@@ -777,5 +786,12 @@ def run_day(b, day, dt, A, hi, lo, sd, cost=0.08, dcl=None, watch=True, sd12=flo
         if USE_A12K and dt['wed'] and not skipA:            # U4
             t = a12k_trade(b, dayn, A, sd12, awdir, cost)
             if t: kept.append(t)
+    if v116 and USE_MGAP and pclose is not None and np.isfinite(pclose) and pd.Timestamp(day).dayofweek == 0 and np.isfinite(A) and A > 0:   # v1.16 U9: Monday gap fade
+        dayn = pd.Timestamp(day).normalize(); c1 = close_before(b, dayn, GAP_ENTRY_MIN)
+        if np.isfinite(c1):
+            gp = c1 - float(pclose)
+            if abs(gp) > GAP_MIN_MULT * A:
+                t = fixed_trade(b, dayn, GAP_ENTRY_MIN, -1 if gp > 0 else 1, A, 'MGAP', cost, GAP_STOP_MULT)
+                if t: t['tag'] = 'MGAP'; t['gap'] = round(gp, 3); kept.append(t)
     if watch: kept += watch_trades(b, day, dt, A, dcl, cost)   # v1.12W, new 19 Nov 2026 - demo forward test, independent, see module docstring
     return kept
