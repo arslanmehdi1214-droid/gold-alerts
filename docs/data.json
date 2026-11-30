@@ -1,5 +1,5 @@
 {
- "updated": "Tue 01 Dec \u00b7 3:25 am",
+ "updated": "Tue 01 Dec \u00b7 3:26 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -13,9 +13,9 @@
    "feed_error": false,
    "state": "waiting",
    "message": "Waiting for the first signal (signals can come until 9:00 pm Dubai).",
-   "price": 3631.49,
+   "price": 3631.35,
    "close_at": "12:50 am",
-   "change": 2.68,
+   "change": 2.54,
    "size": 0.1,
    "datr": 109.56,
    "open_now": 0,
@@ -51,10 +51,17 @@
     ],
     [
      "3:20 am",
-     3631.49,
+     3631.09,
      3632.98,
      3633.91,
      3630.36
+    ],
+    [
+     "3:25 am",
+     3631.35,
+     3631.06,
+     3631.42,
+     3630.27
     ]
    ],
    "history": [
@@ -1721,10 +1728,17 @@
     ],
     [
      "3:20 am",
-     159.618,
+     159.617,
      159.621,
      159.622,
      159.608
+    ],
+    [
+     "3:25 am",
+     159.618,
+     159.617,
+     159.618,
+     159.617
     ]
    ],
    "journal": {
@@ -4379,6 +4393,13 @@
      81.95,
      81.97,
      81.93
+    ],
+    [
+     "3:25 am",
+     81.95,
+     81.95,
+     81.95,
+     81.95
     ]
    ],
    "journal": {
@@ -5882,8 +5903,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": 7357.9,
-   "change": 13.4,
+   "price": 7355.6,
+   "change": 11.1,
    "entries": [],
    "spark": [
     [
@@ -5997,6 +6018,13 @@
      7361.2,
      7362.6,
      7357.6
+    ],
+    [
+     "3:25 am",
+     7355.6,
+     7358.1,
+     7358.1,
+     7355.3
     ]
    ],
    "journal": {
@@ -8706,8 +8734,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27152.3,
-   "change": 112.7,
+   "price": 27139.7,
+   "change": 100.1,
    "entries": [],
    "spark": [
     [
@@ -8821,6 +8849,13 @@
      27169.5,
      27176.9,
      27147.2
+    ],
+    [
+     "3:25 am",
+     27139.7,
+     27152.2,
+     27153.4,
+     27135.8
     ]
    ],
    "journal": {
@@ -10319,7 +10354,7 @@
     "stop": 26683.2,
     "target": 27402.8,
     "r": 359.8,
-    "live_pts": 109.3,
+    "live_pts": 96.7,
     "note": "NDX-vs-WTI Continuation (LIVE): long from 2026-11-30 22:59:00, stop 26683.2 / target 27402.8 (R=359.8), force-closes at the next trading day's RTH close if neither hits first."
    }
   },
@@ -10355,8 +10390,8 @@
    "regime": 0.312,
    "gap": null,
    "message": "Today is a BUY day (small traders crowded). The trade opens at 12:00 pm Dubai (10:00 broker). CALM market: at 10:00 the side can switch if GBP runs away from EUR overnight, or by the v1.12 price vote; no target; stop moves to entry + 5 pips once +0.2 x stop in profit.",
-   "price": 1.30421,
-   "change": 0.00025,
+   "price": 1.3042,
+   "change": 0.00024,
    "entries": [],
    "spark": [
     [
@@ -10470,6 +10505,13 @@
      1.30417,
      1.30421,
      1.30411
+    ],
+    [
+     "3:25 am",
+     1.3042,
+     1.30421,
+     1.30421,
+     1.30418
     ]
    ],
    "journal": {
@@ -12353,7 +12395,7 @@
     "source": "MT4 BRENT_WED_HOL_v116.mq4, his run 30 Nov 2026. Replay of the desk port on his M1 file (my Python, not MT4): 80 trades, +$9,482."
    },
    "state": "none",
-   "message": "Brent paper update failed at 3:25 am Dubai (FeedError: newest closed price bar (2:59 am Dubai) is 25 min old) \u2014 shows the last good update; retries every minute. (If this persists, the Capital.com epic 'OIL_BRENT' may be wrong - tell the Trading Dashboard chat.)",
+   "message": "Brent paper update failed at 3:26 am Dubai (FeedError: newest closed price bar (2:59 am Dubai) is 26 min old) \u2014 shows the last good update; retries every minute. (If this persists, the Capital.com epic 'OIL_BRENT' may be wrong - tell the Trading Dashboard chat.)",
    "price": 90.372,
    "change": -0.06,
    "entries": [],
