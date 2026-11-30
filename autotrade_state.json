@@ -1,15 +1,15 @@
 {
- "balance": 1619.55,
+ "balance": 1622.03,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-11-30",
-  "pl": 13.3,
+  "pl": 18.26,
   "start_balance": 1612.9,
   "start_equity": 1612.9,
   "stopped": false
  },
- "open_positions": 1,
- "open_risk_aed": 29.23,
+ "open_positions": 3,
+ "open_risk_aed": 59.0,
  "risk_usd": 8.168822328114365,
  "trades": {
   "BRENT|2026-11-27|1:00 pm|SELL|Rule B \u00b7 day after US holiday": {
@@ -444,6 +444,33 @@
    "side": "BUY",
    "state": "open",
    "stop": 158.975
+  },
+  "USDJPY|2026-11-30|4:04 am|BUY|Inside-week break": {
+   "desk_price": 159.59,
+   "market": "USDJPY",
+   "opened_at": "Mon 30 Nov 4:05 AM",
+   "overnight": false,
+   "part": {
+    "id": "00000000-774e-c917-0495-7fc60004511e",
+    "level": 159.621,
+    "open": true,
+    "size": 1900.0,
+    "tp": 159.682
+   },
+   "part_x": 0.3,
+   "px_adj": 0.0,
+   "rest": {
+    "id": "00000000-774e-c927-0495-7fc60004511e",
+    "level": 159.62,
+    "open": true,
+    "size": 4700.0,
+    "tp": null
+   },
+   "risk_aed": 29.77,
+   "risk_usd": 8.17,
+   "side": "BUY",
+   "state": "open",
+   "stop": 159.394
   }
  },
  "untracked_seen": {}
