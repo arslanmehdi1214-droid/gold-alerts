@@ -1,5 +1,5 @@
 {
- "updated": "Tue 01 Dec \u00b7 7:38 am",
+ "updated": "Tue 01 Dec \u00b7 7:39 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -13,9 +13,9 @@
    "feed_error": false,
    "state": "waiting",
    "message": "Waiting for the first signal (signals can come until 9:00 pm Dubai).",
-   "price": 3621.49,
+   "price": 3620.91,
    "close_at": "12:50 am",
-   "change": -7.32,
+   "change": -7.9,
    "size": 0.1,
    "datr": 109.56,
    "open_now": 0,
@@ -408,9 +408,9 @@
     ],
     [
      "7:35 am",
-     3621.49,
+     3620.91,
      3619.09,
-     3621.49,
+     3622.64,
      3614.8
     ]
    ],
@@ -2020,8 +2020,8 @@
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "buy",
    "message": "PAPER BUY day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close.",
-   "price": 159.68,
-   "change_pips": 3.5,
+   "price": 159.676,
+   "change_pips": 3.1,
    "atr_pips": 74.3,
    "entries": [
     {
@@ -2049,7 +2049,7 @@
      "r": null,
      "r_sized": null,
      "usd_risk": null,
-     "r_now": 0.1346,
+     "r_now": 0.113,
      "rwf": null,
      "spread": 1.0
     }
@@ -2435,7 +2435,7 @@
     ],
     [
      "7:35 am",
-     159.68,
+     159.676,
      159.688,
      159.688,
      159.671
@@ -2492,7 +2492,7 @@
        "r": null,
        "r_sized": null,
        "usd_risk": null,
-       "r_now": 0.1346,
+       "r_now": 0.113,
        "rwf": null,
        "spread": 1.0
       }
@@ -5053,11 +5053,34 @@
    "what_note": "This page tracks whether live WTI signals do as well as the backtest. Decision after about 3 months.",
    "cost_note": "Results are $ per barrel (sizes: full or \u2153), from the signal price with the backtest's slip, after a fixed 4-cent spread (the MT4 test's spread and Capital.com's usual; fixed so shown levels never change).",
    "net_label": "Net $ per barrel (v1.18)",
-   "state": "waiting",
-   "message": "Waiting for the first signal.",
-   "price": 83.282,
-   "change": 1.22,
-   "entries": [],
+   "state": "buy",
+   "message": "PAPER BUY day \u2014 v1.07: no more trades today (a buy only as the day's first trade). Close 25% at the part level, then move the stop to entry; everything closes at 11:00 pm Dubai. No new trades after 5:30 pm (one late first trade allowed).",
+   "price": 83.362,
+   "change": 1.3,
+   "entries": [
+    {
+     "time": "7:38 am",
+     "side": "BUY",
+     "name": "Open \u00b1 \u00bd range",
+     "price": 83.36,
+     "stop": 80.17,
+     "stop0": 80.17,
+     "half_px": 83.5,
+     "half": false,
+     "part": 0.25,
+     "late": false,
+     "stop_usd": 3.19,
+     "size": "1/3",
+     "first": true,
+     "status": "open",
+     "exit": null,
+     "exit_time": null,
+     "res": null,
+     "res_sized": null,
+     "rwf": null,
+     "spread": 0.04
+    }
+   ],
    "spark": [
     [
      "3:00 am",
@@ -5446,20 +5469,20 @@
     ],
     [
      "7:35 am",
-     83.28,
+     83.36,
      83.1,
-     83.34,
+     83.38,
      83.1
     ]
    ],
    "journal": {
     "since": "26 Nov 2026",
     "weekdays": 4,
-    "trades": 4,
+    "trades": 5,
     "decided": 2,
     "direction": 0.0,
-    "days": 75.0,
-    "perday": 1.0,
+    "days": 100.0,
+    "perday": 1.25,
     "closed": 4,
     "win": 100.0,
     "pf": null,
@@ -5472,8 +5495,31 @@
      "date": "2026-12-01",
      "rules": "v1.18",
      "label": "Tue 01 Dec",
-     "side": null,
-     "trades": [],
+     "side": "BUY",
+     "trades": [
+      {
+       "time": "7:38 am",
+       "side": "BUY",
+       "name": "Open \u00b1 \u00bd range",
+       "price": 83.36,
+       "stop": 80.17,
+       "stop0": 80.17,
+       "half_px": 83.5,
+       "half": false,
+       "part": 0.25,
+       "late": false,
+       "stop_usd": 3.19,
+       "size": "1/3",
+       "first": true,
+       "status": "open",
+       "exit": null,
+       "exit_time": null,
+       "res": null,
+       "res_sized": null,
+       "rwf": null,
+       "spread": 0.04
+      }
+     ],
      "range_usd": 3.19,
      "traded": true,
      "final": false
@@ -6953,8 +6999,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). No night trade today (not a high-fear night, no gold+WTI shock, no weak-close + volume spike, no dollar-weak + breadth-narrow, no dollar-basket-weak + Europe-shock, no materials-weak + communications-rally, no credit-de-risking + industrials-weak, no duration-curve-steepening + tech-weak, no bank-loan-weak + E-mini COT net-long, no DJIA-COT-bullish-fast + crypto-risk-off, no MSCI-EM-COT-extreme-long + communications-weak, no Brazilian-Real-COT-bullish-fast + UST-2yr-COT-falling-fast, no UST5yr-COT-falling-fast + credit-de-risking, no Micro-Bitcoin-COT-slow + nat-gas-vs-WTI-divergence, no Ultra-T-Bond-COT-extreme-long + MSCI-EM-COT-extreme-long, no ES-asset-manager-COT-fast-bullish + staples-weak, no VIX-other-reportables-COT-fast-long-vol + CHF-COT-fast-bearish, no UST2yr-retail-COT-falling-fast + MSCI-EM-COT-falling-fast, no Utilities-retail-COT-falling-fast + transports-weak, no Sugar-COT-net-long + financials-weak, no Feeder-Cattle-COT-rising-fast + credit-de-risking, no VIX-Legacy-commercial-COT-fast-long-vol + Dollar-Index-COT-fast-bullish, no EURJPY-Legacy-noncommercial-COT-falling-fast + Bitcoin-rising-fast, no jobless-claims-falling-flat + EURJPY-Legacy-noncommercial-COT-falling-fast, no VVIX-vol-of-vol-falling-flat + defense-aerospace-vs-market-falling, no SPY-RSP-mega-cap-concentration-rising-fast + EURJPY-Legacy-noncommercial-COT-falling-fast, no TLT-SPY-flight-to-safety-rising-fast + AUD-Other-Reportables-COT-falling-fast, no XLE-SPY-energy-underperforming + CAD-leveraged-money-COT-falling-fast, no IWM-SPY-small-cap-breadth-weak + 3mo-T-bill-yield-falling-fast, no MTUM-SPY-momentum-running-hot + MXN-Other-Reportables-COT-falling-fast).",
-   "price": 7354.2,
-   "change": 9.7,
+   "price": 7354.7,
+   "change": 10.2,
    "entries": [],
    "spark": [
     [
@@ -7421,10 +7467,10 @@
     ],
     [
      "7:35 am",
-     7354.2,
+     7354.7,
      7355.9,
      7356.4,
-     7352.7
+     7352.2
     ]
    ],
    "journal": {
@@ -10225,8 +10271,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27125.3,
-   "change": 85.7,
+   "price": 27129.7,
+   "change": 90.1,
    "entries": [],
    "spark": [
     [
@@ -10693,10 +10739,10 @@
     ],
     [
      "7:35 am",
-     27125.3,
+     27129.7,
      27132.5,
      27137.5,
-     27112.9
+     27109.8
     ]
    ],
    "journal": {
@@ -12195,7 +12241,7 @@
     "stop": 26683.2,
     "target": 27402.8,
     "r": 359.8,
-    "live_pts": 82.3,
+    "live_pts": 86.7,
     "note": "NDX-vs-WTI Continuation (LIVE): long from 2026-11-30 22:59:00, stop 26683.2 / target 27402.8 (R=359.8), force-closes at the next trading day's RTH close if neither hits first."
    }
   },
@@ -12231,8 +12277,8 @@
    "regime": 0.312,
    "gap": null,
    "message": "Today is a BUY day (small traders crowded). The trade opens at 12:00 pm Dubai (10:00 broker). CALM market: at 10:00 the side can switch if GBP runs away from EUR overnight, or by the v1.12 price vote; no target; stop moves to entry + 5 pips once +0.2 x stop in profit.",
-   "price": 1.30535,
-   "change": 0.00139,
+   "price": 1.30532,
+   "change": 0.00136,
    "entries": [],
    "spark": [
     [
@@ -12699,7 +12745,7 @@
     ],
     [
      "7:35 am",
-     1.30535,
+     1.30532,
      1.30533,
      1.30538,
      1.30523
@@ -14587,8 +14633,8 @@
    },
    "state": "none",
    "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break).",
-   "price": 91.762,
-   "change": 1.33,
+   "price": 91.845,
+   "change": 1.42,
    "entries": [],
    "spark": [
     [
@@ -14887,9 +14933,9 @@
     ],
     [
      "7:35 am",
-     91.76,
-     91.56,
      91.84,
+     91.56,
+     91.9,
      91.56
     ]
    ],
