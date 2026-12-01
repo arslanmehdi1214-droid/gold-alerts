@@ -1,15 +1,15 @@
 {
- "balance": 1621.82,
+ "balance": 1620.73,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-01",
-  "pl": 25.71,
+  "pl": 23.53,
   "start_balance": 1603.23,
   "start_equity": 1606.3,
   "stopped": false
  },
- "open_positions": 1,
- "open_risk_aed": 29.07,
+ "open_positions": 2,
+ "open_risk_aed": 58.04,
  "risk_usd": 8.168822328114365,
  "trades": {
   "BRENT|2026-11-27|1:00 pm|SELL|Rule B \u00b7 day after US holiday": {
@@ -95,6 +95,26 @@
    "side": "SELL",
    "state": "closed",
    "stop": 1.30682
+  },
+  "GBPUSD|2026-12-01|12:00 pm|SELL|Layer 2 \u00b7 small traders crowded": {
+   "desk_price": 1.30701,
+   "market": "GBPUSD",
+   "opened_at": "Tue 1 Dec 12:01 PM",
+   "overnight": false,
+   "part_x": 0.0,
+   "px_adj": 0.0,
+   "rest": {
+    "id": "00000000-779c-608c-0495-7fc60004511e",
+    "level": 1.30729,
+    "open": true,
+    "size": 1100.0,
+    "tp": null
+   },
+   "risk_aed": 28.97,
+   "risk_usd": 8.17,
+   "side": "SELL",
+   "state": "open",
+   "stop": 1.31418
   },
   "GOLD|2026-11-27|11:00 am|BUY|N4 nr7": {
    "desk_price": 3654.89,
