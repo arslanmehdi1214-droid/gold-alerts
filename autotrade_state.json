@@ -1,15 +1,15 @@
 {
- "balance": 1676.35,
+ "balance": 1676.47,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-01",
-  "pl": 93.03,
+  "pl": 93.27,
   "start_balance": 1603.23,
   "start_equity": 1606.3,
   "stopped": false
  },
- "open_positions": 1,
- "open_risk_aed": 0.0,
+ "open_positions": 0,
+ "open_risk_aed": 0,
  "risk_usd": 8.168822328114365,
  "trades": {
   "BRENT|2026-12-01|5:00 pm|SELL|WM1": {
@@ -62,16 +62,17 @@
    "part_x": 0.0,
    "px_adj": 0.0,
    "rest": {
+    "closed_by": "desk: eod",
     "id": "00000000-779c-608c-0495-7fc60004511e",
     "level": 1.30729,
-    "open": true,
+    "open": false,
     "size": 1100.0,
     "tp": null
    },
    "risk_aed": 28.97,
    "risk_usd": 8.17,
    "side": "SELL",
-   "state": "open",
+   "state": "closed",
    "stop": 1.30651
   },
   "GOLD|2026-11-28|11:00 am|BUY|N4 nr7": {
