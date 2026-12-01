@@ -1,15 +1,15 @@
 {
- "balance": 1675.23,
+ "balance": 1675.14,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-01",
-  "pl": 81.14,
+  "pl": 80.96,
   "start_balance": 1603.23,
   "start_equity": 1606.3,
   "stopped": false
  },
- "open_positions": 2,
- "open_risk_aed": 28.4,
+ "open_positions": 1,
+ "open_risk_aed": 0.0,
  "risk_usd": 8.168822328114365,
  "trades": {
   "BRENT|2026-12-01|5:00 pm|SELL|WM1": {
@@ -340,16 +340,17 @@
    "part_x": 0.0,
    "px_adj": 0.0,
    "rest": {
+    "closed_by": "desk: eod",
     "id": "00000000-77f0-6e49-0495-7fc60004511e",
     "level": 7365.8,
-    "open": true,
+    "open": false,
     "size": 0.06,
     "tp": null
    },
    "risk_aed": 28.4,
    "risk_usd": 8.17,
    "side": "SELL",
-   "state": "open",
+   "state": "closed",
    "stop": 7490.7
   },
   "USDJPY|2026-11-30|3:05 am|BUY|WGAP (weekend-gap fade)": {
