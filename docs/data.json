@@ -1,5 +1,5 @@
 {
- "updated": "Tue 01 Dec \u00b7 5:00 pm",
+ "updated": "Tue 01 Dec \u00b7 5:01 pm",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -20,9 +20,9 @@
    "feed_error": false,
    "state": "sell",
    "message": "SELL day \u2014 up to 2 SELL trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3663.6,
+   "price": 3667.74,
    "close_at": "12:50 am",
-   "change": 34.79,
+   "change": 38.93,
    "size": 0.1,
    "datr": 109.56,
    "open_now": 1,
@@ -1222,10 +1222,17 @@
     ],
     [
      "4:55 pm",
-     3663.6,
+     3662.86,
      3667.35,
      3667.6,
      3661.15
+    ],
+    [
+     "5:00 pm",
+     3667.74,
+     3662.9,
+     3668.37,
+     3662.9
     ]
    ],
    "history": [
@@ -2834,8 +2841,8 @@
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "buy",
    "message": "PAPER BUY day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close. Day lock hit: no more trades today.",
-   "price": 159.863,
-   "change_pips": 21.8,
+   "price": 159.878,
+   "change_pips": 23.3,
    "atr_pips": 74.3,
    "entries": [
     {
@@ -4124,6 +4131,13 @@
      159.835,
      159.868,
      159.832
+    ],
+    [
+     "5:00 pm",
+     159.878,
+     159.864,
+     159.88,
+     159.859
     ]
    ],
    "journal": {
@@ -6827,8 +6841,8 @@
    "net_label": "Net $ per barrel (v1.18)",
    "state": "buy",
    "message": "PAPER BUY day \u2014 v1.07: no more trades today (a buy only as the day's first trade). Close 25% at the part level, then move the stop to entry; everything closes at 11:00 pm Dubai. No new trades after 5:30 pm (one late first trade allowed).",
-   "price": 83.512,
-   "change": 1.45,
+   "price": 83.602,
+   "change": 1.55,
    "entries": [
     {
      "time": "7:38 am",
@@ -8029,6 +8043,13 @@
      83.66,
      83.66,
      83.47
+    ],
+    [
+     "5:00 pm",
+     83.6,
+     83.52,
+     83.66,
+     83.45
     ]
    ],
    "journal": {
@@ -10811,6 +10832,13 @@
      7382.4,
      7387.4,
      7381.1
+    ],
+    [
+     "5:00 pm",
+     7387.2,
+     7386.9,
+     7387.9,
+     7385.9
     ]
    ],
    "journal": {
@@ -13613,8 +13641,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "buy",
    "message": "1 paper trade today (1 running). Each closes 25% (buys) / 15% (sells) at its part level, then the stop goes to the entry and trails 0.45 x range behind the best price; everything closes at the 1:00 am Dubai close. At most 2 trades a day.",
-   "price": 27299.8,
-   "change": 260.2,
+   "price": 27298.2,
+   "change": 258.6,
    "entries": [
     {
      "time": "2:04 pm",
@@ -13639,7 +13667,7 @@
      "res_sized": null,
      "r": null,
      "r_sized": null,
-     "live": 142.5,
+     "live": 141.3,
      "rwf": null,
      "spread": 1.8,
      "spread_live": 1.8
@@ -14898,6 +14926,13 @@
      27277.8,
      27301.3,
      27268.3
+    ],
+    [
+     "5:00 pm",
+     27298.2,
+     27298.7,
+     27304.4,
+     27293.2
     ]
    ],
    "journal": {
@@ -14945,7 +14980,7 @@
        "res_sized": null,
        "r": null,
        "r_sized": null,
-       "live": 142.5,
+       "live": 141.3,
        "rwf": null,
        "spread": 1.8,
        "spread_live": 1.8
@@ -16425,7 +16460,7 @@
     "stop": 26683.2,
     "target": 27402.8,
     "r": 359.8,
-    "live_pts": 256.8,
+    "live_pts": 255.2,
     "note": "NDX-vs-WTI Continuation (LIVE): long from 2026-11-30 22:59:00, stop 26683.2 / target 27402.8 (R=359.8), force-closes at the next trading day's RTH close if neither hits first."
    }
   },
@@ -16461,8 +16496,8 @@
    "regime": 0.312,
    "gap": -0.055,
    "message": "PAPER SELL at 1.30701 (12:00 pm Dubai). Stop 1.31418, no target - it closes at 1:45 am Dubai. CALM day: when price reaches 1.30557, move the stop to 1.30651 (entry + 5 pips). (Side switched at 10:00 by the v1.12 calm-day price vote: price stretched overnight / yesterday / over 3 days - trading the snap-back.)",
-   "price": 1.30642,
-   "change": 0.00246,
+   "price": 1.30613,
+   "change": 0.00217,
    "entries": [
     {
      "time": "12:00 pm",
@@ -16488,7 +16523,7 @@
      "res": null,
      "res_sized": null,
      "r": null,
-     "live": 4.4,
+     "live": 7.3,
      "spread": 1.5,
      "next": "Hold \u00b7 stop 1.31418 \u00b7 no target \u00b7 when price reaches 1.30557, MOVE THE STOP to 1.30651 (entry + 5 pips) \u00b7 no half-close \u00b7 closes at 1:45 am Dubai"
     }
@@ -17746,6 +17781,13 @@
      1.30662,
      1.30662,
      1.30619
+    ],
+    [
+     "5:00 pm",
+     1.30613,
+     1.30641,
+     1.30651,
+     1.3061
     ]
    ],
    "journal": {
@@ -17794,7 +17836,7 @@
        "res": null,
        "res_sized": null,
        "r": null,
-       "live": 4.4,
+       "live": 7.3,
        "spread": 1.5,
        "next": "Hold \u00b7 stop 1.31418 \u00b7 no target \u00b7 when price reaches 1.30557, MOVE THE STOP to 1.30651 (entry + 5 pips) \u00b7 no half-close \u00b7 closes at 1:45 am Dubai"
       }
@@ -19669,10 +19711,33 @@
     "source": "MT4 BRENT_WED_HOL_v116.mq4, his run 30 Nov 2026. Replay of the desk port on his M1 file (my Python, not MT4): 80 trades, +$9,482."
    },
    "state": "none",
-   "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break).",
-   "price": 92.187,
-   "change": 1.76,
-   "entries": [],
+   "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break). Watch (DEMO forward test): SELL (WM1); closes 11:30 pm Dubai.",
+   "price": 92.267,
+   "change": 1.84,
+   "entries": [
+    {
+     "time": "5:00 pm",
+     "side": "SELL",
+     "name": "W2 \u00b7 first-day-of-month sell (DEMO forward test)",
+     "rule": "WM1",
+     "tag": "WM1",
+     "price": 92.2,
+     "entry": 92.2,
+     "stop": 101.16,
+     "stop0": 101.16,
+     "stop_usd": 8.97,
+     "status": "open",
+     "size": "full",
+     "part": 1.0,
+     "half": false,
+     "exit": null,
+     "exit_time": null,
+     "res": null,
+     "res_sized": null,
+     "demo": true,
+     "nostop": false
+    }
+   ],
    "spark": [
     [
      "2:00 am",
@@ -20758,6 +20823,13 @@
      92.27,
      92.27,
      92.12
+    ],
+    [
+     "5:00 pm",
+     92.27,
+     92.2,
+     92.33,
+     92.11
     ]
    ],
    "journal": {
@@ -21260,7 +21332,7 @@
       "net": 2.44
      },
      "WM1": {
-      "trades": 0,
+      "trades": 1,
       "closed": 0,
       "win": null,
       "net": null
@@ -21284,7 +21356,7 @@
       "net": 2.18
      },
      "all": {
-      "trades": 2,
+      "trades": 3,
       "closed": 2,
       "win": 100.0,
       "net": 4.62

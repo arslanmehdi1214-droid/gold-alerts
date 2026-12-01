@@ -62,6 +62,37 @@
     }
    ],
    "range_usd": 4.66
+  },
+  {
+   "date": "2026-12-01",
+   "rules": "v1.13W",
+   "label": "Tue 01 Dec",
+   "side": "SELL",
+   "trades": [
+    {
+     "time": "5:00 pm",
+     "side": "SELL",
+     "name": "W2 \u00b7 first-day-of-month sell (DEMO forward test)",
+     "rule": "WM1",
+     "tag": "WM1",
+     "price": 92.2,
+     "entry": 92.2,
+     "stop": 101.16,
+     "stop0": 101.16,
+     "stop_usd": 8.97,
+     "status": "open",
+     "size": "full",
+     "part": 1.0,
+     "half": false,
+     "exit": null,
+     "exit_time": null,
+     "res": null,
+     "res_sized": null,
+     "demo": true,
+     "nostop": false
+    }
+   ],
+   "range_usd": 4.48
   }
  ],
  "summary": {
@@ -72,7 +103,7 @@
    "net": 2.44
   },
   "WM1": {
-   "trades": 0,
+   "trades": 1,
    "closed": 0,
    "win": null,
    "net": null
@@ -96,7 +127,7 @@
    "net": 2.18
   },
   "all": {
-   "trades": 2,
+   "trades": 3,
    "closed": 2,
    "win": 100.0,
    "net": 4.62
