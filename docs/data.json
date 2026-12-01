@@ -1,5 +1,5 @@
 {
- "updated": "Wed 02 Dec \u00b7 2:49 am",
+ "updated": "Wed 02 Dec \u00b7 3:00 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -208,8 +208,8 @@
     "dollar_5d": "rose",
     "vix_5d": "fell",
     "tnx_5d": "rose",
-    "dollar_driven": null,
-    "corr": null,
+    "dollar_driven": false,
+    "corr": -0.228,
     "low_attention": false,
     "missing": [],
     "notes": []
@@ -1627,7 +1627,7 @@
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 160.794,
+   "price": 160.776,
    "change_pips": null,
    "atr_pips": 75.1,
    "entries": [],
@@ -4215,7 +4215,7 @@
     }
    ],
    "feed_error": false,
-   "live_spread_pips": 5.0,
+   "live_spread_pips": 6.0,
    "history_note": "history to 2026-12-01 (300 days)"
   },
   "OIL": {
@@ -5753,8 +5753,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": 7390.3,
-   "change": -13.0,
+   "price": 7396.2,
+   "change": -7.1,
    "entries": [],
    "spark": [
     [
@@ -5815,10 +5815,24 @@
     ],
     [
      "2:45 am",
-     7390.3,
+     7392.8,
      7392.5,
-     7392.7,
+     7392.8,
      7389.3
+    ],
+    [
+     "2:50 am",
+     7391.1,
+     7392.9,
+     7393.6,
+     7391.1
+    ],
+    [
+     "2:55 am",
+     7396.2,
+     7390.5,
+     7396.4,
+     7390.2
     ]
    ],
    "journal": {
@@ -8667,8 +8681,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27376.1,
-   "change": -105.6,
+   "price": 27422.1,
+   "change": -59.6,
    "entries": [],
    "spark": [
     [
@@ -8729,10 +8743,24 @@
     ],
     [
      "2:45 am",
-     27376.1,
+     27387.5,
      27393.7,
      27394.7,
      27375.1
+    ],
+    [
+     "2:50 am",
+     27383.2,
+     27388.1,
+     27397.9,
+     27382.7
+    ],
+    [
+     "2:55 am",
+     27422.1,
+     27382.8,
+     27422.1,
+     27382.6
     ]
    ],
    "journal": {
@@ -10271,8 +10299,8 @@
    "regime": 0.284,
    "gap": null,
    "message": "Today is a BUY day (small traders crowded). The trade opens at 12:00 pm Dubai (10:00 broker). CALM market: at 10:00 the side can switch if GBP runs away from EUR overnight, or by the v1.12 price vote; no target; stop moves to entry + 5 pips once +0.25 x stop in profit.",
-   "price": 1.30163,
-   "change": 0.00053,
+   "price": 1.30161,
+   "change": 0.00051,
    "entries": [],
    "spark": [
     [
@@ -10333,9 +10361,23 @@
     ],
     [
      "2:45 am",
-     1.30163,
+     1.3016,
      1.30162,
      1.30163,
+     1.3016
+    ],
+    [
+     "2:50 am",
+     1.30162,
+     1.3016,
+     1.30165,
+     1.30159
+    ],
+    [
+     "2:55 am",
+     1.30161,
+     1.30162,
+     1.30166,
      1.3016
     ]
    ],
@@ -12285,8 +12327,8 @@
    },
    "state": "waiting",
    "message": "Wednesday - checking the 10:00\u219214:00 broker move against its 60-day spread (enters 14:00 broker if big enough). v1.15 mid-range skip: yesterday's close sits 66% of the way up its past-250-close range (middle third) - rule A, AW, A16 and A12K sit out today.",
-   "price": 94.492,
-   "change": 0.12,
+   "price": 94.412,
+   "change": 0.04,
    "entries": [],
    "spark": [
     [
@@ -12354,10 +12396,24 @@
     ],
     [
      "2:45 am",
-     94.49,
+     94.5,
      94.48,
      94.54,
      94.48
+    ],
+    [
+     "2:50 am",
+     94.5,
+     94.51,
+     94.52,
+     94.5
+    ],
+    [
+     "2:55 am",
+     94.41,
+     94.51,
+     94.51,
+     94.41
     ]
    ],
    "journal": {
