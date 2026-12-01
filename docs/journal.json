@@ -1649,19 +1649,42 @@
   {
    "date": "2026-12-01",
    "label": "Tue 01 Dec",
-   "side": null,
-   "trades": [],
+   "side": "SELL",
+   "trades": [
+    {
+     "time": "3:09 pm",
+     "side": "SELL",
+     "tag": "FILL range fade",
+     "price": 3660.59,
+     "stop": 3715.37,
+     "stop0": 3715.37,
+     "half_px": null,
+     "half": false,
+     "half_time": null,
+     "size": 0.1,
+     "status": "open",
+     "first": true,
+     "exit": null,
+     "exit_time": null,
+     "pnl": null,
+     "pnl_oz": null,
+     "size_x": 1.0,
+     "rwf": null,
+     "next": "Hold to the stop 3715.37 or the day-end close \u00b7 no half-close",
+     "late": false
+    }
+   ],
    "skipped": 0,
    "final": false
   }
  ],
  "summary": {
   "since": "03 Oct 2026",
-  "trades": 65,
+  "trades": 66,
   "direction": 37.5,
   "decided": 16,
-  "days": 95.2,
-  "perday": 1.55,
+  "days": 97.6,
+  "perday": 1.57,
   "avg_pnl": 1.71,
   "closed": 65,
   "total_pnl_01": 11.1
