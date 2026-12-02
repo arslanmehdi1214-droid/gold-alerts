@@ -35,7 +35,7 @@ def build(api, now=None):
         q = x.get('position') or {}; m = x.get('market') or {}
         positions.append(dict(dealId=q.get('dealId'), epic=m.get('epic'), name=m.get('instrumentName'), direction=q.get('direction'),
                               size=q.get('size'), level=q.get('level'), stop=q.get('stopLevel'), profit=q.get('profitLevel'),
-                              upl=q.get('upl'), currency=q.get('currency'), opened=q.get('createdDateUTC'),
+                              upl=q.get('upl'), currency=q.get('currency'), opened=q.get('createdDateUTC'), leverage=q.get('leverage'),
                               bid=m.get('bid'), offer=m.get('offer')))
     start = broker_day_start_utc(now); iso = lambda d: d.strftime('%Y-%m-%dT%H:%M:%S')
     closed, realized, errors = [], 0.0, []
@@ -106,6 +106,64 @@ def update_hist(api, body, now=None):
         os.replace(tmp, HIST)
     return '%d deals saved (+%d)%s' % (len(tx), added, '' if not errs else ', ' + errs[-1])
 
+ACTS = os.path.join(A.HERE, 'docs', 'demo_acts.json')
+ACT_BACKFILL_DAYS = 30        # look-back for per-deal details (entry / stop / target / exit), read-only, a few days per pass
+
+def _acts_load():
+    try:
+        with open(ACTS) as f: j = json.load(f)
+        if isinstance(j, dict) and isinstance(j.get('deals'), dict): return j
+    except Exception: pass
+    return dict(deals={}, sample=[], act_from=None, act_done=False, act_fail=0)
+
+def _act_apply(deals, a):
+    """2 Dec: one Capital.com activity row -> per-deal record. Capital's own numbers (read-only): entry level, stop, target, exit level,
+    exit time. A close row may carry its own dealId, so every action is booked on its affectedDealId when there is one."""
+    d = a.get('details') or {}
+    for ac in (d.get('actions') or [{}]):
+        did = ac.get('affectedDealId') or a.get('dealId'); typ = str(ac.get('actionType') or '')
+        if not did: continue
+        r = deals.setdefault(did, dict(epic=a.get('epic'), dir=d.get('direction'), closes=[]))
+        r['epic'] = r.get('epic') or a.get('epic'); r['dir'] = r.get('dir') or d.get('direction')
+        t = a.get('dateUTC') or a.get('date')
+        if typ == 'POSITION_OPENED':
+            r.update(open_t=t, entry=d.get('level'), size=d.get('size'), sl0=d.get('stopLevel'), sl=d.get('stopLevel'), tp=d.get('limitLevel'))
+        elif typ in ('POSITION_CLOSED', 'POSITION_PARTIALLY_CLOSED'):
+            c = dict(t=t, level=d.get('level'), size=d.get('size'), src=a.get('source'), part=(typ != 'POSITION_CLOSED'))
+            if c not in r['closes']: r['closes'].append(c)
+        elif 'AMENDED' in typ:
+            if d.get('stopLevel') is not None: r['sl'] = d.get('stopLevel')
+            if d.get('limitLevel') is not None: r['tp'] = d.get('limitLevel')
+
+def update_acts(api, now=None):
+    """Writes docs/demo_acts.json = per-deal details read from Capital.com's own activity list (today + a one-time look-back).
+    Any failure only goes into the returned text; the first rows are kept as 'sample' so the real field names can be checked."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    h = _acts_load(); deals = h['deals']; iso = lambda x: x.strftime('%Y-%m-%dT%H:%M:%S'); n = 0
+    def pull(beg, end):
+        j = _get(api, '/api/v1/history/activity?from=%s&to=%s&detailed=true' % (iso(beg), iso(end)))
+        rows = j.get('activities') or []
+        if rows and len(h['sample']) < 3: h['sample'].extend(rows[:3 - len(h['sample'])])
+        for a in sorted(rows, key=lambda x: str(x.get('dateUTC') or x.get('date') or '')): _act_apply(deals, a)
+        return len(rows)
+    try: n += pull(now - dt.timedelta(days=2), now)                             # every pass: the last two days
+    except Exception as e: return 'activity error: %s %s' % (type(e).__name__, str(e)[:100])
+    if not h.get('act_done') and h.get('act_fail', 0) < 6:
+        end = dt.datetime.fromisoformat(h['act_from']).replace(tzinfo=dt.timezone.utc) if h.get('act_from') else now - dt.timedelta(days=2)
+        floor = now - dt.timedelta(days=ACT_BACKFILL_DAYS)
+        for _ in range(3):
+            if end <= floor: h['act_done'] = True; break
+            beg = end - dt.timedelta(days=1)
+            try: n += pull(beg, end); end = beg; h['act_from'] = iso(end); h['act_fail'] = 0
+            except Exception as e: h['act_fail'] = h.get('act_fail', 0) + 1; break
+    cut = (now - dt.timedelta(days=HIST_KEEP_DAYS)).strftime('%Y-%m-%dT%H:%M:%S')
+    for k in [k for k, r in deals.items() if str(r.get('open_t') or (r['closes'][0]['t'] if r['closes'] else '9')) < cut]: del deals[k]
+    out = dict(at=now.strftime('%Y-%m-%dT%H:%M:%S.000Z'), deals=deals, sample=h['sample'], act_from=h.get('act_from'), act_done=bool(h.get('act_done')), act_fail=h.get('act_fail', 0))
+    tmp = ACTS + '.tmp'
+    with open(tmp, 'w') as f: json.dump(out, f, separators=(',', ':'))
+    os.replace(tmp, ACTS)
+    return '%d rows read, %d deals' % (n, len(deals))
+
 def write(api=None):
     if os.environ.get('CAPITAL_DEMO', '1') != '1': return 'off'              # never anything but the demo
     api = api or A.Demo()
@@ -117,6 +175,8 @@ def write(api=None):
     msg = 'saved %d open, %d closed today' % (len(body['positions']), len(body['closed_today']))
     try: msg += ' | history: ' + update_hist(api, body)                       # never lets a history problem touch the live copy above
     except Exception as e: msg += ' | history error: %s %s' % (type(e).__name__, str(e)[:100])
+    try: msg += ' | details: ' + update_acts(api)                              # per-deal entry/stop/target/exit; same isolation
+    except Exception as e: msg += ' | details error: %s %s' % (type(e).__name__, str(e)[:100])
     return msg
 
 if __name__ == '__main__':
