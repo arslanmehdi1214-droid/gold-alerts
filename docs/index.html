@@ -2,7 +2,7 @@
 <html lang="en" data-theme="graphite">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="v48">
+<meta name="build" content="v49">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trading Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -205,6 +205,7 @@ body{min-height:100vh;transition:background .5s,color .5s}
 .mr:last-child{border-bottom:0}.mr .bar{height:5px;background:color-mix(in srgb,var(--ink) 8%,transparent);position:relative}.mr .bar i{position:absolute;top:0;bottom:0;left:0}
 .mr .n{color:var(--dim);font-size:11.5px;text-align:right}.mr .v{text-align:right;font-weight:600}
 .tp{display:grid;grid-template-columns:1fr auto;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12.5px}.tp:last-child{border-bottom:0}
+.dx{display:flex;gap:14px;margin-top:5px}.dx>span{display:flex;flex-direction:column;gap:1px}.dx i{font-style:normal;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}.dx b{font-size:11.5px;font-weight:600}.dxr{grid-column:1/-1;margin:-4px 0 8px}.tx:has(.dxr){padding-top:9px;padding-bottom:0}
 .tp small{display:block;color:var(--dim);font-size:11px;margin-top:2px}.tp .v{font-weight:600;align-self:center}
 .tgl{display:flex;gap:2px}.tgl button{border:0;background:transparent;color:var(--dim);font:600 10.5px var(--ui);letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;cursor:pointer;border-radius:3px}.tgl button.on{background:var(--goldsoft);color:var(--gold)}
 .tx{display:grid;grid-template-columns:100px 80px 1.3fr 1fr 1fr;gap:12px;align-items:center;padding:0 20px;min-height:40px;border-bottom:1px solid var(--line);font-size:12.5px}
@@ -902,13 +903,14 @@ rMarkets=function(S,pos,cl){
   g.innerHTML=`<div class="mdv"><div class="ls">${list}</div><div class="dt">${det}</div></div>`;
 };
 document.addEventListener('click',ev=>{const it=ev.target.closest('.mdv .it');if(!it)return;window.__mk=it.dataset.c;if(window.__S)rMarkets(window.__S,window.__S.positions||[],window.__S.closed||[])});
+const LEV={};async function loadLev(){try{const j=await fetch('https://arslanmehdi1214-droid.github.io/gold-alerts/demo.json?b='+Date.now(),{cache:'no-store'}).then(r=>r.json());(j.positions||[]).forEach(p=>{if(p.leverage&&p.dealId)LEV[p.dealId]=p.leverage})}catch(e){}}setInterval(loadLev,120000);loadLev();
 function rTrades3(pos){
   const sg=v=>(v>=0?'+':'')+fmt(v),tot=pos.reduce((a,p)=>a+p.upl,0);
   const tc=document.getElementById('tcount');if(tc)tc.innerHTML=pos.length?`<b>${pos.length}</b> open · <b class="num ${tot>=0?'pos':'neg'}">${sg(tot)} AED</b>`:'';
   const el=document.getElementById('trades');
-  const FX=3.6725,val=p=>p.epic==='USDJPY'?p.size*FX:p.size*p.level*FX,dd=p=>dp(ALIAS[p.epic]||p.epic);
-  const ACC=window.__ACC||{},eqty=(ACC.balance||0)+tot,mTot=Math.max(0,eqty-(ACC.available!=null?ACC.available:eqty)),nTot=pos.reduce((a,p)=>a+val(p),0)||1;
-  const mg=p=>p.leverage?{v:val(p)/p.leverage,x:1}:{v:mTot*val(p)/nTot,x:0};
+  const FX=3.6725,cpx=p=>{const c=p.direction==='BUY'?p.bid:p.offer;return c!=null?c:p.level},val=p=>p.epic==='USDJPY'?p.size*FX:p.size*cpx(p)*FX,lv=p=>p.leverage||LEV[p.dealId],dd=p=>dp(ALIAS[p.epic]||p.epic);
+  const ACC=window.__ACC||{},eqty=ACC.balance||0,mTot=Math.max(0,eqty-(ACC.available!=null?ACC.available:eqty)),nTot=pos.reduce((a,p)=>a+val(p),0)||1;
+  const mg=p=>lv(p)?{v:val(p)/lv(p),x:1}:{v:mTot*val(p)/nTot,x:0};
   const card=(p,i)=>{
     const buy=p.direction==='BUY',d=dd(p),hasSL=p.stop!=null,hasTP=p.profit!=null,w=p.upl>=0,m=mg(p),pc=eqty>0?m.v/eqty*100:0;
     const bBuy=buy?1:-1,bR=hasSL?Math.abs(p.level-p.stop):0,bT=hasTP?p.profit:(bR?p.level+bBuy*2*bR:null),bCur=buy?p.bid:p.offer;let bar='';
@@ -918,7 +920,7 @@ function rTrades3(pos){
       bar=`<div class="tr2b"><span class="sl-e"><i>SL</i><b class="num">${fmt(p.stop,d)}</b></span><div class="sl-t op" title="Stop is at entry: this trade can no longer lose"><i class="sl-f ${pw?'w':'l'}" style="left:${a}%;width:${wd}%"></i><u class="sl-k" style="left:${xe}%"></u><span class="sl-n a" style="left:${xe}%"><i>Entry</i><b class="num">${fmt(p.level,d)}</b></span><b class="sl-d ${pw?'w':'l'}" style="left:${xc}%"></b><span class="sl-r ${pw?'w':'l'}" style="left:${cl}%;top:-10px">protected</span></div><span class="sl-e r"><i>TP</i><b class="num">${hasTP?fmt(p.profit,d):'none'}</b></span></div>`}
     if(!bar)bar=`<div class="tr2b nbr"><span><i>SL</i> ${hasSL?fmt(p.stop,d):'none'}</span><span><i>Entry</i> ${fmt(p.level,d)}</span><span><i>TP</i> ${hasTP?fmt(p.profit,d):'none'}</span></div>`;
     return `<div class="tr2 ${w?'win':'loss'} rise" style="--i:${i+3}">
-      <div class="tr2h"><span class="sd ${buy?'buy':'sell'}">${p.direction}</span><b>${nm(p.epic)}</b><span class="tr2c num" title="Capital used: margin the broker holds for this trade">${m.x?'':'<i class="ap">≈ </i>'}${fmt(m.v,m.v<10?1:0)} AED</span><span class="hmob">${held(p.opened)}</span><span class="tr2p num ${w?'pos':'neg'}">${sg(p.upl)}<small>AED</small></span></div>
+      <div class="tr2h"><span class="sd ${buy?'buy':'sell'}">${p.direction}</span><b>${nm(p.epic)}</b><span class="tr2c num" title="Capital used: margin the broker holds for this trade">${m.x?'':'<i class="ap">≈ </i>'}${fmt(m.v,m.x?2:(m.v<10?1:0))} AED</span><span class="hmob">${held(p.opened)}</span><span class="tr2p num ${w?'pos':'neg'}">${sg(p.upl)}<small>AED</small></span></div>
       <div class="tr2s"><span class="hd2"><i class="lb">Held</i> <b>${held(p.opened)}</b></span></div>
       <span class="tr2pc num ${w?'pos':'neg'}">${sg(p.upl)}<small>AED</small></span>
       ${bar}
@@ -1065,12 +1067,20 @@ const sgn=v=>v>0?'+':v<0?'−':'';
 const aed=v=>`${sgn(v)}${fmt(Math.abs(v))}`;
 const dlab=k=>{const d=new Date(k+'T00:00:00Z');return d.getUTCDate()+' '+MON[d.getUTCMonth()]};
 const tdub=d=>d.toLocaleTimeString('en-US',{timeZone:'Asia/Dubai',hour:'numeric',minute:'2-digit'}).toLowerCase();
-function anRows(){
+let ACTD={deals:{}};const dec=v=>(String(v).split('.')[1]||'').length,fp=v=>v==null?'none':(+v).toFixed(dec(v));
+async function loadActs(){try{const j=await fetch('https://arslanmehdi1214-droid.github.io/gold-alerts/demo_acts.json?b='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(j&&j.deals){ACTD=j;if(typeof renderAn==='function'&&document.getElementById('an'))renderAn()}}catch(e){}}
+function dxPair(rows){const D=ACTD.deals||{},cl=[];let n=0;for(const id in D){const d=D[id];for(const c of d.closes||[]){if(c.level==null)continue;cl.push({d,c,i:n++,ct:new Date(/Z$/.test(c.t)?c.t:c.t+'Z').getTime(),sz:+c.size||0,ep:String(d.epic).toUpperCase()})}}
+ rows.forEach(r=>{r.dx=null;r.cands=cl.length?cl.filter(k=>k.ep===String(r.raw).toUpperCase()&&Math.abs(k.ct-r.t.getTime())<=15000):[]});
+ const G={};rows.forEach(r=>{if(r.cands.length){const s=r.cands.map(k=>k.i).join(',');(G[s]=G[s]||[]).push(r)}});
+ for(const s in G){const g=G[s].sort((a,b)=>Math.abs(a.aed)-Math.abs(b.aed)),cs=g[0].cands.slice().sort((a,b)=>a.sz-b.sz);if(g.length===cs.length)g.forEach((r,i)=>r.dx=cs[i])}}
+const dxl=r=>{if(!r.dx)return'';const d=r.dx.d,c=r.dx.c,f=(l,v)=>`<span><i>${l}</i><b class="num">${fp(v)}</b></span>`;return `<span class="dx">${f('SL',d.sl)}${f('Entry',d.entry)}${f('TP',d.tp)}${f('Exit',c.level)}</span>`};
+function anRows(){const R=anRows0();dxPair(R);return R}
+function anRows0(){
   const ds=new Date(SNAP.day_start||Date.now()).getTime();
   const seen=new Set((DH.tx||[]).map(x=>String(x.t).slice(0,19)+'|'+(+x.amount).toFixed(2)+'|'+x.name)),refs=new Set((DH.tx||[]).map(x=>x.ref).filter(Boolean));
   const live=(SNAP.closed||[]).filter(c=>!(c.ref&&refs.has(c.ref))&&!seen.has(String(c.t).slice(0,19)+'|'+(+c.amount).toFixed(2)+'|'+c.name));
   return (DH.tx||[]).concat(live).map(x=>{const ts=String(x.t),t=new Date(/Z$/.test(ts)?ts:ts+'Z'),k=Math.floor((t-ds)/864e5),dd=new Date(ds+k*864e5+4*36e5);
-    return {t,k,day:dd.toISOString().slice(0,10),name:nm(x.name),aed:+x.amount}}).sort((a,b)=>a.t-b.t)}
+    return {t,k,day:dd.toISOString().slice(0,10),name:nm(x.name),raw:x.name,aed:+x.amount}}).sort((a,b)=>a.t-b.t)}
 function anFilter(){
   const all=anRows(),lim={today:0,yday:-1,'7d':-6,'30d':-29,all:-1e9}[AN.p];
   return all.filter(r=>(AN.p==='yday'?r.k===-1:AN.p==='today'?r.k===0:r.k>=lim)&&(AN.m==='ALL'||r.name===AN.m))}
@@ -1120,7 +1130,7 @@ function renderAn(){
   if(!R.length){box.innerHTML='<div class="empty">No closed deals'+(AN.m!=='ALL'?' for '+AN.m:'')+' in this period.'+(AN.m!=='ALL'?' <a href="#" id="anall" style="color:var(--buy)">Show all markets</a>':'')+'</div>'+src;const al=document.getElementById('anall');if(al)al.onclick=e=>{e.preventDefault();AN.m='ALL';renderAn()};return}
   if(AN.tab==='tx'){
     let bal=0;const rows=R.map(r=>({...r,bal:(bal+=r.aed)})).reverse(),show=AN.all?rows:rows.slice(0,40);let last='';
-    box.innerHTML=`<div class="tx hd"><span>Date</span><span>Time</span><span>Market</span><span class="r">Result (AED)</span><span class="r">Running total</span></div>`+show.map(r=>{const dl=r.day,dd=dl===last?'':dlab(dl);last=dl;return `<div class="tx"><span>${dd}</span><span class="num" style="color:var(--dim)">${tdub(r.t)}</span><span>${r.name}</span><span class="r num ${r.aed>=0?'pos':'neg'}">${aed(r.aed)}</span><span class="r num">${bal<0?'':''}${aed(r.bal)}</span></div>`}).join('')+(rows.length>40?`<button class="more" id="anmore">${AN.all?'Show newest 40':'Show all '+rows.length}</button>`:'')+src;
+    box.innerHTML=`<div class="tx hd"><span>Date</span><span>Time</span><span>Market</span><span class="r">Result (AED)</span><span class="r">Running total</span></div>`+show.map(r=>{const dl=r.day,dd=dl===last?'':dlab(dl);last=dl;return `<div class="tx"><span>${dd}</span><span class="num" style="color:var(--dim)">${tdub(r.t)}</span><span>${r.name}</span><span class="r num ${r.aed>=0?'pos':'neg'}">${aed(r.aed)}</span><span class="r num">${bal<0?'':''}${aed(r.bal)}</span>${dxl(r)?'<span class="dxr">'+dxl(r)+'</span>':''}</div>`}).join('')+(rows.length>40?`<button class="more" id="anmore">${AN.all?'Show newest 40':'Show all '+rows.length}</button>`:'')+src;
     const mb=document.getElementById('anmore');if(mb)mb.onclick=()=>{AN.all=!AN.all;renderAn()};return}
   const n=R.length,win=R.filter(r=>r.aed>0),los=R.filter(r=>r.aed<0),gw=win.reduce((s,r)=>s+r.aed,0),gl=-los.reduce((s,r)=>s+r.aed,0),net=gw-gl,pf=gl>0?gw/gl:null,cp=win.length/n;
   const C=2*Math.PI*21;const ch=chart(R);
@@ -1136,11 +1146,11 @@ function renderAn(){
    <div class="an-g"><div>${ch.html}</div><div>
     <div class="sec">Your markets</div>${mk.map(([k,o])=>`<div class="mr"><b>${k}</b><span class="n">${o.n}</span><div class="bar"><i style="width:${Math.max(4,Math.abs(o.pl)/mx*100)}%;background:${o.pl>=0?'var(--buy)':'var(--sell)'}"></i></div><span class="v num ${o.pl>=0?'pos':'neg'}">${aed(o.pl)}</span></div>`).join('')}
     <div class="sec" style="margin-top:22px">Top deals <span class="tgl"><button data-top="profit" class="${AN.top==='profit'?'on':''}">Profit</button><button data-top="loss" class="${AN.top==='loss'?'on':''}">Loss</button></span></div>
-    ${top.map(r=>`<div class="tp"><span><b>${r.name}</b><small>${dlab(r.day)} · ${tdub(r.t)}</small></span><span class="v num ${r.aed>=0?'pos':'neg'}">${aed(r.aed)}</span></div>`).join('')}</div></div>`+src;
+    ${top.map(r=>`<div class="tp"><span><b>${r.name}</b><small>${dlab(r.day)} · ${tdub(r.t)}</small>${dxl(r)}</span><span class="v num ${r.aed>=0?'pos':'neg'}">${aed(r.aed)}</span></div>`).join('')}</div></div>`+src;
   bindChart(ch);
   box.querySelectorAll('[data-top]').forEach(b=>b.onclick=()=>{AN.top=b.dataset.top;renderAn()});
 }
-renderAn();
+renderAn();loadActs();setInterval(loadActs,120000);
 async function loadHist(){try{const h=await fetch('https://arslanmehdi1214-droid.github.io/gold-alerts/demo_hist.json',{cache:'no-store'}).then(r=>r.json());if(h&&h.tx&&h.tx.length&&h.tx.length!==DH.tx.length){DH.tx=h.tx;renderAn()}}catch(e){}}
 setInterval(loadHist,120000);loadHist();
 
