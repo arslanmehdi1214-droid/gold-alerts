@@ -2,7 +2,7 @@
 <html lang="en" data-theme="graphite">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="v51">
+<meta name="build" content="v54">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trading Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -305,6 +305,7 @@ html[data-ps="sharp"] .sd,html[data-ps="sharp"] .ago{border-radius:0}
 @media(max-width:1150px){.mgrid.g3,.mgrid.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.mrw{grid-template-columns:110px 1fr 130px}}
 @media(max-width:720px){.mgrid.g2,.mgrid.g3,.mgrid.g4{grid-template-columns:1fr}.mwt{grid-template-columns:1fr 1fr 1fr}.mwt .rc{display:none}}
 .quiet .rise,.quiet .pr .bar i,.quiet .rb .f,.quiet .gz .fgr,.quiet .hbar i{animation:none!important;opacity:1;transform:none}.quiet .draw{animation:none!important;stroke-dashoffset:0}
+.noanim .rise,.noanim .rise *{animation:none!important}.noanim .rise{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}.draw{stroke-dashoffset:0}}
 
 /* v11: tabs, sans fonts, slim clocks, mini market chips */
@@ -751,6 +752,7 @@ function sessInfo(z,p){const now=p.h*60+p.m,o=z.s[0]*60,c=z.s[1]*60,wi=WDN.index
   if(wk&&now>=o&&now<c)return {open:1,m:c-now};
   for(let d=(wk&&now<o)?0:1;d<9;d++){if((wi+d)%7<5)return {open:0,m:d*1440+o-now}}
   return {open:0,m:0}}
+const atD=m=>new Date(Date.now()+m*60000).toLocaleTimeString('en-US',{timeZone:'Asia/Dubai',hour:'numeric',minute:'2-digit'}).toLowerCase();
 function tickClocks(){
   const ms=Date.now()%1000;
   ZONES.forEach((z,i)=>{
@@ -761,7 +763,7 @@ function tickClocks(){
     if(g('now'))g('now').style.left=day*100+'%';
     const te=g('t');if(te)te.innerHTML=`${p.h%12||12}:${String(p.m).padStart(2,'0')}${CFG.ck==='digital'?`<span class="ss">:${String(p.s).padStart(2,'0')}</span>`:''}<small>${p.h<12?'am':'pm'}</small>`;
     const el=g('z'),st=document.querySelector('#s'+i+' span');if(!el||!st)return;
-    if(z.s){const r=sessInfo(z,p);el.classList.toggle('open',!!r.open);st.textContent=r.open?'Open · '+fmtDur(r.m)+' left':'Closed · opens in '+fmtDur(r.m)}else st.textContent=(z.home?'Your desk · ':'')+p.wd;
+    if(z.s){const r=sessInfo(z,p);el.classList.toggle('open',!!r.open);st.textContent=r.open?'Open · '+fmtDur(r.m)+' left · closes '+atD(r.m):'Closed · opens '+atD(r.m)+' · in '+fmtDur(r.m)}else st.textContent=(z.home?'Your desk · ':'')+p.wd;
   });
   requestAnimationFrame(tickClocks);
 }
@@ -1040,6 +1042,20 @@ async function live(){
   }catch(e){document.getElementById('upd').textContent='Offline · showing saved data';document.body.classList.remove('loading')}
 }
 SNAP.markets.forEach(m=>prev[m.code]=m.price);
+/* v54: live P&L like Capital.com - the broker box (balance, equity, open P&L, every trade) is re-read every 1 s while the page is open and in front; the Worker keeps one 2 s copy for all viewers */
+let fastBusy=false,fastOk=0;
+async function liveFast(){
+  if(document.hidden||fastBusy||DEMO_SRC!=='live'||Date.now()<(window.__na||0))return;
+  fastBusy=true;
+  try{const c=new AbortController(),t=setTimeout(()=>c.abort(),4000);const r=await fetch('https://desk-prices.arslanmehdi1214.workers.dev/demo',{cache:'no-store',signal:c.signal});clearTimeout(t);if(!r.ok)throw 0;const w=await r.json();if(!w||!w.account)throw 0;
+    SNAP.account=w.account;SNAP.positions=w.positions;SNAP.closed=w.closed_today;if(w.day_start_utc)SNAP.day_start=w.day_start_utc;
+    document.body.classList.add('noanim');render(SNAP,true);fastOk=Date.now();
+    const u=document.getElementById('upd');if(u&&!/P&L live/.test(u.textContent))u.textContent+=' · P&L live'}
+  catch(e){}finally{fastBusy=false}
+}
+/* every 1 s while you are using the page; after 5 min with no mouse/touch/key it slows to every 10 s so a forgotten tab does not burn the Worker's free daily limit */
+let lastAct=Date.now();['mousemove','mousedown','keydown','touchstart','scroll','visibilitychange'].forEach(e=>addEventListener(e,()=>{lastAct=Date.now()},{passive:true}));
+(function loopFast(){liveFast();setTimeout(loopFast,Date.now()-lastAct>300000?10000:1000)})();
 setInterval(live,20000);setInterval(tick,3000);live().then(tick);setTimeout(()=>document.body.classList.remove('loading'),6000);
 /* v31: if the browser served an old saved copy of this page, load the newest one once */
 (async()=>{try{const t=await fetch(location.href.split('#')[0].split('?')[0]+'?b='+Date.now(),{cache:'no-store'}).then(r=>r.text()),m=/name="build" content="([^"]+)"/.exec(t),me=document.querySelector('meta[name=build]').content;
@@ -1155,6 +1171,7 @@ setInterval(loadHist,120000);loadHist();
 
 /* tabs */
 function showTab(t){
+  document.body.classList.remove('noanim');window.__na=Date.now()+1600;
   document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));
   document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='pane-'+t));
   try{localStorage.setItem('td_tab',t)}catch(e){}
