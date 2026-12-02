@@ -1,5 +1,5 @@
 {
- "updated": "Thu 03 Dec \u00b7 2:00 am",
+ "updated": "Thu 03 Dec \u00b7 2:11 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -1627,7 +1627,7 @@
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": null,
+   "price": 160.819,
    "change_pips": null,
    "atr_pips": 77.4,
    "entries": [],
@@ -4186,8 +4186,8 @@
     }
    ],
    "feed_error": false,
-   "live_spread_pips": null,
-   "history_note": "history to 2026-12-02 (300 days) \u00b7 added 2026-12-02"
+   "live_spread_pips": 7.5,
+   "history_note": "history to 2026-12-02 (300 days)"
   },
   "OIL": {
    "code": "OIL",
@@ -5692,7 +5692,7 @@
    "feed_error": false,
    "epic": "OIL_CRUDE",
    "live_spread": null,
-   "history_note": "history to 2026-12-02 (60 days) \u00b7 added 2026-12-02"
+   "history_note": "history to 2026-12-02 (60 days)"
   },
   "US500": {
    "code": "US500",
@@ -5724,10 +5724,25 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": null,
-   "change": null,
+   "price": 7392.5,
+   "change": -0.2,
    "entries": [],
-   "spark": [],
+   "spark": [
+    [
+     "2:05 am",
+     7392.4,
+     7392.7,
+     7393.5,
+     7392.1
+    ],
+    [
+     "2:10 am",
+     7392.5,
+     7392.3,
+     7392.5,
+     7392.3
+    ]
+   ],
    "journal": {
     "since": "26 Nov 2026",
     "weekdays": 6,
@@ -8579,7 +8594,7 @@
    "picks_stale": false,
    "epic": "US500",
    "close_at": "12:30 am",
-   "history_note": "history to 2026-12-02 (50 days) \u00b7 added 2026-12-02"
+   "history_note": "history to 2026-12-02 (50 days)"
   },
   "US100": {
    "code": "US100",
@@ -8611,10 +8626,25 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": null,
-   "change": null,
+   "price": 27314.5,
+   "change": -9.1,
    "entries": [],
-   "spark": [],
+   "spark": [
+    [
+     "2:05 am",
+     27316.6,
+     27323.6,
+     27326.7,
+     27316.6
+    ],
+    [
+     "2:10 am",
+     27314.5,
+     27316.4,
+     27321.2,
+     27314.5
+    ]
+   ],
    "journal": {
     "since": "19 Oct 2026",
     "weekdays": 34,
@@ -10080,7 +10110,7 @@
    "feed_error": false,
    "epic": "US100",
    "close_at": "1:00 am",
-   "history_note": "history to 2026-12-02 (390 days) \u00b7 added 2026-12-02",
+   "history_note": "history to 2026-12-02 (390 days)",
    "fomc": null,
    "cpi": {
     "state": "closed",
@@ -10179,10 +10209,25 @@
    "regime": 0.216,
    "gap": null,
    "message": "Today is a BUY day (small traders crowded). The trade opens at 12:00 pm Dubai (10:00 broker). CALM market: at 10:00 the side can switch if GBP runs away from EUR overnight, or by the v1.12 price vote; no target; stop moves to entry + 5 pips once +0.25 x stop in profit.",
-   "price": null,
-   "change": null,
+   "price": 1.30087,
+   "change": -0.00021,
    "entries": [],
-   "spark": [],
+   "spark": [
+    [
+     "2:05 am",
+     1.30085,
+     1.30108,
+     1.30109,
+     1.30076
+    ],
+    [
+     "2:10 am",
+     1.30087,
+     1.30091,
+     1.30092,
+     1.30086
+    ]
+   ],
    "journal": {
     "since": "25 Nov 2026",
     "weekdays": 7,
@@ -12193,10 +12238,25 @@
    },
    "state": "none",
    "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break).",
-   "price": null,
-   "change": null,
+   "price": 95.347,
+   "change": -0.02,
    "entries": [],
-   "spark": [],
+   "spark": [
+    [
+     "2:00 am",
+     95.36,
+     95.37,
+     95.39,
+     95.36
+    ],
+    [
+     "2:05 am",
+     95.35,
+     95.36,
+     95.36,
+     95.34
+    ]
+   ],
    "journal": {
     "since": "30 Nov 2026",
     "weekdays": 4,
