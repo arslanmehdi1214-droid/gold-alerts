@@ -1,5 +1,5 @@
 {
- "updated": "Wed 02 Dec \u00b7 6:40 pm",
+ "updated": "Wed 02 Dec \u00b7 6:41 pm",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -32,9 +32,9 @@
    "feed_error": false,
    "state": "buy",
    "message": "BUY day \u2014 up to 2 BUY trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3646.96,
+   "price": 3647.24,
    "close_at": "12:50 am",
-   "change": 38.55,
+   "change": 38.83,
    "size": 0.1,
    "datr": 109.96,
    "open_now": 2,
@@ -1400,6 +1400,13 @@
      3651.0,
      3651.0,
      3644.65
+    ],
+    [
+     "6:40 pm",
+     3647.24,
+     3647.01,
+     3647.95,
+     3644.55
     ]
    ],
    "history": [
@@ -3008,8 +3015,8 @@
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "buy",
    "message": "PAPER BUY day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close.",
-   "price": 160.938,
-   "change_pips": 13.1,
+   "price": 160.898,
+   "change_pips": 9.1,
    "atr_pips": 75.1,
    "entries": [
     {
@@ -4409,6 +4416,13 @@
      161.064,
      161.067,
      160.926
+    ],
+    [
+     "6:40 pm",
+     160.898,
+     160.939,
+     160.972,
+     160.887
     ]
    ],
    "journal": {
@@ -7115,8 +7129,8 @@
    "net_label": "Net $ per barrel (v1.18)",
    "state": "buy",
    "message": "PAPER BUY day \u2014 v1.07: no more trades today (a buy only as the day's first trade). Close 25% at the part level, then move the stop to entry; everything closes at 11:00 pm Dubai. No new trades after 5:30 pm (one late first trade allowed).",
-   "price": 87.309,
-   "change": 1.6,
+   "price": 87.214,
+   "change": 1.5,
    "entries": [
     {
      "time": "5:06 am",
@@ -8457,6 +8471,13 @@
      86.95,
      87.31,
      86.92
+    ],
+    [
+     "6:40 pm",
+     87.21,
+     87.3,
+     87.33,
+     87.18
     ]
    ],
    "journal": {
@@ -9950,7 +9971,7 @@
    ],
    "feed_error": false,
    "epic": "OIL_CRUDE",
-   "live_spread": 0.04,
+   "live_spread": 0.023,
    "history_note": "history to 2026-12-01 (60 days)"
   },
   "US500": {
@@ -9981,11 +10002,37 @@
    "what_note": "Tracks whether live S&P signals do as well as the v1.12 MT4 test (500109 + Night V3 + Night V4 + Night V5 + Night V6 + Night V7). Decision after about 3 months.",
    "cost_note": "Results are index points per trade after 0.8 points of cost (Capital.com spread + slippage).",
    "net_label": "Net points (v1.12 rules)",
-   "state": "waiting",
-   "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). No night trade today (not a high-fear night, no gold+WTI shock, no weak-close + volume spike, no dollar-weak + breadth-narrow, no dollar-basket-weak + Europe-shock, no materials-weak + communications-rally, no credit-de-risking + industrials-weak, no duration-curve-steepening + tech-weak, no bank-loan-weak + E-mini COT net-long, no DJIA-COT-bullish-fast + crypto-risk-off, no MSCI-EM-COT-extreme-long + communications-weak, no Brazilian-Real-COT-bullish-fast + UST-2yr-COT-falling-fast, no UST5yr-COT-falling-fast + credit-de-risking, no Micro-Bitcoin-COT-slow + nat-gas-vs-WTI-divergence, no Ultra-T-Bond-COT-extreme-long + MSCI-EM-COT-extreme-long, no ES-asset-manager-COT-fast-bullish + staples-weak, no VIX-other-reportables-COT-fast-long-vol + CHF-COT-fast-bearish, no UST2yr-retail-COT-falling-fast + MSCI-EM-COT-falling-fast, no Utilities-retail-COT-falling-fast + transports-weak, no Sugar-COT-net-long + financials-weak, no Feeder-Cattle-COT-rising-fast + credit-de-risking, no VIX-Legacy-commercial-COT-fast-long-vol + Dollar-Index-COT-fast-bullish, no EURJPY-Legacy-noncommercial-COT-falling-fast + Bitcoin-rising-fast, no jobless-claims-falling-flat + EURJPY-Legacy-noncommercial-COT-falling-fast, no VVIX-vol-of-vol-falling-flat + defense-aerospace-vs-market-falling, no SPY-RSP-mega-cap-concentration-rising-fast + EURJPY-Legacy-noncommercial-COT-falling-fast, no TLT-SPY-flight-to-safety-rising-fast + AUD-Other-Reportables-COT-falling-fast, no XLE-SPY-energy-underperforming + CAD-leveraged-money-COT-falling-fast, no IWM-SPY-small-cap-breadth-weak + 3mo-T-bill-yield-falling-fast, no MTUM-SPY-momentum-running-hot + MXN-Other-Reportables-COT-falling-fast).",
-   "price": 7385.5,
-   "change": -17.8,
-   "entries": [],
+   "state": "sell",
+   "message": "PAPER SELL day: 1 trade today (1 running). Only SELL signals count today (max 3; no 2nd/3rd trade from 11:00 am New York or once the day is up half a stop). Each trade keeps its stop, no half-close; everything closes at 12:30 am Dubai (3:30 pm New York). No night trade today (not a high-fear night, no gold+WTI shock, no weak-close + volume spike, no dollar-weak + breadth-narrow, no dollar-basket-weak + Europe-shock, no materials-weak + communications-rally, no credit-de-risking + industrials-weak, no duration-curve-steepening + tech-weak, no bank-loan-weak + E-mini COT net-long, no DJIA-COT-bullish-fast + crypto-risk-off, no MSCI-EM-COT-extreme-long + communications-weak, no Brazilian-Real-COT-bullish-fast + UST-2yr-COT-falling-fast, no UST5yr-COT-falling-fast + credit-de-risking, no Micro-Bitcoin-COT-slow + nat-gas-vs-WTI-divergence, no Ultra-T-Bond-COT-extreme-long + MSCI-EM-COT-extreme-long, no ES-asset-manager-COT-fast-bullish + staples-weak, no VIX-other-reportables-COT-fast-long-vol + CHF-COT-fast-bearish, no UST2yr-retail-COT-falling-fast + MSCI-EM-COT-falling-fast, no Utilities-retail-COT-falling-fast + transports-weak, no Sugar-COT-net-long + financials-weak, no Feeder-Cattle-COT-rising-fast + credit-de-risking, no VIX-Legacy-commercial-COT-fast-long-vol + Dollar-Index-COT-fast-bullish, no EURJPY-Legacy-noncommercial-COT-falling-fast + Bitcoin-rising-fast, no jobless-claims-falling-flat + EURJPY-Legacy-noncommercial-COT-falling-fast, no VVIX-vol-of-vol-falling-flat + defense-aerospace-vs-market-falling, no SPY-RSP-mega-cap-concentration-rising-fast + EURJPY-Legacy-noncommercial-COT-falling-fast, no TLT-SPY-flight-to-safety-rising-fast + AUD-Other-Reportables-COT-falling-fast, no XLE-SPY-energy-underperforming + CAD-leveraged-money-COT-falling-fast, no IWM-SPY-small-cap-breadth-weak + 3mo-T-bill-yield-falling-fast, no MTUM-SPY-momentum-running-hot + MXN-Other-Reportables-COT-falling-fast).",
+   "price": 7388.5,
+   "change": -14.8,
+   "entries": [
+    {
+     "time": "6:40 pm",
+     "side": "SELL",
+     "name": "S&P 9:40 am New York opening move",
+     "src": "S&P",
+     "leg": 1,
+     "night": false,
+     "price": 7385.2,
+     "entry": 7385.2,
+     "stop": 7512.1,
+     "stop0": 7512.1,
+     "stop_pts": 126.9,
+     "half_px": null,
+     "half": false,
+     "size": "full",
+     "status": "open",
+     "exit": null,
+     "exit_time": null,
+     "res": null,
+     "res_sized": null,
+     "r": null,
+     "r_sized": null,
+     "live": -4.1,
+     "spread": 0.8
+    }
+   ],
    "spark": [
     [
      "2:05 am",
@@ -11379,14 +11426,21 @@
      7396.0,
      7396.3,
      7384.0
+    ],
+    [
+     "6:40 pm",
+     7388.5,
+     7385.2,
+     7388.5,
+     7382.2
     ]
    ],
    "journal": {
     "since": "26 Nov 2026",
     "weekdays": 5,
-    "trades": 3,
-    "days": 60.0,
-    "perday": 0.6,
+    "trades": 4,
+    "days": 80.0,
+    "perday": 0.8,
     "closed": 3,
     "win": 0.0,
     "pf": 0.0,
@@ -11400,7 +11454,17 @@
      "picks_seen": {
       "2026-12-02 15:24:00|1": "2026-12-02 15:25:13.392577"
      },
-     "legs_frozen": [],
+     "legs_frozen": [
+      {
+       "t": "2026-12-02 16:40:00",
+       "dir": -1,
+       "src": 1,
+       "name": "S&P 9:40 am New York opening move",
+       "leg": 1,
+       "entry": 7385.2,
+       "sd": 126.92678571428573
+      }
+     ],
      "stress": false,
      "v3": false,
      "v3_detail": {
@@ -11439,8 +11503,34 @@
      "date": "2026-12-02",
      "rules": "v1.27",
      "label": "Wed 02 Dec",
-     "side": null,
-     "trades": [],
+     "side": "SELL",
+     "trades": [
+      {
+       "time": "6:40 pm",
+       "side": "SELL",
+       "name": "S&P 9:40 am New York opening move",
+       "src": "S&P",
+       "leg": 1,
+       "night": false,
+       "price": 7385.2,
+       "entry": 7385.2,
+       "stop": 7512.1,
+       "stop0": 7512.1,
+       "stop_pts": 126.9,
+       "half_px": null,
+       "half": false,
+       "size": "full",
+       "status": "open",
+       "exit": null,
+       "exit_time": null,
+       "res": null,
+       "res_sized": null,
+       "r": null,
+       "r_sized": null,
+       "live": -4.1,
+       "spread": 0.8
+      }
+     ],
      "final": false
     },
     {
@@ -14264,8 +14354,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "buy",
    "message": "1 paper trade today (1 running). Each closes 25% (buys) / 15% (sells) at its part level, then the stop goes to the entry and trails 0.45 x range behind the best price; everything closes at the 1:00 am Dubai close. At most 2 trades a day.",
-   "price": 27268.7,
-   "change": -213.0,
+   "price": 27276.6,
+   "change": -205.1,
    "entries": [
     {
      "time": "5:24 pm",
@@ -14290,7 +14380,7 @@
      "res_sized": null,
      "r": null,
      "r_sized": null,
-     "live": -150.6,
+     "live": -142.7,
      "rwf": null,
      "spread": 1.8,
      "spread_live": 1.8
@@ -15689,6 +15779,13 @@
      27351.1,
      27353.7,
      27268.7
+    ],
+    [
+     "6:40 pm",
+     27276.6,
+     27270.6,
+     27282.3,
+     27250.7
     ]
    ],
    "journal": {
@@ -15736,7 +15833,7 @@
        "res_sized": null,
        "r": null,
        "r_sized": null,
-       "live": -150.6,
+       "live": -142.7,
        "rwf": null,
        "spread": 1.8,
        "spread_live": 1.8
@@ -17256,8 +17353,8 @@
    "regime": 0.284,
    "gap": -0.01,
    "message": "PAPER BUY at 1.30183 (12:00 pm Dubai). Stop 1.29471, no target - it closes at 1:45 am Dubai. CALM day: when price reaches 1.30361, move the stop to 1.30233 (entry + 5 pips).",
-   "price": 1.30229,
-   "change": 0.00119,
+   "price": 1.30255,
+   "change": 0.00145,
    "entries": [
     {
      "time": "12:00 pm",
@@ -17283,7 +17380,7 @@
      "res": null,
      "res_sized": null,
      "r": null,
-     "live": 3.1,
+     "live": 5.7,
      "spread": 1.5,
      "next": "Hold \u00b7 stop 1.29471 \u00b7 no target \u00b7 when price reaches 1.30361, MOVE THE STOP to 1.30233 (entry + 5 pips) \u00b7 no half-close \u00b7 closes at 1:45 am Dubai"
     }
@@ -18681,6 +18778,13 @@
      1.30211,
      1.3024,
      1.30194
+    ],
+    [
+     "6:40 pm",
+     1.30255,
+     1.3023,
+     1.30258,
+     1.30222
     ]
    ],
    "journal": {
@@ -18729,7 +18833,7 @@
        "res": null,
        "res_sized": null,
        "r": null,
-       "live": 3.1,
+       "live": 5.7,
        "spread": 1.5,
        "next": "Hold \u00b7 stop 1.29471 \u00b7 no target \u00b7 when price reaches 1.30361, MOVE THE STOP to 1.30233 (entry + 5 pips) \u00b7 no half-close \u00b7 closes at 1:45 am Dubai"
       }
@@ -20669,8 +20773,8 @@
    },
    "state": "waiting",
    "message": "Wednesday - checking the 10:00\u219214:00 broker move against its 60-day spread (enters 14:00 broker if big enough). v1.15 mid-range skip: yesterday's close sits 66% of the way up its past-250-close range (middle third) - rule A, AW, A16 and A12K sit out today.",
-   "price": 95.847,
-   "change": 1.47,
+   "price": 95.762,
+   "change": 1.39,
    "entries": [],
    "spark": [
     [
@@ -21904,6 +22008,13 @@
      95.54,
      95.86,
      95.51
+    ],
+    [
+     "6:40 pm",
+     95.76,
+     95.85,
+     95.87,
+     95.74
     ]
    ],
    "journal": {
