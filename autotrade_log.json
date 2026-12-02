@@ -1,20 +1,6 @@
 [
  {
   "action": "close rest",
-  "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (watchdog: past day-end 11:00 PM broker) {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 21:00, 23:00",
-  "market": "US100",
-  "ok": false,
-  "t": "Fri 27 Nov 1:40 AM"
- },
- {
-  "action": "close part",
-  "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (desk: eod) {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 21:00, 23:00",
-  "market": "US100",
-  "ok": false,
-  "t": "Fri 27 Nov 1:41 AM"
- },
- {
-  "action": "close rest",
   "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (desk: eod) {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 21:00, 23:00",
   "market": "US100",
   "ok": false,
@@ -2798,5 +2784,19 @@
   "market": "US500",
   "ok": true,
   "t": "Wed 2 Dec 6:41 PM"
+ },
+ {
+  "action": "OPEN BUY part",
+  "detail": "US100|2026-12-02|9:26 pm|BUY|US+10 H1 U2 only when vol high (>1.1) size 0.005 at 27409.0 stop 27026.9 target 27599.7 | trade risk 29.31 AED",
+  "market": "US100",
+  "ok": true,
+  "t": "Wed 2 Dec 9:27 PM"
+ },
+ {
+  "action": "OPEN BUY rest",
+  "detail": "US100|2026-12-02|9:26 pm|BUY|US+10 H1 U2 only when vol high (>1.1) size 0.016 at 27408.8 stop 27026.9 | trade risk 29.31 AED",
+  "market": "US100",
+  "ok": true,
+  "t": "Wed 2 Dec 9:27 PM"
  }
 ]
