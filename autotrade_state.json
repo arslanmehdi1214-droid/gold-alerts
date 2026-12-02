@@ -1,15 +1,15 @@
 {
- "balance": 1691.98,
+ "balance": 1690.76,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-02",
-  "pl": 8.52,
+  "pl": 6.04,
   "start_balance": 1676.43,
   "start_equity": 1676.43,
   "stopped": false
  },
- "open_positions": 5,
- "open_risk_aed": 87.38,
+ "open_positions": 1,
+ "open_risk_aed": 28.76,
  "risk_usd": 8.168822328114365,
  "trades": {
   "BRENT|2026-12-01|5:00 pm|SELL|WM1": {
@@ -389,25 +389,27 @@
    "opened_at": "Wed 2 Dec 5:25 PM",
    "overnight": false,
    "part": {
+    "closed_by": "desk: eod",
     "id": "00000000-7859-09c4-0495-7fc60004511e",
     "level": 27414.1,
-    "open": true,
+    "open": false,
     "size": 0.005,
     "tp": 27610.2
    },
    "part_x": 0.25,
    "px_adj": 0.0,
    "rest": {
+    "closed_by": "desk: eod",
     "id": "00000000-7859-09d9-0495-7fc60004511e",
     "level": 27414.0,
-    "open": true,
+    "open": false,
     "size": 0.016,
     "tp": null
    },
    "risk_aed": 29.31,
    "risk_usd": 8.17,
    "side": "BUY",
-   "state": "open",
+   "state": "closed",
    "stop": 27037.4
   },
   "US100|2026-12-02|9:26 pm|BUY|US+10 H1 U2 only when vol high (>1.1)": {
@@ -416,25 +418,27 @@
    "opened_at": "Wed 2 Dec 9:27 PM",
    "overnight": false,
    "part": {
+    "closed_by": "desk: eod",
     "id": "00000000-785b-eb94-0495-7fc60004511e",
     "level": 27409.0,
-    "open": true,
+    "open": false,
     "size": 0.005,
     "tp": 27599.7
    },
    "part_x": 0.25,
    "px_adj": 0.0,
    "rest": {
+    "closed_by": "desk: eod",
     "id": "00000000-785b-eba3-0495-7fc60004511e",
     "level": 27408.8,
-    "open": true,
+    "open": false,
     "size": 0.016,
     "tp": null
    },
    "risk_aed": 29.31,
    "risk_usd": 8.17,
    "side": "BUY",
-   "state": "open",
+   "state": "closed",
    "stop": 27026.9
   },
   "US500|2026-11-30|6:40 pm|SELL|S&P yesterday high swept (2pm scan), back inside -> reverse": {
