@@ -2,7 +2,7 @@
 <html lang="en" data-theme="graphite">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="v49">
+<meta name="build" content="v50">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trading Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -767,7 +767,7 @@ function tickClocks(){
   requestAnimationFrame(tickClocks);
 }
 /* helpers */
-function countUp(el,to,{d=2,sign=false,dur=1300}={}){const t0=performance.now();(function f(t){const k=dur?Math.min(1,(t-t0)/dur):1,e=1-Math.pow(1-k,4),v=to*e;el.firstChild.textContent=(sign&&v>=0?'+':'')+fmt(v,d);if(k<1)requestAnimationFrame(f)})(t0)}
+function countUp(el,to,{d=2,sign=false,dur=1300}={}){const t0=performance.now(),tok=el.__cu=(el.__cu||0)+1;(function f(t){if(el.__cu!==tok)return;const k=dur?Math.min(1,(t-t0)/dur):1,e=1-Math.pow(1-k,4),v=to*e;el.firstChild.textContent=(sign&&v>=0?'+':'')+fmt(v,d);if(k<1)requestAnimationFrame(f)})(t0)}
 function spark(vals,up,W=120,H=34){
   const mn=Math.min(...vals),mx=Math.max(...vals),r=(mx-mn)||1;
   const pts=vals.map((v,i)=>[i/(vals.length-1)*(W-6),H-4-((v-mn)/r)*(H-8)]);
