@@ -135,34 +135,51 @@ def _act_apply(deals, a):
             if d.get('stopLevel') is not None: r['sl'] = d.get('stopLevel')
             if d.get('limitLevel') is not None: r['tp'] = d.get('limitLevel')
 
+def _actget(api, path):
+    """3 Dec: like _get but keeps Capital's own error text, so a failure shows up in docs/demo_acts.json (errs) instead of vanishing."""
+    r = api.req('GET', path)
+    if r.status_code != 200: raise RuntimeError('HTTP %s %s' % (r.status_code, (r.text or '')[:150].replace('\n', ' ')))
+    return r.json()
+
 def update_acts(api, now=None):
     """Writes docs/demo_acts.json = per-deal details read from Capital.com's own activity list (today + a one-time look-back).
-    Any failure only goes into the returned text; the first rows are kept as 'sample' so the real field names can be checked."""
+    3 Dec: the file is ALWAYS written (even when Capital refuses a request) with the reason in 'errs' and the call style that worked in 'via';
+    each window is tried as from/to, then as lastPeriod when it ends now. The first rows are kept as 'sample' so the real field names can be checked."""
     now = now or dt.datetime.now(dt.timezone.utc)
     h = _acts_load(); deals = h['deals']; iso = lambda x: x.strftime('%Y-%m-%dT%H:%M:%S'); n = 0
+    errs = []; via = [h.get('via')]
     def pull(beg, end):
-        j = _get(api, '/api/v1/history/activity?from=%s&to=%s&detailed=true' % (iso(beg), iso(end)))
-        rows = j.get('activities') or []
-        if rows and len(h['sample']) < 3: h['sample'].extend(rows[:3 - len(h['sample'])])
-        for a in sorted(rows, key=lambda x: str(x.get('dateUTC') or x.get('date') or '')): _act_apply(deals, a)
-        return len(rows)
-    try: n += pull(now - dt.timedelta(days=2), now)                             # every pass: the last two days
-    except Exception as e: return 'activity error: %s %s' % (type(e).__name__, str(e)[:100])
-    if not h.get('act_done') and h.get('act_fail', 0) < 6:
+        paths = [('from-to', '/api/v1/history/activity?from=%s&to=%s&detailed=true' % (iso(beg), iso(end)))]
+        if (now - end).total_seconds() < 120:
+            paths.append(('lastPeriod', '/api/v1/history/activity?lastPeriod=%d&detailed=true' % max(10, int((now - beg).total_seconds()))))
+        last = None
+        for name, path in ([x for x in paths if x[0] == via[0]] + [x for x in paths if x[0] != via[0]]):
+            try: j = _actget(api, path)
+            except Exception as e: last = '%s: %s %s' % (name, type(e).__name__, str(e)[:170]); continue
+            rows = j.get('activities') or []
+            if rows and len(h['sample']) < 3: h['sample'].extend(rows[:3 - len(h['sample'])])
+            for a in sorted(rows, key=lambda x: str(x.get('dateUTC') or x.get('date') or '')): _act_apply(deals, a)
+            via[0] = name
+            return len(rows)
+        raise RuntimeError(last or 'no call style worked')
+    for beg, end in ((now - dt.timedelta(days=1), now), (now - dt.timedelta(days=2), now - dt.timedelta(days=1))):   # every pass: the last two days, one day per call
+        try: n += pull(beg, end)
+        except Exception as e: errs.append('%s %s' % (type(e).__name__, str(e)[:200]))
+    if not h.get('act_done') and h.get('act_fail', 0) < 6 and not errs:
         end = dt.datetime.fromisoformat(h['act_from']).replace(tzinfo=dt.timezone.utc) if h.get('act_from') else now - dt.timedelta(days=2)
         floor = now - dt.timedelta(days=ACT_BACKFILL_DAYS)
         for _ in range(3):
             if end <= floor: h['act_done'] = True; break
             beg = end - dt.timedelta(days=1)
             try: n += pull(beg, end); end = beg; h['act_from'] = iso(end); h['act_fail'] = 0
-            except Exception as e: h['act_fail'] = h.get('act_fail', 0) + 1; break
+            except Exception as e: h['act_fail'] = h.get('act_fail', 0) + 1; errs.append('backfill ' + str(e)[:200]); break
     cut = (now - dt.timedelta(days=HIST_KEEP_DAYS)).strftime('%Y-%m-%dT%H:%M:%S')
     for k in [k for k, r in deals.items() if str(r.get('open_t') or (r['closes'][0]['t'] if r['closes'] else '9')) < cut]: del deals[k]
-    out = dict(at=now.strftime('%Y-%m-%dT%H:%M:%S.000Z'), deals=deals, sample=h['sample'], act_from=h.get('act_from'), act_done=bool(h.get('act_done')), act_fail=h.get('act_fail', 0))
+    out = dict(at=now.strftime('%Y-%m-%dT%H:%M:%S.000Z'), deals=deals, sample=h['sample'], act_from=h.get('act_from'), act_done=bool(h.get('act_done')), act_fail=h.get('act_fail', 0), via=via[0], errs=errs[-3:])
     tmp = ACTS + '.tmp'
     with open(tmp, 'w') as f: json.dump(out, f, separators=(',', ':'))
     os.replace(tmp, ACTS)
-    return '%d rows read, %d deals' % (n, len(deals))
+    return '%d rows read, %d deals%s' % (n, len(deals), (', ' + errs[-1]) if errs else '')
 
 def write(api=None):
     if os.environ.get('CAPITAL_DEMO', '1') != '1': return 'off'              # never anything but the demo
