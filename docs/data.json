@@ -1,5 +1,5 @@
 {
- "updated": "Fri 04 Dec \u00b7 1:14 am",
+ "updated": "Fri 04 Dec \u00b7 1:15 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -38,9 +38,9 @@
    "feed_error": false,
    "state": "buy",
    "message": "BUY day \u2014 up to 2 BUY trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3739.15,
+   "price": 3738.86,
    "close_at": "12:50 am",
-   "change": 76.84,
+   "change": 76.55,
    "size": 0.1,
    "datr": 107.19,
    "open_now": 2,
@@ -1955,10 +1955,10 @@
     ],
     [
      "1:10 am",
-     3739.15,
+     3738.86,
      3740.14,
      3740.82,
-     3738.84
+     3737.93
     ]
    ],
    "history": [
@@ -5520,7 +5520,7 @@
      160.85,
      160.878,
      160.878,
-     160.847
+     160.845
     ]
    ],
    "journal": {
@@ -8198,8 +8198,8 @@
    "net_label": "Net $ per barrel (v1.18)",
    "state": "sell",
    "message": "PAPER SELL day \u2014 later signals today are SELL only. Supply day: hold the whole sell (no part-close), the stop stays where it is; everything closes at 11:00 pm Dubai. No new trades after 5:30 pm (one late first trade allowed).",
-   "price": 83.641,
-   "change": -3.11,
+   "price": 83.636,
+   "change": -3.12,
    "entries": [
     {
      "time": "6:58 am",
@@ -16553,8 +16553,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "sell",
    "message": "2 paper trades today (0 running). Each closes 25% (buys) / 15% (sells) at its part level, then the stop goes to the entry and trails 0.45 x range behind the best price; everything closes at the 1:00 am Dubai close. At most 2 trades a day.",
-   "price": 27606.3,
-   "change": 282.7,
+   "price": 27604.5,
+   "change": 280.9,
    "entries": [
     {
      "time": "2:00 pm",
@@ -18555,7 +18555,7 @@
     ],
     [
      "1:10 am",
-     27606.3,
+     27604.5,
      27599.5,
      27616.7,
      27594.4
@@ -20146,7 +20146,7 @@
     "stop": 27277.7,
     "target": 27942.8,
     "r": 332.55,
-    "live_pts": -3.9,
+    "live_pts": -5.7,
     "note": "NDX-vs-WTI Continuation (LIVE): long from 2026-12-03 22:59:00, stop 27277.7 / target 27942.8 (R=332.55), force-closes at the next trading day's RTH close if neither hits first."
    }
   },
@@ -20181,9 +20181,9 @@
    "mode": "calm",
    "regime": 0.216,
    "gap": -0.201,
-   "message": "PAPER BUY at 1.29753 (12:00 pm Dubai). Stop 1.29060, no target - it closes at 1:45 am Dubai. CALM day: when price reaches 1.29926, move the stop to 1.29803 (entry + 5 pips).",
-   "price": 1.29677,
-   "change": -0.00431,
+   "message": "PAPER BUY at 1.29753 (12:00 pm Dubai). Stop 1.29060, no target - it closes at 1:45 am Dubai. CALM day: when price reaches 1.29926, move the stop to 1.29803 (entry + 5 pips). (CFTC site not reachable (ConnectionError) - using the saved report.)",
+   "price": 1.29686,
+   "change": -0.00422,
    "entries": [
     {
      "time": "12:00 pm",
@@ -20209,7 +20209,7 @@
      "res": null,
      "res_sized": null,
      "r": null,
-     "live": -9.1,
+     "live": -8.2,
      "spread": 1.5,
      "next": "Hold \u00b7 stop 1.29060 \u00b7 no target \u00b7 when price reaches 1.29926, MOVE THE STOP to 1.29803 (entry + 5 pips) \u00b7 no half-close \u00b7 closes at 1:45 am Dubai"
     }
@@ -22156,9 +22156,9 @@
     ],
     [
      "1:10 am",
-     1.29677,
+     1.29686,
      1.29661,
-     1.29681,
+     1.29692,
      1.29659
     ]
    ],
@@ -22208,7 +22208,7 @@
        "res": null,
        "res_sized": null,
        "r": null,
-       "live": -9.1,
+       "live": -8.2,
        "spread": 1.5,
        "next": "Hold \u00b7 stop 1.29060 \u00b7 no target \u00b7 when price reaches 1.29926, MOVE THE STOP to 1.29803 (entry + 5 pips) \u00b7 no half-close \u00b7 closes at 1:45 am Dubai"
       }
@@ -23894,7 +23894,7 @@
    "open_at": "12:00 pm",
    "signal": "BUY",
    "layer": 2,
-   "cftc_note": null,
+   "cftc_note": "CFTC site not reachable (ConnectionError) - using the saved report",
    "report": "2026-11-24",
    "range_pips": 69.3,
    "cftc": {
@@ -24278,8 +24278,8 @@
    },
    "state": "none",
    "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break).",
-   "price": 92.325,
-   "change": -3.04,
+   "price": 92.32,
+   "change": -3.05,
    "entries": [],
    "spark": [
     [
@@ -26055,7 +26055,7 @@
     ],
     [
      "1:10 am",
-     92.33,
+     92.32,
      92.32,
      92.36,
      92.32
