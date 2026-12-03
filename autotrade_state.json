@@ -1,15 +1,15 @@
 {
- "balance": 1692.45,
+ "balance": 1692.41,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-03",
-  "pl": 1.59,
+  "pl": 1.51,
   "start_balance": 1689.85,
   "start_equity": 1689.85,
   "stopped": false
  },
- "open_positions": 1,
- "open_risk_aed": 9.66,
+ "open_positions": 3,
+ "open_risk_aed": 38.85,
  "risk_usd": 8.168822328114365,
  "trades": {
   "BRENT|2026-12-01|5:00 pm|SELL|WM1": {
@@ -840,6 +840,33 @@
    "side": "BUY",
    "state": "closed",
    "stop": 160.784
+  },
+  "USDJPY|2026-12-03|8:00 am|BUY|Last-week break": {
+   "desk_price": 160.789,
+   "market": "USDJPY",
+   "opened_at": "Thu 3 Dec 8:01 AM",
+   "overnight": false,
+   "part": {
+    "id": "00000000-7860-e8b9-0495-7fc60004511e",
+    "level": 160.81,
+    "open": true,
+    "size": 600.0,
+    "tp": 160.84
+   },
+   "part_x": 0.3,
+   "px_adj": 0.0,
+   "rest": {
+    "id": "00000000-7860-e8c8-0495-7fc60004511e",
+    "level": 160.81,
+    "open": true,
+    "size": 1600.0,
+    "tp": null
+   },
+   "risk_aed": 29.19,
+   "risk_usd": 8.17,
+   "side": "BUY",
+   "state": "open",
+   "stop": 160.208
   }
  },
  "untracked_seen": {}
