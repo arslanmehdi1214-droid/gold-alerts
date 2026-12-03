@@ -1,12 +1,5 @@
 [
  {
-  "action": "close rest",
-  "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (watchdog: past day-end 11:00 PM broker) {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 21:00, 23:00",
-  "market": "US100",
-  "ok": false,
-  "t": "Fri 27 Nov 1:43 AM"
- },
- {
   "action": "close part",
   "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (desk: eod) {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 21:00, 23:00",
   "market": "US100",
@@ -2798,5 +2791,12 @@
   "market": "USDJPY",
   "ok": true,
   "t": "Thu 3 Dec 6:09 AM"
+ },
+ {
+  "action": "OPEN SELL rest",
+  "detail": "OIL|2026-12-03|6:58 am|SELL|Last week's high/low size 1.1 at 86.171 stop 88.56 | trade risk 9.66 AED",
+  "market": "OIL",
+  "ok": true,
+  "t": "Thu 3 Dec 6:59 AM"
  }
 ]
