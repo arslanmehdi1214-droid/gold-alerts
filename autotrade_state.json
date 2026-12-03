@@ -1,15 +1,15 @@
 {
- "balance": 1712.08,
+ "balance": 1714.76,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-03",
-  "pl": 49.38,
+  "pl": 63.5,
   "start_balance": 1689.85,
   "start_equity": 1689.85,
   "stopped": false
  },
- "open_positions": 5,
- "open_risk_aed": 97.04,
+ "open_positions": 3,
+ "open_risk_aed": 87.6,
  "risk_usd": 8.168822328114365,
  "trades": {
   "BRENT|2026-12-01|5:00 pm|SELL|WM1": {
@@ -558,25 +558,27 @@
    "opened_at": "Thu 3 Dec 4:11 PM",
    "overnight": false,
    "part": {
+    "closed_by": "Capital.com stop/target",
     "id": "00000000-7865-b163-0495-7fc60004511e",
     "level": 27048.9,
-    "open": true,
+    "open": false,
     "size": 0.001,
     "tp": 26914.4
    },
    "part_x": 0.15,
    "px_adj": 0.0,
    "rest": {
+    "closed_by": "Capital.com stop/target",
     "id": "00000000-7865-b172-0495-7fc60004511e",
     "level": 27048.0,
-    "open": true,
+    "open": false,
     "size": 0.01,
     "tp": null
    },
    "risk_aed": 9.44,
    "risk_usd": 2.72,
    "side": "SELL",
-   "state": "open",
+   "state": "closed",
    "stop": 27264.8
   },
   "US500|2026-11-30|6:40 pm|SELL|S&P yesterday high swept (2pm scan), back inside -> reverse": {
