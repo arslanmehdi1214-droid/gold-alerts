@@ -116,24 +116,39 @@ def _acts_load():
     except Exception: pass
     return dict(deals={}, sample=[], act_from=None, act_done=False, act_fail=0)
 
+ACT_VER = 2    # 3 Dec: bump = throw the saved per-deal file away once and rebuild it (the v1 parser missed Capital's real fields)
+
 def _act_apply(deals, a):
-    """2 Dec: one Capital.com activity row -> per-deal record. Capital's own numbers (read-only): entry level, stop, target, exit level,
-    exit time. A close row may carry its own dealId, so every action is booked on its affectedDealId when there is one."""
-    d = a.get('details') or {}
-    for ac in (d.get('actions') or [{}]):
+    """3 Dec (v2): one Capital.com activity row -> per-deal record, using the fields Capital really sends (seen in demo_acts.json sample 3 Dec):
+    an OPEN row = type POSITION, status ACCEPTED, details.workingOrderId present, details.level = entry, stopLevel, profitLevel (target; limitLevel too if ever sent).
+    A CLOSE row = a POSITION row on the SAME dealId WITHOUT workingOrderId (details.level = exit) - inferred, flagged inferred=True, to be confirmed from the `kinds` samples;
+    rows that carry details.actions (POSITION_OPENED / _CLOSED / _PARTIALLY_CLOSED / ..AMENDED) are still booked on their affectedDealId as before.
+    WORKING_ORDER rows and anything not ACCEPTED are ignored (they were the 890-junk-deals in v1)."""
+    d = a.get('details') or {}; t = a.get('dateUTC') or a.get('date')
+    acts = d.get('actions') or []
+    for ac in acts:
         did = ac.get('affectedDealId') or a.get('dealId'); typ = str(ac.get('actionType') or '')
         if not did: continue
         r = deals.setdefault(did, dict(epic=a.get('epic'), dir=d.get('direction'), closes=[]))
         r['epic'] = r.get('epic') or a.get('epic'); r['dir'] = r.get('dir') or d.get('direction')
-        t = a.get('dateUTC') or a.get('date')
         if typ == 'POSITION_OPENED':
-            r.update(open_t=t, entry=d.get('level'), size=d.get('size'), sl0=d.get('stopLevel'), sl=d.get('stopLevel'), tp=d.get('limitLevel'))
+            r.update(open_t=t, entry=d.get('level'), size=d.get('size'), sl0=d.get('stopLevel'), sl=d.get('stopLevel'), tp=d.get('profitLevel', d.get('limitLevel')))
         elif typ in ('POSITION_CLOSED', 'POSITION_PARTIALLY_CLOSED'):
             c = dict(t=t, level=d.get('level'), size=d.get('size'), src=a.get('source'), part=(typ != 'POSITION_CLOSED'))
             if c not in r['closes']: r['closes'].append(c)
         elif 'AMENDED' in typ:
             if d.get('stopLevel') is not None: r['sl'] = d.get('stopLevel')
-            if d.get('limitLevel') is not None: r['tp'] = d.get('limitLevel')
+            if d.get('profitLevel', d.get('limitLevel')) is not None: r['tp'] = d.get('profitLevel', d.get('limitLevel'))
+    if acts or str(a.get('type')) != 'POSITION' or str(a.get('status')) != 'ACCEPTED' or not a.get('dealId'): return
+    did = a['dealId']
+    r = deals.setdefault(did, dict(epic=a.get('epic'), dir=None, closes=[]))
+    r['epic'] = r.get('epic') or a.get('epic')
+    if d.get('workingOrderId'):                            # OPEN row
+        r.update(dir=d.get('direction'), open_t=t, entry=d.get('level'), size=d.get('size'), sl0=d.get('stopLevel'), sl=r.get('sl') if r.get('sl') is not None else d.get('stopLevel'),
+                 tp=d.get('profitLevel', d.get('limitLevel')))
+    elif d.get('level') is not None:                       # CLOSE row (inferred): same dealId, no workingOrderId
+        c = dict(t=t, level=d.get('level'), size=d.get('size'), src=a.get('source'), part=False, inferred=True)
+        if not any(x.get('t') == c['t'] and x.get('level') == c['level'] for x in r['closes']): r['closes'].append(c)
 
 def _actget(api, path):
     """3 Dec: like _get but keeps Capital's own error text, so a failure shows up in docs/demo_acts.json (errs) instead of vanishing."""
@@ -146,7 +161,9 @@ def update_acts(api, now=None):
     3 Dec: the file is ALWAYS written (even when Capital refuses a request) with the reason in 'errs' and the call style that worked in 'via';
     each window is tried as from/to, then as lastPeriod when it ends now. The first rows are kept as 'sample' so the real field names can be checked."""
     now = now or dt.datetime.now(dt.timezone.utc)
-    h = _acts_load(); deals = h['deals']; iso = lambda x: x.strftime('%Y-%m-%dT%H:%M:%S'); n = 0
+    h = _acts_load()
+    if h.get('ver') != ACT_VER: h = dict(deals={}, sample=[], act_from=None, act_done=False, act_fail=0, kinds=[], ver=ACT_VER)      # one-time rebuild with the v2 parser
+    h.setdefault('kinds', []); deals = h['deals']; iso = lambda x: x.strftime('%Y-%m-%dT%H:%M:%S'); n = 0
     errs = []; via = [h.get('via')]
     def pull(beg, end):
         paths = [('from-to', '/api/v1/history/activity?from=%s&to=%s&detailed=true' % (iso(beg), iso(end)))]
@@ -158,7 +175,10 @@ def update_acts(api, now=None):
             except Exception as e: last = '%s: %s %s' % (name, type(e).__name__, str(e)[:170]); continue
             rows = j.get('activities') or []
             if rows and len(h['sample']) < 3: h['sample'].extend(rows[:3 - len(h['sample'])])
-            for a in sorted(rows, key=lambda x: str(x.get('dateUTC') or x.get('date') or '')): _act_apply(deals, a)
+            for a in sorted(rows, key=lambda x: str(x.get('dateUTC') or x.get('date') or '')):
+                _act_apply(deals, a)
+                k = '|'.join([str(a.get('type')), str(a.get('status')), str(a.get('source')), ','.join(sorted((a.get('details') or {}).keys()))])      # one real sample of every row shape, to check the parser against
+                if len(h['kinds']) < 24 and not any(x.get('k') == k for x in h['kinds']): h['kinds'].append(dict(k=k, row=a))
             via[0] = name
             return len(rows)
         raise RuntimeError(last or 'no call style worked')
@@ -175,7 +195,7 @@ def update_acts(api, now=None):
             except Exception as e: h['act_fail'] = h.get('act_fail', 0) + 1; errs.append('backfill ' + str(e)[:200]); break
     cut = (now - dt.timedelta(days=HIST_KEEP_DAYS)).strftime('%Y-%m-%dT%H:%M:%S')
     for k in [k for k, r in deals.items() if str(r.get('open_t') or (r['closes'][0]['t'] if r['closes'] else '9')) < cut]: del deals[k]
-    out = dict(at=now.strftime('%Y-%m-%dT%H:%M:%S.000Z'), deals=deals, sample=h['sample'], act_from=h.get('act_from'), act_done=bool(h.get('act_done')), act_fail=h.get('act_fail', 0), via=via[0], errs=errs[-3:])
+    out = dict(at=now.strftime('%Y-%m-%dT%H:%M:%S.000Z'), deals=deals, sample=h['sample'], act_from=h.get('act_from'), act_done=bool(h.get('act_done')), act_fail=h.get('act_fail', 0), via=via[0], errs=errs[-3:], ver=ACT_VER, kinds=h['kinds'])
     tmp = ACTS + '.tmp'
     with open(tmp, 'w') as f: json.dump(out, f, separators=(',', ':'))
     os.replace(tmp, ACTS)
