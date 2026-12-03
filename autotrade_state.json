@@ -1,15 +1,15 @@
 {
- "balance": 1730.29,
+ "balance": 1726.87,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-03",
-  "pl": 86.36,
+  "pl": 79.52,
   "start_balance": 1689.85,
   "start_equity": 1689.85,
   "stopped": false
  },
- "open_positions": 3,
- "open_risk_aed": 87.6,
+ "open_positions": 1,
+ "open_risk_aed": 28.0,
  "risk_usd": 8.168822328114365,
  "trades": {
   "BRENT|2026-12-01|5:00 pm|SELL|WM1": {
@@ -208,16 +208,17 @@
    "part_x": 0.0,
    "px_adj": 0.0,
    "rest": {
+    "closed_by": "desk: close_now",
     "id": "00000000-7862-0bee-0495-7fc60004511e",
     "level": 3685.33,
-    "open": true,
+    "open": false,
     "size": 0.15,
     "tp": null
    },
    "risk_aed": 29.8,
    "risk_usd": 8.17,
    "side": "BUY",
-   "state": "open",
+   "state": "closed",
    "stop": 3625.14
   },
   "GOLD|2026-12-03|2:11 pm|BUY|N5 weekR1": {
@@ -228,16 +229,17 @@
    "part_x": 0.0,
    "px_adj": 0.0,
    "rest": {
+    "closed_by": "desk: close_now",
     "id": "00000000-7864-533d-0495-7fc60004511e",
     "level": 3722.45,
-    "open": true,
+    "open": false,
     "size": 0.15,
     "tp": null
    },
    "risk_aed": 29.8,
    "risk_usd": 8.17,
    "side": "BUY",
-   "state": "open",
+   "state": "closed",
    "stop": 3667.9
   },
   "OIL|2026-11-30|12:13 pm|SELL|Whole dollar": {
