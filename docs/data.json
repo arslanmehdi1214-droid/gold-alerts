@@ -1,5 +1,5 @@
 {
- "updated": "Fri 04 Dec \u00b7 3:04 am",
+ "updated": "Fri 04 Dec \u00b7 3:05 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -13,9 +13,9 @@
    "feed_error": false,
    "state": "waiting",
    "message": "Waiting for the first signal (signals can come until 9:00 pm Dubai).",
-   "price": 3728.86,
+   "price": 3730.57,
    "close_at": "12:50 am",
-   "change": -5.85,
+   "change": -4.14,
    "size": 0.1,
    "datr": 113.27,
    "open_now": 0,
@@ -23,7 +23,7 @@
    "spark": [
     [
      "3:00 am",
-     3728.86,
+     3730.57,
      3734.71,
      3735.63,
      3726.31
@@ -1635,7 +1635,7 @@
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 160.912,
+   "price": 160.915,
    "change_pips": null,
    "atr_pips": 78.8,
    "entries": [],
@@ -4256,13 +4256,13 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 83.809,
-   "change": 0.06,
+   "price": 83.839,
+   "change": 0.09,
    "entries": [],
    "spark": [
     [
      "3:00 am",
-     83.81,
+     83.84,
      83.74,
      83.95,
      83.74
@@ -5681,8 +5681,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": 7408.9,
-   "change": 7.2,
+   "price": 7411.7,
+   "change": 10.0,
    "entries": [],
    "spark": [
     [
@@ -5764,7 +5764,7 @@
     ],
     [
      "3:00 am",
-     7408.9,
+     7411.7,
      7405.4,
      7412.1,
      7405.1
@@ -8690,8 +8690,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27651.4,
-   "change": 39.3,
+   "price": 27673.3,
+   "change": 61.2,
    "entries": [],
    "spark": [
     [
@@ -8773,9 +8773,9 @@
     ],
     [
      "3:00 am",
-     27651.4,
+     27673.3,
      27649.8,
-     27673.4,
+     27673.5,
      27630.9
     ]
    ],
@@ -10335,7 +10335,7 @@
     "stop": 27277.7,
     "target": 27942.8,
     "r": 332.55,
-    "live_pts": 41.2,
+    "live_pts": 63.1,
     "note": "NDX-vs-WTI Continuation (LIVE): long from 2026-12-03 22:59:00, stop 27277.7 / target 27942.8 (R=332.55), force-closes at the next trading day's RTH close if neither hits first."
    }
   },
@@ -12559,7 +12559,7 @@
     "source": "MT4 BRENT_WED_HOL_v117.mq4, his run 2 Dec 2026 (W5 off). y1 = 2018-21, y2 = 2022-26. The W3 number differs from the 19 Nov v1.12W run (+$3,187) because this is the v1.17 full-EA run."
    },
    "state": "none",
-   "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break).",
+   "message": "Brent paper update failed at 3:05 am Dubai (FeedError: newest closed price bar (2:59 am Dubai) is 5 min old) \u2014 shows the last good update; retries every minute. (If this persists, the Capital.com epic 'OIL_BRENT' may be wrong - tell the Trading Dashboard chat.)",
    "price": 92.356,
    "change": -0.04,
    "entries": [],
@@ -13177,7 +13177,7 @@
      "wed": false
     }
    ],
-   "feed_error": false,
+   "feed_error": true,
    "epic": "OIL_BRENT",
    "watch": {
     "version": "v1.13W",
