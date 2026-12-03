@@ -1,5 +1,5 @@
 {
- "updated": "Thu 03 Dec \u00b7 9:00 am",
+ "updated": "Thu 03 Dec \u00b7 9:01 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -13,9 +13,9 @@
    "feed_error": false,
    "state": "waiting",
    "message": "Waiting for the first signal (signals can come until 9:00 pm Dubai).",
-   "price": 3652.83,
+   "price": 3653.5,
    "close_at": "12:50 am",
-   "change": -9.48,
+   "change": -8.81,
    "size": 0.1,
    "datr": 107.19,
    "open_now": 0,
@@ -520,10 +520,17 @@
     ],
     [
      "8:55 am",
-     3652.83,
+     3652.74,
      3654.6,
      3655.02,
      3651.82
+    ],
+    [
+     "9:00 am",
+     3653.5,
+     3652.64,
+     3653.82,
+     3652.33
     ]
    ],
    "history": [
@@ -2132,8 +2139,8 @@
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "buy",
    "message": "PAPER BUY day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close.",
-   "price": 160.868,
-   "change_pips": 9.4,
+   "price": 160.866,
+   "change_pips": 9.2,
    "atr_pips": 77.4,
    "entries": [
     {
@@ -2190,7 +2197,36 @@
      "r": null,
      "r_sized": null,
      "usd_risk": null,
-     "r_now": 0.1045,
+     "r_now": 0.1021,
+     "rwf": null,
+     "spread": 1.0
+    },
+    {
+     "time": "9:00 am",
+     "side": "BUY",
+     "sig": "S12 HAM",
+     "name": "HAM (Heikin-Ashi, 2nd hour)",
+     "price": 160.869,
+     "entry": 160.879,
+     "stop": 160.288,
+     "stop0": 160.288,
+     "stop_pips": 59.1,
+     "half_px": 161.174,
+     "half": false,
+     "part": 1.0,
+     "half_time": null,
+     "size": "third",
+     "quiet": false,
+     "first": false,
+     "status": "open",
+     "exit": null,
+     "exit_time": null,
+     "pips": null,
+     "usd": null,
+     "r": null,
+     "r_sized": null,
+     "usd_risk": null,
+     "r_now": -0.0224,
      "rwf": null,
      "spread": 1.0
     }
@@ -2692,16 +2728,23 @@
      160.884,
      160.903,
      160.862
+    ],
+    [
+     "9:00 am",
+     160.866,
+     160.869,
+     160.872,
+     160.864
     ]
    ],
    "journal": {
     "since": "05 Nov 2026",
     "weekdays": 21,
-    "trades": 60,
+    "trades": 61,
     "decided": 44,
     "direction": 61.4,
     "days": 100.0,
-    "perday": 2.86,
+    "perday": 2.9,
     "closed": 59,
     "win": 79.7,
     "pf": 0.73,
@@ -2774,7 +2817,36 @@
        "r": null,
        "r_sized": null,
        "usd_risk": null,
-       "r_now": 0.1045,
+       "r_now": 0.1021,
+       "rwf": null,
+       "spread": 1.0
+      },
+      {
+       "time": "9:00 am",
+       "side": "BUY",
+       "sig": "S12 HAM",
+       "name": "HAM (Heikin-Ashi, 2nd hour)",
+       "price": 160.869,
+       "entry": 160.879,
+       "stop": 160.288,
+       "stop0": 160.288,
+       "stop_pips": 59.1,
+       "half_px": 161.174,
+       "half": false,
+       "part": 1.0,
+       "half_time": null,
+       "size": "third",
+       "quiet": false,
+       "first": false,
+       "status": "open",
+       "exit": null,
+       "exit_time": null,
+       "pips": null,
+       "usd": null,
+       "r": null,
+       "r_sized": null,
+       "usd_risk": null,
+       "r_now": -0.0224,
        "rwf": null,
        "spread": 1.0
       }
@@ -5340,8 +5412,8 @@
    "net_label": "Net $ per barrel (v1.18)",
    "state": "sell",
    "message": "PAPER SELL day \u2014 later signals today are SELL only. Supply day: hold the whole sell (no part-close), the stop stays where it is; everything closes at 11:00 pm Dubai. No new trades after 5:30 pm (one late first trade allowed).",
-   "price": 86.261,
-   "change": -0.49,
+   "price": 86.191,
+   "change": -0.56,
    "entries": [
     {
      "time": "6:58 am",
@@ -5870,6 +5942,13 @@
      86.28,
      86.29,
      86.24
+    ],
+    [
+     "9:00 am",
+     86.19,
+     86.26,
+     86.27,
+     86.19
     ]
    ],
    "journal": {
@@ -7980,6 +8059,13 @@
      7412.5,
      7413.1,
      7411.0
+    ],
+    [
+     "9:00 am",
+     7412.0,
+     7411.8,
+     7412.8,
+     7411.5
     ]
    ],
    "journal": {
@@ -10900,8 +10986,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27543.4,
-   "change": 219.8,
+   "price": 27548.2,
+   "change": 224.6,
    "entries": [],
    "spark": [
     [
@@ -11484,6 +11570,13 @@
      27555.6,
      27564.2,
      27537.9
+    ],
+    [
+     "9:00 am",
+     27548.2,
+     27543.6,
+     27554.2,
+     27540.4
     ]
    ],
    "journal": {
@@ -13050,8 +13143,8 @@
    "regime": 0.216,
    "gap": null,
    "message": "Today is a BUY day (small traders crowded). The trade opens at 12:00 pm Dubai (10:00 broker). CALM market: at 10:00 the side can switch if GBP runs away from EUR overnight, or by the v1.12 price vote; no target; stop moves to entry + 5 pips once +0.25 x stop in profit.",
-   "price": 1.29639,
-   "change": -0.00469,
+   "price": 1.29633,
+   "change": -0.00475,
    "entries": [],
    "spark": [
     [
@@ -13634,6 +13727,13 @@
      1.29642,
      1.29644,
      1.29622
+    ],
+    [
+     "9:00 am",
+     1.29633,
+     1.29637,
+     1.2964,
+     1.29631
     ]
    ],
    "journal": {
@@ -15646,8 +15746,8 @@
    },
    "state": "none",
    "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break).",
-   "price": 94.705,
-   "change": -0.66,
+   "price": 94.635,
+   "change": -0.73,
    "entries": [],
    "spark": [
     [
@@ -16062,6 +16162,13 @@
      94.72,
      94.73,
      94.67
+    ],
+    [
+     "9:00 am",
+     94.64,
+     94.69,
+     94.7,
+     94.64
     ]
    ],
    "journal": {

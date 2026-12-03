@@ -1,15 +1,15 @@
 {
- "balance": 1695.37,
+ "balance": 1695.34,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-03",
-  "pl": 7.02,
+  "pl": 6.96,
   "start_balance": 1689.85,
   "start_equity": 1689.85,
   "stopped": false
  },
- "open_positions": 2,
- "open_risk_aed": 9.66,
+ "open_positions": 3,
+ "open_risk_aed": 18.94,
  "risk_usd": 8.168822328114365,
  "trades": {
   "BRENT|2026-12-01|5:00 pm|SELL|WM1": {
@@ -868,6 +868,26 @@
    "side": "BUY",
    "state": "open",
    "stop": 160.799
+  },
+  "USDJPY|2026-12-03|9:00 am|BUY|HAM (Heikin-Ashi, 2nd hour)": {
+   "desk_price": 160.869,
+   "market": "USDJPY",
+   "opened_at": "Thu 3 Dec 9:01 AM",
+   "overnight": false,
+   "part": {
+    "id": "00000000-7861-454c-0495-7fc60004511e",
+    "level": 160.87,
+    "open": true,
+    "size": 700.0,
+    "tp": 161.175
+   },
+   "part_x": 1.0,
+   "px_adj": 0.0,
+   "risk_aed": 9.28,
+   "risk_usd": 2.72,
+   "side": "BUY",
+   "state": "open",
+   "stop": 160.288
   }
  },
  "untracked_seen": {}
