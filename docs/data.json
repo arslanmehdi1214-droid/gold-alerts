@@ -1,5 +1,5 @@
 {
- "updated": "Fri 04 Dec \u00b7 3:26 am",
+ "updated": "Fri 04 Dec \u00b7 3:27 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -13,9 +13,9 @@
    "feed_error": false,
    "state": "waiting",
    "message": "Waiting for the first signal (signals can come until 9:00 pm Dubai).",
-   "price": 3732.21,
+   "price": 3731.61,
    "close_at": "12:50 am",
-   "change": -2.5,
+   "change": -3.1,
    "size": 0.1,
    "datr": 113.27,
    "open_now": 0,
@@ -58,7 +58,7 @@
     ],
     [
      "3:25 am",
-     3732.21,
+     3731.61,
      3730.84,
      3732.64,
      3730.81
@@ -1670,8 +1670,8 @@
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "buy",
    "message": "PAPER BUY day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 4:00 pm Dubai close.",
-   "price": 160.878,
-   "change_pips": -3.8,
+   "price": 160.876,
+   "change_pips": -4.0,
    "atr_pips": 78.8,
    "entries": [
     {
@@ -1699,7 +1699,7 @@
      "r": null,
      "r_sized": null,
      "usd_risk": null,
-     "r_now": -0.2436,
+     "r_now": -0.2538,
      "rwf": null,
      "spread": 1.0
     }
@@ -1735,10 +1735,10 @@
     ],
     [
      "3:25 am",
-     160.878,
+     160.876,
      160.879,
      160.879,
-     160.877
+     160.876
     ]
    ],
    "journal": {
@@ -1792,7 +1792,7 @@
        "r": null,
        "r_sized": null,
        "usd_risk": null,
-       "r_now": -0.2436,
+       "r_now": -0.2538,
        "rwf": null,
        "spread": 1.0
       }
@@ -4387,7 +4387,7 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 83.769,
+   "price": 83.774,
    "change": 0.03,
    "entries": [],
    "spark": [
@@ -5847,8 +5847,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": 7398.2,
-   "change": -3.5,
+   "price": 7398.9,
+   "change": -2.8,
    "entries": [],
    "spark": [
     [
@@ -5965,10 +5965,10 @@
     ],
     [
      "3:25 am",
-     7398.2,
+     7398.9,
      7398.9,
      7399.2,
-     7398.2
+     7398.0
     ]
    ],
    "journal": {
@@ -8891,8 +8891,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27585.9,
-   "change": -26.2,
+   "price": 27594.4,
+   "change": -17.7,
    "entries": [],
    "spark": [
     [
@@ -9009,10 +9009,10 @@
     ],
     [
      "3:25 am",
-     27585.9,
+     27594.4,
      27591.7,
-     27595.8,
-     27585.8
+     27596.4,
+     27584.3
     ]
    ],
    "journal": {
@@ -10571,7 +10571,7 @@
     "stop": 27277.7,
     "target": 27942.8,
     "r": 332.55,
-    "live_pts": -24.3,
+    "live_pts": -15.8,
     "note": "NDX-vs-WTI Continuation (LIVE): long from 2026-12-03 22:59:00, stop 27277.7 / target 27942.8 (R=332.55), force-closes at the next trading day's RTH close if neither hits first."
    }
   },
@@ -12830,7 +12830,7 @@
     "source": "MT4 BRENT_WED_HOL_v117.mq4, his run 2 Dec 2026 (W5 off). y1 = 2018-21, y2 = 2022-26. The W3 number differs from the 19 Nov v1.12W run (+$3,187) because this is the v1.17 full-EA run."
    },
    "state": "none",
-   "message": "Brent paper update failed at 3:26 am Dubai (FeedError: newest closed price bar (2:59 am Dubai) is 26 min old) \u2014 shows the last good update; retries every minute. (If this persists, the Capital.com epic 'OIL_BRENT' may be wrong - tell the Trading Dashboard chat.)",
+   "message": "Brent paper update failed at 3:27 am Dubai (FeedError: newest closed price bar (2:59 am Dubai) is 27 min old) \u2014 shows the last good update; retries every minute. (If this persists, the Capital.com epic 'OIL_BRENT' may be wrong - tell the Trading Dashboard chat.)",
    "price": 92.356,
    "change": -0.04,
    "entries": [],
