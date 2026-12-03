@@ -1,19 +1,5 @@
 [
  {
-  "action": "close rest",
-  "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (desk: eod) {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 21:00, 23:00",
-  "market": "US100",
-  "ok": false,
-  "t": "Fri 27 Nov 1:50 AM"
- },
- {
-  "action": "close rest",
-  "detail": "GOLD|2026-11-26|2:17 pm|SELL|G14 sq2husd (watchdog: past day-end 10:50 PM broker) {\"errorCode\":\"Rejected. GOLD is currently closed. Timetable in place: UTC; Mon - 21:59, 23:00 -; Tue - 21:59, 23:00 -; Wed - 21:59, 23:00 -; Thu - 19:30, 23:00 ",
-  "market": "GOLD",
-  "ok": false,
-  "t": "Fri 27 Nov 1:50 AM"
- },
- {
   "action": "close part",
   "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (watchdog: past day-end 11:00 PM broker) {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 21:00, 23:00",
   "market": "US100",
@@ -2798,5 +2784,19 @@
   "market": "GOLD",
   "ok": true,
   "t": "Fri 4 Dec 12:50 AM"
+ },
+ {
+  "action": "OPEN BUY part",
+  "detail": "US100|2026-12-03|12:59 am|BUY|N754 size 0.024 at 27616.7 stop 27277.7 target 27942.8 | trade risk 29.31 AED",
+  "market": "US100",
+  "ok": true,
+  "t": "Fri 4 Dec 1:00 AM"
+ },
+ {
+  "action": "target moved to fill + desk distance",
+  "detail": "US100|2026-12-03|12:59 am|BUY|N754 27942.8 -> 27949.3 ",
+  "market": "US100",
+  "ok": true,
+  "t": "Fri 4 Dec 1:00 AM"
  }
 ]
