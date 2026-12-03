@@ -16,6 +16,7 @@ its own tag, appended after the conflict-close step like K+/AW/K2 (the EA's Open
   U8       mid-range skip: pos = (yesterday's 21:29 close - min of the last 250 daily closes) / (max - min) (window includes yesterday, needs >=120
            closes). If 0.33 <= pos <= 0.67 -> skip rule A today and with it AW, A16 and A12K. (Unavailable closes = no skip, as the EA with <120 days.)
 The upgrades apply from broker day V115_FROM on (see below); run_day(v115=False) reproduces the v1.10 engine exactly.
+v1.17 (3 Dec 2026, his "push Brent v1.17"): W1-W4 promoted from watch to LIVE (V117_FROM Fri 4 Dec 2026, run_day(v117=False) = v1.16 + watch exactly); W5 stays watch.
 v1.16 (30 Nov 2026, his "push Brent v1.16"): + U9 MGAP, the Monday weekend-gap fade (see V116_FROM below), live from Mon 7 Dec 2026; run_day(v116=False) = v1.15 exactly.
 Brent Oil (BRENT) dashboard SIGNAL engine - BRENT v1.07a rules (A-F unchanged + new rule K+ added 9 Nov 2026 on
 top of the live v1.06 A-F build, his explicit request - "keep A-F exactly as they are"; rule G and the
@@ -266,6 +267,12 @@ V116_FROM = pd.Timestamp('2026-12-07')                  # first Monday after the
 USE_MGAP = True
 GAP_MIN_MULT, GAP_ENTRY_MIN, GAP_STOP_MULT = 0.5, 10 * 60, 2.0   # EA lines 84-86
 
+# ---- v1.17 (3 Dec 2026, his "push Brent v1.17"; handoff BRENT_v117_desk_handoff.md, EA BRENT_WED_HOL_v117.mq4 md5 d4c82101a0bdf1884bddcb820505638f lines 87-99) ----
+# W1-W4 (WM4, WM1, WEU, WN150) move from WATCH to LIVE: same rules, same day lists, same stops, each its own position (EA magic +9..+12), never conflict-closed;
+# they now belong to the live Brent book (journal_brent.json) instead of the watch journal. W5 (WLTD4) stays a demo/watch rule.
+V117_FROM = pd.Timestamp('2026-12-04')                  # first broker day W1-W4 trade live (his push Thu 3 Dec 2026; W4's 03:20 entry for 3 Dec had already passed as a watch trade)
+PROMOTED = ('WM4', 'WM1', 'WEU', 'WN150')
+
 # ---- v1.12W WATCH rules (new 19 Nov 2026, demo forward test only - independent of every live rule) ----
 W_M4_DAYS = (
     "2018.01.26,2018.02.23,2018.03.26,2018.04.25,2018.05.28,2018.06.26,2018.07.26,2018.08.28,2018.09.25,2018.10.26,"
@@ -342,6 +349,9 @@ RULE_NAME = {'A': 'Rule A · Wednesday momentum', 'B': 'Rule B · day after US h
              'MGAP': 'Rule MGAP · Monday weekend-gap fade (v1.16)',
              'WM4': 'W1 · month-end buy (DEMO forward test)', 'WM1': 'W2 · first-day-of-month sell (DEMO forward test)',
              'WEU': 'W3 · Europe-only holiday sell (DEMO forward test)', 'WN150': 'W4 · 150-day close break (DEMO forward test)',
+             # v1.17: the same four rules as LIVE rows (run_day renames promoted trades with these)
+             'WM4_live': 'W1 · month-end buy (v1.17)', 'WM1_live': 'W2 · first-day-of-month sell (v1.17)',
+             'WEU_live': 'W3 · Europe-only holiday sell (v1.17)', 'WN150_live': 'W4 · 150-day close break (v1.17)',
              'WLTD4': 'W5 · day before Brent options expiry buy (DEMO forward test)'}
 
 # ---------------- calendar lookups (exact EA lists above) ----------------
@@ -721,7 +731,7 @@ def apply_conflict_close(trades):
     for k in kept: k.pop('_closed', None)
     return kept
 
-def run_day(b, day, dt, A, hi, lo, sd, cost=0.08, dcl=None, watch=True, sd12=float('nan'), mid=False, v115=False, v116=False, pclose=None):
+def run_day(b, day, dt, A, hi, lo, sd, cost=0.08, dcl=None, watch=True, sd12=float('nan'), mid=False, v115=False, v116=False, pclose=None, v117=False):
     """b: today's closed minute bars. dt = day_type(...) for the day. A = ADR20; (hi,lo) = rule C's 20-day channel;
     sd = rule A's 60-day move std. Returns the list of trade dicts that fired today (0-N; A-F+C conflict-closed,
     K+ (v1.07a) and AW/K2 (v1.10) appended after - all three independent, never conflict-closed, see
@@ -793,5 +803,10 @@ def run_day(b, day, dt, A, hi, lo, sd, cost=0.08, dcl=None, watch=True, sd12=flo
             if abs(gp) > GAP_MIN_MULT * A:
                 t = fixed_trade(b, dayn, GAP_ENTRY_MIN, -1 if gp > 0 else 1, A, 'MGAP', cost, GAP_STOP_MULT)
                 if t: t['tag'] = 'MGAP'; t['gap'] = round(gp, 3); kept.append(t)
-    if watch: kept += watch_trades(b, day, dt, A, dcl, cost)   # v1.12W, new 19 Nov 2026 - demo forward test, independent, see module docstring
+    if watch:
+        wt = watch_trades(b, day, dt, A, dcl, cost)            # v1.12W, new 19 Nov 2026 - demo forward test, independent, see module docstring
+        if v117:                                               # v1.17: W1-W4 are LIVE rules from V117_FROM (own positions, no conflict-close); W5 stays watch
+            for t in wt:
+                if t['rule'] in PROMOTED: t['live'] = True; t['name'] = RULE_NAME[t['rule'] + '_live']
+        kept += wt
     return kept
