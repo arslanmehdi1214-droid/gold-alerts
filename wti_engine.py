@@ -1,4 +1,5 @@
-"""v1.18 rules (= v1.16 + P['first_sell_banks']: on a supply-hold day the day's first sell part-closes normally (level k1 0.06), later sells stay held; his MT4 test A 22 Nov 2026 = row 72 Supply_First_Sell_Banks: green days 88.77%, closed in profit 95.14%, net +$34,375, PF 1.92, DD $5,635)
+"""v1.21 engine (3 Dec 2026): v1.18 rules + optional P['part'] (part-close share, default PART 0.25), P['side_k'] (side-sell part-close level, default SELL_HALF 0.15); with neither set it is EXACTLY v1.18. v1.21 = part 0.35, k1 0.045, side_k 0.03 (his MT4 v1.21 test 3 Dec: green 91.20%, closed in profit 96.34%, net +$28,716, PF 2.00, DD $4,600, 4,236 deals).
+v1.18 rules (= v1.16 + P['first_sell_banks']: on a supply-hold day the day's first sell part-closes normally (level k1 0.06), later sells stay held; his MT4 test A 22 Nov 2026 = row 72 Supply_First_Sell_Banks: green days 88.77%, closed in profit 95.14%, net +$34,375, PF 1.92, DD $5,635)
 v1.16 rules (= v1.15 + first sell part-close 0.06 (row 65), buy part-close 0.03 (row 24), last entry 3:30 pm (row 32), close 9:00 pm broker (rows 34/35), decay 120 min (row 51); his MT4 stack5 run 8 Nov 2026)
 v1.15 rules (= v1.14 + P['nobe']: after a part-closed ladder SELL closes at break-even, no new ladder sell that day; his MT4 run 7 Nov 2026)
 WTI_DAYTRADE v1.07 rules (= v1.06 + P['later_buys_off']: a BUY only as the day's FIRST trade, later buy signals skipped; his MT4 run 26 Oct 2026)
@@ -205,7 +206,7 @@ def run_day(P, t, O, H, L, C, now=None, spread=None, final=False):
                 g['dec'] = True; kk = P['decay'][1] if d < 0 else P['decay'][2]; rk_ = g['sd'] + g['sp']      # v1.11: still no part-close after DECAY minutes -> the part-close level drops to kk x the trade's risk (ladder trades only)
                 g['half_px'] = float(g['e'] - kk * rk_ - g['sp']) if d < 0 else float(g['e'] + kk * rk_)
             if not g['half'] and g['half_px'] is not None and ((d > 0 and H[m] >= g['half_px']) or (d < 0 and L[m] <= g['half_px'])):
-                g['bank'] += PART * d * ((g['half_px'] if d > 0 else g['half_px'] + g['sp']) - g['e']) / g['sd']; g['q'] = 1.0 - PART; g['half'] = True
+                _pt = P.get('part', PART); g['bank'] += _pt * d * ((g['half_px'] if d > 0 else g['half_px'] + g['sp']) - g['e']) / g['sd']; g['q'] = 1.0 - _pt; g['half'] = True
                 g['half_t'] = t[m]; g['stop'] = float(g['e'] if d > 0 else g['e'] - g['sp'])      # rest's stop = entry price (bid terms)
         tot = banked + sum(mark(g, C[m]) for g in legs if g['on']); peak = max(peak, tot)
         if not off and peak >= LOCK_PEAK and tot <= LOCK_FLOOR:
@@ -226,7 +227,7 @@ def run_day(P, t, O, H, L, C, now=None, spread=None, final=False):
             if dn >= tg: rwf = 0; decided = True; break
         res = None if g['on'] else round(g['bank'] * g['sd'], 4)          # $ per barrel for a FULL-size trade, spread included
         out.append(dict(i=m, t=t[m], dir=d, px=px, level=g['level'], fam=g['fam'], name=g['name'], stop=g['stop'], stop0=g['stop0'],
-                        half_px=g['half_px'], half=g['half'], part=(None if g['half_px'] is None else PART), first=g['first'], late=g['late'], size=('full' if g['w'] == 1.0 else '1/3' if abs(g['w'] - 1 / 3) < 1e-9 else round(g['w'], 6)), weak=bool(g.get('weak')),
+                        half_px=g['half_px'], half=g['half'], part=(None if g['half_px'] is None else P.get('part', PART)), first=g['first'], late=g['late'], size=('full' if g['w'] == 1.0 else '1/3' if abs(g['w'] - 1 / 3) < 1e-9 else round(g['w'], 6)), weak=bool(g.get('weak')),
                         status=('open' if g['on'] else g['why']), exit=g['exit'], exit_t=(None if g['exit_i'] is None else t[g['exit_i']]),
                         res=res, R=(None if g['on'] else round(g['bank'], 4)), rwf=rwf, rwf_final=decided or has_close or final, A=A, spread=g['sp']))
     return out
@@ -246,7 +247,7 @@ def side_sell(P, t, O, H, L, C, ladder_legs, final=False):
     ms = int(s[0]); yH, yL, st = P['yhi'], P['ylo'], P['settle']
     if st is None or yH <= yL or st <= 0 or (st - yL) / (yH - yL) > SIDE_MAX_POS: return []
     if any(g['i'] < ms for g in ladder_legs): return []                 # the ladder traded before 7:00 -> no side sell
-    A = P['A']; sd = SELL_STOP * A; sp = FIX_SP; e = float(O[ms]); stop = e + sd; rk = sd + sp; hp = e - SELL_HALF * rk - sp
+    A = P['A']; sd = SELL_STOP * A; sp = FIX_SP; e = float(O[ms]); stop = e + sd; rk = sd + sp; hp = e - P.get('side_k', SELL_HALF) * rk - sp
     eod = int(np.searchsorted(hm, close_hm(t[0]))); has_close = eod < n
     bank = 0.0; q = 1.0; half = False; why = None; xi = None; xb = None
     for m in range(ms + 1, n):
@@ -254,9 +255,9 @@ def side_sell(P, t, O, H, L, C, ladder_legs, final=False):
         if H[m] >= stop:
             xb, xi, why = max(stop, O[m]), m, ('be' if half else 'stopped'); break
         if not half and L[m] <= hp:
-            bank += PART * -1 * ((hp + sp) - e) / sd; q = 1.0 - PART; half = True; stop = e - sp
+            _pt = P.get('part', PART); bank += _pt * -1 * ((hp + sp) - e) / sd; q = 1.0 - _pt; half = True; stop = e - sp
     if why is None and final and not has_close: xb, xi, why = C[n - 1], n - 1, 'eod'
     if why is not None: bank += q * -1 * ((xb + sp) - e) / sd
     return [dict(i=ms, t=t[ms], dir=-1, px=e, fam='side', name='Side sell (weak close)', stop0=float(e + sd), stop=float(stop), half_px=float(hp), half=half,
-                 part=PART, first=False, late=False, size=SIDE_SIZE, weak=False, side=True, status=('open' if why is None else why), exit=(None if xb is None else float(xb)),
+                 part=P.get('part', PART), first=False, late=False, size=SIDE_SIZE, weak=False, side=True, status=('open' if why is None else why), exit=(None if xb is None else float(xb)),
                  exit_t=(None if xi is None else t[xi]), res=(None if why is None else round(bank * sd, 4)), R=(None if why is None else round(bank, 4)), A=A, spread=sp, rwf=None, rwf_final=True)]
