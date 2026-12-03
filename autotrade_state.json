@@ -1,14 +1,14 @@
 {
- "balance": 1719.19,
+ "balance": 1718.86,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-03",
-  "pl": 63.6,
+  "pl": 62.94,
   "start_balance": 1689.85,
   "start_equity": 1689.85,
   "stopped": false
  },
- "open_positions": 4,
+ "open_positions": 6,
  "open_risk_aed": 97.04,
  "risk_usd": 8.168822328114365,
  "trades": {
@@ -549,7 +549,34 @@
    "risk_usd": 2.72,
    "side": "SELL",
    "state": "open",
-   "stop": 27391.6
+   "stop": 27158.0
+  },
+  "US100|2026-12-03|4:10 pm|SELL|J30 U8 only when vol high (>1.1)": {
+   "desk_price": 27031.2,
+   "market": "US100",
+   "opened_at": "Thu 3 Dec 4:11 PM",
+   "overnight": false,
+   "part": {
+    "id": "00000000-7865-b163-0495-7fc60004511e",
+    "level": 27048.9,
+    "open": true,
+    "size": 0.001,
+    "tp": 26914.4
+   },
+   "part_x": 0.15,
+   "px_adj": 0.0,
+   "rest": {
+    "id": "00000000-7865-b172-0495-7fc60004511e",
+    "level": 27048.0,
+    "open": true,
+    "size": 0.01,
+    "tp": null
+   },
+   "risk_aed": 9.44,
+   "risk_usd": 2.72,
+   "side": "SELL",
+   "state": "open",
+   "stop": 27264.8
   },
   "US500|2026-11-30|6:40 pm|SELL|S&P yesterday high swept (2pm scan), back inside -> reverse": {
    "desk_price": 7327.0,
