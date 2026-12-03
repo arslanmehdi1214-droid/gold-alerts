@@ -1,27 +1,6 @@
 [
  {
   "action": "close rest",
-  "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (desk: eod) {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 21:00, 23:00",
-  "market": "US100",
-  "ok": false,
-  "t": "Fri 27 Nov 1:46 AM"
- },
- {
-  "action": "close rest",
-  "detail": "GOLD|2026-11-26|2:17 pm|SELL|G14 sq2husd (watchdog: past day-end 10:50 PM broker) {\"errorCode\":\"Rejected. GOLD is currently closed. Timetable in place: UTC; Mon - 21:59, 23:00 -; Tue - 21:59, 23:00 -; Wed - 21:59, 23:00 -; Thu - 19:30, 23:00 ",
-  "market": "GOLD",
-  "ok": false,
-  "t": "Fri 27 Nov 1:46 AM"
- },
- {
-  "action": "close part",
-  "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (watchdog: past day-end 11:00 PM broker) {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 21:00, 23:00",
-  "market": "US100",
-  "ok": false,
-  "t": "Fri 27 Nov 1:46 AM"
- },
- {
-  "action": "close rest",
   "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (watchdog: past day-end 11:00 PM broker) {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 21:00, 23:00",
   "market": "US100",
   "ok": false,
@@ -2798,5 +2777,26 @@
   "market": "USDJPY",
   "ok": true,
   "t": "Thu 3 Dec 12:33 PM"
+ },
+ {
+  "action": "part closed on demo",
+  "detail": "USDJPY|2026-12-03|9:00 am|BUY|HAM (Heikin-Ashi, 2nd hour)",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Thu 3 Dec 2:01 PM"
+ },
+ {
+  "action": "OPEN SELL part",
+  "detail": "US100|2026-12-03|2:00 pm|SELL|J1 Camarilla H4/L4 first touch from 1pm break size 0.001 at 27147.8 stop 27391.6 target 27041.2 | trade risk 9.44 AED",
+  "market": "US100",
+  "ok": true,
+  "t": "Thu 3 Dec 2:01 PM"
+ },
+ {
+  "action": "OPEN SELL rest",
+  "detail": "US100|2026-12-03|2:00 pm|SELL|J1 Camarilla H4/L4 first touch from 1pm break size 0.01 at 27148.1 stop 27391.6 | trade risk 9.44 AED",
+  "market": "US100",
+  "ok": true,
+  "t": "Thu 3 Dec 2:01 PM"
  }
 ]

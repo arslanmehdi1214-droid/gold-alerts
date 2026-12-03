@@ -1,15 +1,15 @@
 {
- "balance": 1693.12,
+ "balance": 1698.32,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-03",
-  "pl": 2.52,
+  "pl": 22.25,
   "start_balance": 1689.85,
   "start_equity": 1689.85,
   "stopped": false
  },
- "open_positions": 3,
- "open_risk_aed": 67.08,
+ "open_positions": 4,
+ "open_risk_aed": 67.24,
  "risk_usd": 8.168822328114365,
  "trades": {
   "BRENT|2026-12-01|5:00 pm|SELL|WM1": {
@@ -503,6 +503,33 @@
    "state": "closed",
    "stop": 27026.9
   },
+  "US100|2026-12-03|2:00 pm|SELL|J1 Camarilla H4/L4 first touch from 1pm break": {
+   "desk_price": 27158.0,
+   "market": "US100",
+   "opened_at": "Thu 3 Dec 2:01 PM",
+   "overnight": false,
+   "part": {
+    "id": "00000000-7864-1b91-0495-7fc60004511e",
+    "level": 27147.8,
+    "open": true,
+    "size": 0.001,
+    "tp": 27041.2
+   },
+   "part_x": 0.15,
+   "px_adj": 0.0,
+   "rest": {
+    "id": "00000000-7864-1ba6-0495-7fc60004511e",
+    "level": 27148.1,
+    "open": true,
+    "size": 0.01,
+    "tp": null
+   },
+   "risk_aed": 9.44,
+   "risk_usd": 2.72,
+   "side": "SELL",
+   "state": "open",
+   "stop": 27391.6
+  },
   "US500|2026-11-30|6:40 pm|SELL|S&P yesterday high swept (2pm scan), back inside -> reverse": {
    "desk_price": 7327.0,
    "market": "US500",
@@ -917,9 +944,10 @@
    "opened_at": "Thu 3 Dec 9:01 AM",
    "overnight": false,
    "part": {
+    "closed_by": "Capital.com stop/target",
     "id": "00000000-7861-454c-0495-7fc60004511e",
     "level": 160.87,
-    "open": true,
+    "open": false,
     "size": 700.0,
     "tp": 161.175
    },
@@ -928,7 +956,7 @@
    "risk_aed": 9.28,
    "risk_usd": 2.72,
    "side": "BUY",
-   "state": "open",
+   "state": "closed",
    "stop": 160.288
   }
  },
