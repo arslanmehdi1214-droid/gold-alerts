@@ -1,5 +1,5 @@
 {
- "updated": "Fri 04 Dec \u00b7 2:05 am",
+ "updated": "Fri 04 Dec \u00b7 2:06 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -1627,7 +1627,7 @@
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": null,
+   "price": 160.818,
    "change_pips": null,
    "atr_pips": 78.8,
    "entries": [],
@@ -4215,7 +4215,7 @@
     }
    ],
    "feed_error": false,
-   "live_spread_pips": null,
+   "live_spread_pips": 7.0,
    "history_note": "history to 2026-12-03 (300 days)"
   },
   "OIL": {
@@ -5665,10 +5665,18 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": null,
-   "change": null,
+   "price": 7401.4,
+   "change": -0.3,
    "entries": [],
-   "spark": [],
+   "spark": [
+    [
+     "2:05 am",
+     7401.4,
+     7401.7,
+     7401.7,
+     7401.4
+    ]
+   ],
    "journal": {
     "since": "26 Nov 2026",
     "weekdays": 7,
@@ -8589,10 +8597,18 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": null,
-   "change": null,
+   "price": 27607.4,
+   "change": -4.7,
    "entries": [],
-   "spark": [],
+   "spark": [
+    [
+     "2:05 am",
+     27607.4,
+     27612.1,
+     27612.1,
+     27607.4
+    ]
+   ],
    "journal": {
     "since": "19 Oct 2026",
     "weekdays": 35,
@@ -10149,7 +10165,7 @@
     "stop": 27277.7,
     "target": 27942.8,
     "r": 332.55,
-    "live_pts": -1.0,
+    "live_pts": -2.8,
     "note": "NDX-vs-WTI Continuation (LIVE): long from 2026-12-03 22:59:00, stop 27277.7 / target 27942.8 (R=332.55), force-closes at the next trading day's RTH close if neither hits first."
    }
   },
@@ -10185,10 +10201,18 @@
    "regime": 0.252,
    "gap": null,
    "message": "Today is a BUY day (small traders crowded). The trade opens at 12:00 pm Dubai (10:00 broker). CALM market: at 10:00 the side can switch if GBP runs away from EUR overnight, or by the v1.12 price vote; no target; stop moves to entry + 5 pips once +0.25 x stop in profit.",
-   "price": null,
-   "change": null,
+   "price": 1.29706,
+   "change": 0.0,
    "entries": [],
-   "spark": [],
+   "spark": [
+    [
+     "2:05 am",
+     1.29706,
+     1.29706,
+     1.29706,
+     1.29706
+    ]
+   ],
    "journal": {
     "since": "25 Nov 2026",
     "weekdays": 8,
@@ -12289,8 +12313,8 @@
    },
    "state": "none",
    "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break).",
-   "price": 92.36,
-   "change": -0.03,
+   "price": 92.38,
+   "change": -0.02,
    "entries": [],
    "spark": [
     [
@@ -12299,6 +12323,13 @@
      92.39,
      92.4,
      92.35
+    ],
+    [
+     "2:05 am",
+     92.38,
+     92.4,
+     92.4,
+     92.38
     ]
    ],
    "journal": {
