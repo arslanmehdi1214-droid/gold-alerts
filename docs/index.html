@@ -2,7 +2,7 @@
 <html lang="en" data-theme="graphite">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="v54">
+<meta name="build" content="v55">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trading Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -752,7 +752,9 @@ function sessInfo(z,p){const now=p.h*60+p.m,o=z.s[0]*60,c=z.s[1]*60,wi=WDN.index
   if(wk&&now>=o&&now<c)return {open:1,m:c-now};
   for(let d=(wk&&now<o)?0:1;d<9;d++){if((wi+d)%7<5)return {open:0,m:d*1440+o-now}}
   return {open:0,m:0}}
-const atD=m=>new Date(Date.now()+m*60000).toLocaleTimeString('en-US',{timeZone:'Asia/Dubai',hour:'numeric',minute:'2-digit'}).toLowerCase();
+const atD=m=>new Date(Math.round((Date.now()+m*60000)/60000)*60000).toLocaleTimeString('en-US',{timeZone:'Asia/Dubai',hour:'numeric',minute:'2-digit'}).toLowerCase();
+/* v55: real countdown with seconds, ticking every second */
+function fmtCD(sec){sec=Math.max(0,Math.round(sec));const d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600),m=Math.floor(sec%3600/60),s=sec%60,p2=n=>String(n).padStart(2,'0');return d?d+'d '+h+'h '+p2(m)+'m':h?h+'h '+p2(m)+'m '+p2(s)+'s':m?m+'m '+p2(s)+'s':s+'s'}
 function tickClocks(){
   const ms=Date.now()%1000;
   ZONES.forEach((z,i)=>{
@@ -763,7 +765,7 @@ function tickClocks(){
     if(g('now'))g('now').style.left=day*100+'%';
     const te=g('t');if(te)te.innerHTML=`${p.h%12||12}:${String(p.m).padStart(2,'0')}${CFG.ck==='digital'?`<span class="ss">:${String(p.s).padStart(2,'0')}</span>`:''}<small>${p.h<12?'am':'pm'}</small>`;
     const el=g('z'),st=document.querySelector('#s'+i+' span');if(!el||!st)return;
-    if(z.s){const r=sessInfo(z,p);el.classList.toggle('open',!!r.open);st.textContent=r.open?'Open · '+fmtDur(r.m)+' left · closes '+atD(r.m):'Closed · opens '+atD(r.m)+' · in '+fmtDur(r.m)}else st.textContent=(z.home?'Your desk · ':'')+p.wd;
+    if(z.s){const r=sessInfo(z,p);el.classList.toggle('open',!!r.open);const cs=r.m*60-p.s;st.textContent=r.open?'Open · '+fmtCD(cs)+' left · closes '+atD(cs/60):'Closed · opens '+atD(cs/60)+' · in '+fmtCD(cs)}else st.textContent=(z.home?'Your desk · ':'')+p.wd;
   });
   requestAnimationFrame(tickClocks);
 }
