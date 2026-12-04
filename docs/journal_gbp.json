@@ -1712,7 +1712,7 @@
   },
   {
    "date": "2026-12-04",
-   "rules": "v1.13",
+   "rules": "v1.14",
    "label": "Fri 04 Dec",
    "side": "BUY",
    "trades": [
@@ -1740,9 +1740,37 @@
      "res": null,
      "res_sized": null,
      "r": null,
-     "live": 56.5,
+     "live": 56.8,
      "spread": 1.5,
      "next": "Hold \u00b7 stop MOVED to 1.29434 (entry + 5 pips, locked) \u00b7 no target \u00b7 closes at 1:45 am Dubai"
+    },
+    {
+     "time": "12:00 pm",
+     "side": "BUY",
+     "name": "Second trade \u00b7 small target, same side",
+     "layer": 10,
+     "price": 1.29384,
+     "entry": 1.29384,
+     "stop": 1.28677,
+     "stop0": 1.28677,
+     "stop_pips": 70.7,
+     "mode": "second",
+     "lock_px": null,
+     "locked": false,
+     "half_px": 1.29525,
+     "half": true,
+     "part": 1.0,
+     "size": "full",
+     "status": "target",
+     "exit": 1.29525,
+     "exit_time": "12:25 pm",
+     "pips": 12.6,
+     "res": 12.6,
+     "res_sized": 12.6,
+     "r": 0.179,
+     "live": null,
+     "spread": 1.5,
+     "next": null
     }
    ],
    "final": false,
@@ -1776,18 +1804,18 @@
   }
  ],
  "summary": {
-  "since": "25 Nov 2026",
-  "weekdays": 8,
-  "trades": 9,
+  "since": "04 Dec 2026",
+  "weekdays": 1,
+  "trades": 2,
   "days": 100.0,
-  "perday": 1.12,
-  "closed": 8,
-  "win": 0.0,
-  "inprofit": 62.5,
-  "pf": 3.14,
-  "net": 100.3,
-  "rules": "v1.13",
+  "perday": 2.0,
+  "closed": 1,
+  "win": 100.0,
+  "inprofit": 100.0,
+  "pf": null,
+  "net": 12.6,
+  "rules": "v1.14",
   "direction": null,
-  "green": 50.0
+  "green": 100.0
  }
 }
