@@ -8,8 +8,8 @@
   "start_equity": 1725.1899999999998,
   "stopped": false
  },
- "open_positions": 0,
- "open_risk_aed": 0,
+ "open_positions": 3,
+ "open_risk_aed": 73.76,
  "risk_usd": 8.168822328114365,
  "trades": {
   "BRENT|2026-12-01|5:00 pm|SELL|WM1": {
@@ -242,6 +242,26 @@
    "side": "BUY",
    "state": "closed",
    "stop": 3667.9
+  },
+  "GOLD|2026-12-04|8:00 am|BUY|N2 near100": {
+   "desk_price": 3690.75,
+   "market": "GOLD",
+   "opened_at": "Fri 4 Dec 8:01 AM",
+   "overnight": false,
+   "part_x": 0.0,
+   "px_adj": 0.0,
+   "rest": {
+    "id": "00000000-788e-8e3d-0495-7fc60004511e",
+    "level": 3690.8,
+    "open": true,
+    "size": 0.21,
+    "tp": null
+   },
+   "risk_aed": 44.06,
+   "risk_usd": 12.25,
+   "side": "BUY",
+   "state": "open",
+   "stop": 3633.62
   },
   "OIL|2026-11-30|12:13 pm|SELL|Whole dollar": {
    "desk_price": 82.98,
@@ -1071,6 +1091,33 @@
    "side": "BUY",
    "state": "closed",
    "stop": 160.926
+  },
+  "USDJPY|2026-12-04|8:00 am|BUY|Last-week break": {
+   "desk_price": 160.795,
+   "market": "USDJPY",
+   "opened_at": "Fri 4 Dec 8:01 AM",
+   "overnight": false,
+   "part": {
+    "id": "00000000-788e-8e4d-0495-7fc60004511e",
+    "level": 160.837,
+    "open": true,
+    "size": 600.0,
+    "tp": 160.847
+   },
+   "part_x": 0.3,
+   "px_adj": 0.0,
+   "rest": {
+    "id": "00000000-788e-8e5c-0495-7fc60004511e",
+    "level": 160.837,
+    "open": true,
+    "size": 1600.0,
+    "tp": null
+   },
+   "risk_aed": 29.7,
+   "risk_usd": 8.17,
+   "side": "BUY",
+   "state": "open",
+   "stop": 160.204
   }
  },
  "untracked_seen": {}
