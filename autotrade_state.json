@@ -1,15 +1,15 @@
 {
- "balance": 1723.12,
+ "balance": 1723.16,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-04",
-  "pl": 18.08,
+  "pl": 18.16,
   "start_balance": 1725.85,
   "start_equity": 1725.1899999999998,
   "stopped": false
  },
- "open_positions": 1,
- "open_risk_aed": 0.0,
+ "open_positions": 0,
+ "open_risk_aed": 0,
  "risk_usd": 8.168822328114365,
  "trades": {
   "BRENT|2026-12-01|5:00 pm|SELL|WM1": {
@@ -104,16 +104,17 @@
    "part_x": 0.0,
    "px_adj": 0.0,
    "rest": {
+    "closed_by": "desk: eod",
     "id": "00000000-7890-a793-0495-7fc60004511e",
     "level": 1.29377,
-    "open": true,
+    "open": false,
     "size": 1100.0,
     "tp": null
    },
    "risk_aed": 28.56,
    "risk_usd": 8.17,
    "side": "BUY",
-   "state": "open",
+   "state": "closed",
    "stop": 1.29434
   },
   "GBPUSD|2026-12-04|12:00 pm|BUY|Second trade \u00b7 small target, same side": {
