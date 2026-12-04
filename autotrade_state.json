@@ -1,15 +1,15 @@
 {
- "balance": 1662.69,
+ "balance": 1662.81,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-04",
-  "pl": -98.62,
+  "pl": -98.38,
   "start_balance": 1725.85,
   "start_equity": 1725.1899999999998,
   "stopped": false
  },
- "open_positions": 1,
- "open_risk_aed": 44.06,
+ "open_positions": 2,
+ "open_risk_aed": 56.18,
  "risk_usd": 8.168822328114365,
  "trades": {
   "BRENT|2026-12-01|5:00 pm|SELL|WM1": {
@@ -367,6 +367,26 @@
    "side": "SELL",
    "state": "closed",
    "stop": 86.09
+  },
+  "OIL|2026-12-04|10:09 am|BUY|Yesterday's high/low": {
+   "desk_price": 83.55,
+   "market": "OIL",
+   "opened_at": "Fri 4 Dec 10:10 AM",
+   "overnight": false,
+   "part_x": 0.35,
+   "px_adj": 0.0,
+   "rest": {
+    "id": "00000000-788f-aa32-0495-7fc60004511e",
+    "level": 83.594,
+    "open": true,
+    "size": 1.0,
+    "tp": null
+   },
+   "risk_aed": 12.12,
+   "risk_usd": 2.72,
+   "side": "BUY",
+   "state": "open",
+   "stop": 80.25
   },
   "OIL|2026-12-04|9:00 am|SELL|Side sell (weak close)": {
    "desk_price": 82.97,
