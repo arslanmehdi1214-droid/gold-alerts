@@ -1,4 +1,5 @@
-"""v1.15 (27 Nov 2026, his explicit "push Brent v1.15"; source EA BRENT_WED_HOL_v115.mq4 md5 0149f41e75298717227385d9a9cf389c, handoff
+"""v1.18 (4 Dec 2026, his "push Brent v1.18"; handoff Trading/BRENT/BRENT_v118_desk_handoff.md, EA BRENT_WED_HOL_v118.mq4 md5 133efd7d6bab7f1c8b835d3a46128c57 lines 100, 103-105): v1.17 + W5 (WLTD4) promoted from watch to LIVE + new rule GF (gap-break fade), live from V118_FROM. Everything else unchanged.
+v1.15 (27 Nov 2026, his explicit "push Brent v1.15"; source EA BRENT_WED_HOL_v115.mq4 md5 0149f41e75298717227385d9a9cf389c, handoff
 Trading/BRENT/BRENT_v115_desk_handoff.md): eight stacked upgrades on top of the live v1.10 rules below (every v1.10 rule, A-F/K+/AW/K2, is
 unchanged and every upgrade has its own on/off flag USE_*). MT4 (his run 27 Nov 2026, tester 2017-2026, trades 2018-26): net $143,597,
 equity DD $12,228 (1.16%), 1,832 trades, PF 1.65, 55.1% closed in profit; closed-trade net/DD 16.08 vs v1.10's 9.05 (+78%), both eras up.
@@ -273,6 +274,16 @@ GAP_MIN_MULT, GAP_ENTRY_MIN, GAP_STOP_MULT = 0.5, 10 * 60, 2.0   # EA lines 84-8
 V117_FROM = pd.Timestamp('2026-12-04')                  # first broker day W1-W4 trade live (his push Thu 3 Dec 2026; W4's 03:20 entry for 3 Dec had already passed as a watch trade)
 PROMOTED = ('WM4', 'WM1', 'WEU', 'WN150')
 
+# ---- v1.18 (4 Dec 2026, his "push Brent v1.18"; handoff BRENT_v118_desk_handoff.md, EA BRENT_WED_HOL_v118.mq4 md5 133efd7d6bab7f1c8b835d3a46128c57 lines 100, 103-105) ----
+# 1) W5 (WLTD4, EA magic +13) moves from WATCH to LIVE: BUY 10:00 broker the day BEFORE ICE Brent options expiry, stop 1.0 x A, close 21:30; own position, never conflict-closed.
+# 2) NEW rule GF (gap-break fade, EA magic +14): if at 09:00 broker the price is already ABOVE the highest high (or BELOW the lowest low) of the past 20 full days (= rule C's channel, so rule C
+#    cannot arm) AND at 10:00 it is still outside that same level -> trade BACK into the range at 10:00 (above = SELL, below = BUY), stop 2.0 x A, close 21:30. Own position, never conflict-closed.
+#    EA reads the 09:00 side from the FIRST TICK of the 09:00 bar (= that bar's open) and the 10:00 check from the first tick of the 10:00 bar (= its open); this port uses the same two opens.
+V118_FROM = pd.Timestamp('2026-12-07')                  # first broker day W5 + GF trade live (push Fri 4 Dec 2026 evening: 4 Dec 10:00 had already passed -> next trading day Mon 7 Dec)
+PROMOTED_118 = PROMOTED + ('WLTD4',)
+USE_GF = True
+GF_CHECK_MIN, GF_ENTRY_MIN, GF_STOP_MULT = 9 * 60, 10 * 60, 2.0   # EA lines 103-105
+
 # ---- v1.12W WATCH rules (new 19 Nov 2026, demo forward test only - independent of every live rule) ----
 W_M4_DAYS = (
     "2018.01.26,2018.02.23,2018.03.26,2018.04.25,2018.05.28,2018.06.26,2018.07.26,2018.08.28,2018.09.25,2018.10.26,"
@@ -352,6 +363,7 @@ RULE_NAME = {'A': 'Rule A · Wednesday momentum', 'B': 'Rule B · day after US h
              # v1.17: the same four rules as LIVE rows (run_day renames promoted trades with these)
              'WM4_live': 'W1 · month-end buy (v1.17)', 'WM1_live': 'W2 · first-day-of-month sell (v1.17)',
              'WEU_live': 'W3 · Europe-only holiday sell (v1.17)', 'WN150_live': 'W4 · 150-day close break (v1.17)',
+             'WLTD4_live': 'W5 · day before Brent options expiry buy (v1.18)', 'GF': 'Rule GF · gap-break fade (v1.18)',
              'WLTD4': 'W5 · day before Brent options expiry buy (DEMO forward test)'}
 
 # ---------------- calendar lookups (exact EA lists above) ----------------
@@ -656,6 +668,21 @@ def k2_trade(b, day, dt, A, k_trade, c_entry_t, cost, mult=K2_STOP_MULT, th_mult
     return out
 
 # ---------------- WATCH rules W1-W4 (v1.12W, new 19 Nov 2026 - demo forward test, independent of every live rule) ----------------
+def gf_trade(b, day, hi, lo, A, cost):
+    """v1.18 rule GF (gap-break fade). Side: the open of the 09:00 bar (EA: first tick at/after 09:00, within 5 min) is ABOVE hi (sell) / BELOW lo (buy), hi/lo = rule C's 20-day channel.
+    Entry: the open of the 10:00 bar (EA: first tick at/after 10:00, within 5 min) must STILL be beyond the same level -> trade back into the range, stop 2.0 x A, exit 21:30 broker.
+    None when the channel/A is unavailable, a bar is missing, or price is back inside by 10:00."""
+    if not (np.isfinite(hi) and np.isfinite(lo) and np.isfinite(A) and A > 0) or not len(b): return None
+    day = pd.Timestamp(day).normalize(); t0 = day + pd.Timedelta(minutes=GF_CHECK_MIN); t1 = day + pd.Timedelta(minutes=GF_ENTRY_MIN)
+    a0 = int(b.index.searchsorted(t0)); a1 = int(b.index.searchsorted(t1))
+    if a0 >= len(b) or a1 >= len(b) or b.index[a0] - t0 > pd.Timedelta(minutes=ENTRY_LATE) or b.index[a1] - t1 > pd.Timedelta(minutes=ENTRY_LATE): return None
+    o0, o1 = float(b.o.values[a0]), float(b.o.values[a1])
+    side = -1 if o0 > hi else (1 if o0 < lo else 0)
+    if side == 0 or not ((side < 0 and o1 > hi) or (side > 0 and o1 < lo)): return None
+    t = fixed_trade(b, day, GF_ENTRY_MIN, side, A, 'GF', cost, GF_STOP_MULT)
+    if t: t['tag'] = 'GF'
+    return t
+
 def watch_trade(b, day, entry_min, direction, A, rk, cost, mult):
     """One watch trade at a fixed broker minute, closed 21:30 broker (or stopped first). Same mechanics as fixed_trade().
     mult <= 0 = NO STOP (W1, exactly as MT4-tested): the paper result then never stops out, but the returned row still
@@ -731,7 +758,7 @@ def apply_conflict_close(trades):
     for k in kept: k.pop('_closed', None)
     return kept
 
-def run_day(b, day, dt, A, hi, lo, sd, cost=0.08, dcl=None, watch=True, sd12=float('nan'), mid=False, v115=False, v116=False, pclose=None, v117=False):
+def run_day(b, day, dt, A, hi, lo, sd, cost=0.08, dcl=None, watch=True, sd12=float('nan'), mid=False, v115=False, v116=False, pclose=None, v117=False, v118=False):
     """b: today's closed minute bars. dt = day_type(...) for the day. A = ADR20; (hi,lo) = rule C's 20-day channel;
     sd = rule A's 60-day move std. Returns the list of trade dicts that fired today (0-N; A-F+C conflict-closed,
     K+ (v1.07a) and AW/K2 (v1.10) appended after - all three independent, never conflict-closed, see
@@ -803,10 +830,13 @@ def run_day(b, day, dt, A, hi, lo, sd, cost=0.08, dcl=None, watch=True, sd12=flo
             if abs(gp) > GAP_MIN_MULT * A:
                 t = fixed_trade(b, dayn, GAP_ENTRY_MIN, -1 if gp > 0 else 1, A, 'MGAP', cost, GAP_STOP_MULT)
                 if t: t['tag'] = 'MGAP'; t['gap'] = round(gp, 3); kept.append(t)
+    if v118 and USE_GF:                                     # v1.18 GF: own position, never conflict-closed, appended like MGAP
+        t = gf_trade(b, day, hi, lo, A, cost)
+        if t: kept.append(t)
     if watch:
         wt = watch_trades(b, day, dt, A, dcl, cost)            # v1.12W, new 19 Nov 2026 - demo forward test, independent, see module docstring
         if v117:                                               # v1.17: W1-W4 are LIVE rules from V117_FROM (own positions, no conflict-close); W5 stays watch
             for t in wt:
-                if t['rule'] in PROMOTED: t['live'] = True; t['name'] = RULE_NAME[t['rule'] + '_live']
+                if t['rule'] in (PROMOTED_118 if v118 else PROMOTED): t['live'] = True; t['name'] = RULE_NAME[t['rule'] + '_live']
         kept += wt
     return kept

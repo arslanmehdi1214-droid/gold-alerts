@@ -1,4 +1,5 @@
-"""v1.17 (3 Dec 2026, his "push Brent v1.17"; handoff Trading/BRENT/BRENT_v117_desk_handoff.md, EA BRENT_WED_HOL_v117.mq4 md5 d4c82101a0bdf1884bddcb820505638f): v1.16 + W1-W4 promoted from watch to LIVE (live from broker day E.V117_FROM = Fri 4 Dec 2026, journal tag v1.17); W5 stays watch. The four trades now go into docs/journal_brent.json as live rows (same tags WM4/WM1/WEU/WN150, same auto-trader keys, so an already-open watch position is not duplicated); the watch journal keeps the 19 Nov-3 Dec demo history and W5.
+"""v1.18 (4 Dec 2026, his "push Brent v1.18"; handoff Trading/BRENT/BRENT_v118_desk_handoff.md, EA BRENT_WED_HOL_v118.mq4 md5 133efd7d6bab7f1c8b835d3a46128c57): v1.17 + W5 (WLTD4) promoted from watch to LIVE + new rule GF (gap-break fade, tag GF, in brent_engine.py), live from broker day E.V118_FROM = Mon 7 Dec 2026, journal tag v1.18; the watch panel is empty from then. MT4 (his run 4 Dec 2026): net +$175,450, PF 1.58, 2,410 trades, net/DD 14.80, 2.88 trade days/week, $76 per weekday, green weekdays 28.2%, closed in profit 54.1%; GF alone 102 trades +$10,910.
+v1.17 (3 Dec 2026, his "push Brent v1.17"; handoff Trading/BRENT/BRENT_v117_desk_handoff.md, EA BRENT_WED_HOL_v117.mq4 md5 d4c82101a0bdf1884bddcb820505638f): v1.16 + W1-W4 promoted from watch to LIVE (live from broker day E.V117_FROM = Fri 4 Dec 2026, journal tag v1.17); W5 stays watch. The four trades now go into docs/journal_brent.json as live rows (same tags WM4/WM1/WEU/WN150, same auto-trader keys, so an already-open watch position is not duplicated); the watch journal keeps the 19 Nov-3 Dec demo history and W5.
 v1.16 (30 Nov 2026, his "push Brent v1.16"; handoff Trading/BRENT/BRENT_v116_desk_handoff.md, EA BRENT_WED_HOL_v116.mq4 md5 2ea1ae63ad304d7acd3df1271e84085c): v1.15 + U9, the Monday
 weekend-gap fade (tag MGAP, in brent_engine.py), live from Mon 7 Dec 2026. MT4 (his run 30 Nov 2026): net +$147,255, net/DD 16.69; U9 alone 82 trades +$8,873 (2018-21 +$2,190, 2022-26 +$6,683).
 Replay of the port on his M1 file (my Python, not MT4): U9 80 trades +$9,482 (2018-21 +$2,282, 2022-26 +$7,199). The gap uses the previous trading day 21:29 close from docs/brent_close.json (needs
@@ -65,12 +66,12 @@ JOUR = os.path.join(HERE, 'docs', 'journal_brent.json'); PORTAL = os.path.join(H
 HIST = os.path.join(HERE, 'docs', 'brent_daily.json'); HIST_KEEP = 150     # days kept (rule A's 60-day spread + headroom)
 EPIC = os.environ.get('CAPITAL_EPIC_BRENT', 'OIL_BRENT')                  # NOT yet confirmed live - see brent_run.fail() note
 MIN_SPREAD = 0.02                     # the paper result never uses less than 2 cents a barrel
-RULES_OLD, RULES_NEW, RULES_116, RULES_117 = 'v1.10', 'v1.15', 'v1.16', 'v1.17'
+RULES_OLD, RULES_NEW, RULES_116, RULES_117, RULES_118 = 'v1.10', 'v1.15', 'v1.16', 'v1.17', 'v1.18'
 RULES = RULES_OLD                     # LIVE rule version tag of the journal day being processed (set by main()/fail() via rules_for(); watch rules do NOT change it)
 def rules_for(day):
     d = pd.Timestamp(day).normalize()                      # v1.16 trades from E.V116_FROM (Mon 7 Dec 2026), v1.15 from E.V115_FROM, earlier days stay v1.10
-    return RULES_117 if d >= E.V117_FROM else (RULES_116 if d >= E.V116_FROM else (RULES_NEW if d >= E.V115_FROM else RULES_OLD))   # v1.17 from E.V117_FROM (Fri 4 Dec 2026)
-VERSION_LABEL = 'v1.17 + watch W5'  # shown on the card (his wording, 3 Dec 2026)
+    return RULES_118 if d >= E.V118_FROM else RULES_117 if d >= E.V117_FROM else (RULES_116 if d >= E.V116_FROM else (RULES_NEW if d >= E.V115_FROM else RULES_OLD))   # v1.17 from E.V117_FROM (Fri 4 Dec 2026)
+VERSION_LABEL = 'v1.18'  # shown on the card (his wording, 4 Dec 2026; v1.17 was 'v1.17 + watch W5')
 WRULES = 'v1.13W'
 JOURW = os.path.join(HERE, 'docs', 'journal_brent_watch.json')       # watch trades only (DEMO forward test)
 CLOSEF = os.path.join(HERE, 'docs', 'brent_close.json')              # daily 21:29 broker closes for W4
@@ -83,11 +84,19 @@ BACKTEST_V105 = dict(direction='—', days='~35% of days (~1.7/week)', perday='1
                        '~$8,658 of that. This build\'s own v1.06 deltas (B/D entry 11:00, rule C from 09:00 with its own 2.0x stop, conflict-close) were only MT4-tested bundled with G, never alone.')
 # v1.17, 3 Dec 2026 (his "push Brent v1.17", handoff BRENT_v117_desk_handoff.md): the full-EA MT4 result of v1.16 + W1-W4 live, W5 removed from the trade list (his run 2 Dec 2026).
 # Only the figures the handoff gives are shown - no PF / drawdown $ / trade count for the whole v1.17 run were given, so none is claimed.
-BACKTEST = dict(direction='—', days='2.70 trade days a week (v1.16: 2.42)', perday='$70 per weekday at 0.30 lot (v1.16: $64)', win='54.2% closed in profit (v1.16: 54.3%) · 27.6% green weekdays (v1.16: 25.2%)', pf='—',
+BACKTEST_117 = dict(direction='—', days='2.70 trade days a week (v1.16: 2.42)', perday='$70 per weekday at 0.30 lot (v1.16: $64)', win='54.2% closed in profit (v1.16: 54.3%) · 27.6% green weekdays (v1.16: 25.2%)', pf='—',
                 net='+$160,219 at 0.30 lot, net/DD 18.85 (v1.16: 16.69) - v1.17 full EA, W5 off (MT4, his run 2 Dec 2026)',
                 source='MT4 BRENT_WED_HOL v1.17 (BRENT_WED_HOL_v117.mq4 md5 d4c82101a0bdf1884bddcb820505638f), his run 2 Dec 2026, BRENT M1 every tick, spread 8, 2018-01-02..2026-10-30, 0.30 lot, W5 removed from the trade list: '
                        'net +$160,219, net/DD (closed trades) 18.85, 2.70 trade days/week, $70 per weekday, green weekdays 27.6%, closed in profit 54.2%. All 1,883 v1.16 trades are unchanged in this run. '
                        'Cross-check (my arithmetic, not MT4): v1.16 +$147,255 + W1 $1,441 + W2 $4,739 + W3 $2,920 + W4 $3,863 = $160,218. The v1.16 run is in the v1.16 panel, the v1.15 run (1,832 trades, PF 1.65, equity DD $12,228 = 1.16%, 55.1% closed in profit) in the v1.15 panel.')
+# v1.18, 4 Dec 2026 (his "push Brent v1.18", handoff BRENT_v118_desk_handoff.md): the full-EA MT4 result of v1.17 + W5 live + rule GF (his run 4 Dec 2026).
+BACKTEST = dict(direction='—', days='2.88 trade days a week (v1.17: 2.70)', perday='$76 per weekday at 0.30 lot (v1.17: $70)', win='54.1% closed in profit (v1.17: 54.2%) · 28.2% green weekdays (v1.17: 27.6%)', pf='1.58',
+                net='+$175,450 at 0.30 lot, net/DD 14.80 (v1.17 run with W5 off: +$160,219, net/DD 18.85) - 2,410 trades (MT4, his run 4 Dec 2026)',
+                source='MT4 BRENT_WED_HOL v1.18 (BRENT_WED_HOL_v118.mq4 md5 133efd7d6bab7f1c8b835d3a46128c57), his run 4 Dec 2026, BRENT M1 every tick, spread 8, 2018-01-02..2026-10-30, 0.30 lot: '
+                       'net +$175,450, PF 1.58, 2,410 trades, net/DD (closed trades) 14.80, 2.88 trade days/week, $76 per weekday, green weekdays 28.2%, closed in profit 54.1%. All 2,308 trades of the v1.17 run with W5 on are unchanged; '
+                       'GF alone: 102 trades +$10,910 (2018-21 +$2,699 / 2022-26 +$8,211), 55% closed in profit. The 18.85 net/DD of the v1.17 card is from the run with W5 OFF (the v1.17 panel); this run has W5 ON, so the two ratios are not like for like. '
+                       'Cross-check (my arithmetic, not MT4): v1.17 +$160,219 + W5 $4,322 + GF $10,910 = $175,451.')
+
 V115_BACKTEST = dict(
     full=dict(net=143597, maxdd_equity=12228, trades=1832, pf=1.65, win=55.1, v110_net=78669, v110_dd=8696, v115_dd=8933, ratio110=9.05, ratio115=16.08),
     live_from='Mon 30 Nov 2026',
@@ -114,6 +123,13 @@ V117_BACKTEST = dict(full=dict(net=160219, ratio=18.85, v116_net=147255, ratio11
                             dict(code='W4', tag='WN150', name='150-day close break', side='FOLLOW', trades=65, net=3863, y1=None, y2=None, note='03:20 broker, stop 1.0x, not on B/D/E/F calendar days')],
                      w5='W5 (WLTD4) stays a watch rule: demo only, own journal.',
                      source='MT4 BRENT_WED_HOL_v117.mq4, his run 2 Dec 2026 (W5 off). y1 = 2018-21, y2 = 2022-26. The W3 number differs from the 19 Nov v1.12W run (+$3,187) because this is the v1.17 full-EA run.')
+
+V118_BACKTEST = dict(full=dict(net=175450, ratio=14.80, pf=1.58, trades=2410, v117_net=160219, ratio117=18.85, days_per_week=2.88, v117_days_per_week=2.70, per_weekday=76, v117_per_weekday=70,
+                               green=28.2, v117_green=27.6, win=54.1, v117_win=54.2), live_from='Mon 7 Dec 2026',
+                     rules=[dict(code='W5', tag='WLTD4', name='day before Brent options expiry', side='BUY', trades=106, net=4322, note='10:00 broker, stop 1.0x, close 21:30 broker - promoted from watch to live'),
+                            dict(code='GF', tag='GF', name='gap-break fade', side='AGAINST the gap', trades=102, net=10910, y1=2699, y2=8211,
+                                 note='09:00 broker price already above the highest high / below the lowest low of the past 20 full days (rule C cannot arm) and still outside that level at 10:00 -> trade back into the range (above = SELL, below = BUY), stop 2.0x, close 21:30 broker; own position, never conflict-closed')],
+                     source='MT4 BRENT_WED_HOL_v118.mq4 (md5 133efd7d6bab7f1c8b835d3a46128c57), his run 4 Dec 2026. y1 = 2018-21, y2 = 2022-26. My Python replay of the desk port on his M1 file (not MT4): GF 102 closed trades +$10,785 (2018-21 +$2,566 / 2022-26 +$8,219), W5 103 closed +$4,483.')
 
 # v1.07a, new 9 Nov 2026: rule K+ (overextension fade) added on top of the live A-F build above (A-F unchanged).
 # Its own isolated MT4 proof - shown on the card as "new, thin before 2026" per his explicit instruction, since
@@ -281,7 +297,7 @@ def row(t):
                 **(dict(demo=True, nostop=bool(t.get('nostop'))) if (t['rule'] in E.WATCH_RULES and not t.get('live')) else {}), **(dict(nostop=bool(t.get('nostop'))) if t.get('live') else {}), **(dict(fill=t['fill']) if t.get('fill') else {}))
 
 def summary(J, day=None):
-    same = ('v1.15', 'v1.16', 'v1.17') if RULES in ('v1.15', 'v1.16', 'v1.17') else (RULES,)      # v1.16 = v1.15 + the Monday gap rule, v1.17 = v1.16 + W1-W4 live: forward stats continue the v1.15 days
+    same = ('v1.15', 'v1.16', 'v1.17', 'v1.18') if RULES in ('v1.15', 'v1.16', 'v1.17', 'v1.18') else (RULES,)      # v1.16 = v1.15 + the Monday gap rule, v1.17 = v1.16 + W1-W4 live: forward stats continue the v1.15 days
     D3 = [d for d in J.get('days', []) if d.get('rules') in same]
     if not D3: return dict(since=None, trades=0, rules=RULES)
     allt = [t for d in D3 for t in d['trades']]; rr = [t['res'] for t in allt if t.get('res') is not None]
@@ -318,7 +334,7 @@ def watch_next(now, codes=('W1', 'W2', 'W3', 'W5')):
 
 def live_w_next(now):
     """v1.17: next scheduled live W1/W2/W3 trades (W4 has no calendar - it follows the closes)."""
-    return watch_next(now, ('W1', 'W2', 'W3'))
+    return watch_next(now, ('W1', 'W2', 'W3', 'W5') if pd.Timestamp(now).normalize() >= E.V118_FROM else ('W1', 'W2', 'W3'))   # v1.18: W5 is live too
 
 def base_card():
     note = ('STOP 1.0 x 20-day average daily range, no target (rule C: 2.0x) · exit 21:30 broker (Dubai: see the trade times) if not stopped first · '
@@ -336,11 +352,12 @@ def base_card():
             'trigger price in the same direction as the original stretch -> a 2nd fade, same direction as K+, HALF the normal size, stop 2.0x the range, '
             'exit 21:30 broker (not K+\'s own 19:00). AW and K2 are each independent of A-F/K+/each other - own position, never conflict-closed, skipped '
             'on calendar days (K2 also skips on Wednesday or if rule C already traded today) · '
-            'v1.17 W1-W4 are LIVE from Fri 4 Dec 2026 (his push 3 Dec; demo forward test 19 Nov-3 Dec before that); W5 is still a WATCH rule (demo / forward test only). All five: own positions, never conflict-closed, no target (close 21:30 broker): '
+            'v1.17 W1-W4 are LIVE from Fri 4 Dec 2026 (his push 3 Dec; demo forward test 19 Nov-3 Dec before that); v1.18 (his push 4 Dec) makes W5 LIVE too from Mon 7 Dec 2026. All five: own positions, never conflict-closed, no target (close 21:30 broker): '
             'W1 BUY 15:00 on the 4th-last trading day of the month (no stop in the test; the demo order carries a far 2.0x safety stop) · '
             'W2 SELL 15:00 on the first trading day of the month (stop 2.0x) · W3 SELL 11:00 on a Germany/France-only holiday (stop 1.0x) · '
             'W4 follow the first daily 21:29 close beyond the last 150 closes, entry 03:20 broker (stop 1.0x) · '
-            'W5 BUY 10:00 the day before Brent options expiry (stop 1.0x, WATCH only) · '
+            'W5 BUY 10:00 the day before Brent options expiry (stop 1.0x; live from Mon 7 Dec 2026) · '
+            'GF) NEW v1.18, live from Mon 7 Dec 2026 - gap-break fade: if at 09:00 broker the price is already above the highest high (or below the lowest low) of the past 20 full days, so rule C cannot arm, and at 10:00 it is still outside that level -> trade back into the range (above = SELL, below = BUY), stop 2.0x the range, exit 21:30 broker; own position, never conflict-closed · '
             'v1.15 UPGRADES (his push 27 Nov 2026, trading from Mon 30 Nov 2026; MT4 net/DD 16.08 vs 9.05) - each add-on is its own position, never conflict-closed, stop 1.0x, exit 21:30 broker: '
             'A16) rule A traded + the 10:00→16:00 move still has its sign → 2nd trade in A\'s direction at 16:00 · B12) rule B\'s sell is in profit at 12:00 → 2nd SELL · '
             'C14) rule C opened before 14:00 and is in profit at 14:00 → 2nd trade in its direction · A12K) Wednesday: 10:00→12:00 move > 0.5x its own 60-day spread → trade it at 12:00, '
@@ -363,21 +380,22 @@ def base_card():
                           'v1.15 (27 Nov 2026, live from Mon 30 Nov) stacks eight upgrades on the live rules - A16, B12, C14, A12K add-ons, UK-holiday BUY at 2x with a limit entry, '
                           'E at 2x on rallies and the mid-range skip - his MT4 run: net +$143,597 vs +$78,669 for v1.10, net/DD 16.08 vs 9.05, both eras up; it trades on slightly fewer days (2.35 vs 2.58 a week). '
                           'v1.16 (30 Nov 2026, live from Mon 7 Dec) adds U9, the Monday weekend-gap fade - his MT4 run: net +$147,255, net/DD 16.69 (v1.15: 16.08); U9 alone 82 trades +$8,873, both eras up. '
-                          'v1.17 (3 Dec 2026, live from Fri 4 Dec) promotes W1-W4 from watch to live - his MT4 run (W5 off): net +$160,219, net/DD 18.85 (v1.16: 16.69), 2.70 trade days a week (v1.16: 2.42); W5 stays a watch rule. '
+                          'v1.17 (3 Dec 2026, live from Fri 4 Dec) promotes W1-W4 from watch to live - his MT4 run (W5 off): net +$160,219, net/DD 18.85 (v1.16: 16.69), 2.70 trade days a week (v1.16: 2.42). '
+                          'v1.18 (4 Dec 2026, live from Mon 7 Dec) promotes W5 to live and adds rule GF, the gap-break fade - his MT4 run: net +$175,450, PF 1.58, 2,410 trades, net/DD 14.80 (the v1.17 run had W5 off, so the ratios are not like for like), 2.88 trade days a week (v1.17: 2.70); GF alone 102 trades +$10,910. '
                           'Decision after about 3 months.',
                 cost_note='Results are $ per barrel (0.30-lot backtest scale, K2 at half that - 0.15 lot; the v1.15 UK-holiday BUY and E-on-rallies run at 2x - the per-barrel figure is for one unit), from the signal price after the live Capital.com spread (at least 2 cents).',
                 net_label=f'Net $ per barrel ({RULES})',
-                kfade=dict(KPLUS_BACKTEST), awk2=dict(AWK2_BACKTEST), watch_backtest=dict(WATCH_BACKTEST), v115_backtest=dict(V115_BACKTEST), v116_backtest=dict(V116_BACKTEST), v117_backtest=dict(V117_BACKTEST))
+                kfade=dict(KPLUS_BACKTEST), awk2=dict(AWK2_BACKTEST), watch_backtest=dict(WATCH_BACKTEST), v115_backtest=dict(V115_BACKTEST), v116_backtest=dict(V116_BACKTEST), v117_backtest=dict(V117_BACKTEST), v118_backtest=dict(V118_BACKTEST))
 
 def watch_block(JW, now, cl):
     """The card's 'watch' panel: forward-test totals, next scheduled W1/W2/W3/W5 trades, and W4's close history state (cl = daily_closes() result or None)."""
     w4 = None if cl is None else dict(ready=bool(cl['ready']), have=int(cl['have']), need=E.N150_DAYS + 2, missing=int(cl['missing']), empty=int(cl['none']))
-    return dict(version=WRULES, label='DEMO / FORWARD TEST', summary=watch_summary(JW), next=watch_next(now, ('W5',) if now.normalize() >= E.V117_FROM else ('W1', 'W2', 'W3', 'W5')), w4=w4, close=dubai(now.normalize() + pd.Timedelta(minutes=E.EXIT_MIN)))
+    return dict(version=WRULES, label='DEMO / FORWARD TEST', summary=watch_summary(JW), next=watch_next(now, () if now.normalize() >= E.V118_FROM else (('W5',) if now.normalize() >= E.V117_FROM else ('W1', 'W2', 'W3', 'W5'))), w4=w4, close=dubai(now.normalize() + pd.Timedelta(minutes=E.EXIT_MIN)))
 
 def main(feed=None, get=None, getd=None, getc=None, now=None):
     global DEADLINE, RULES; DEADLINE = time.time() + 75    # own 75s time budget per market
     now = now or F.broker_now(); day = now.normalize()
-    RULES = rules_for(day); v115 = bool(day >= E.V115_FROM); v116 = bool(day >= E.V116_FROM); v117 = bool(day >= E.V117_FROM)
+    RULES = rules_for(day); v115 = bool(day >= E.V115_FROM); v116 = bool(day >= E.V116_FROM); v117 = bool(day >= E.V117_FROM); v118 = bool(day >= E.V118_FROM)
     old = loadj(PORTAL, {}); mk = old.setdefault('markets', {})
     J = loadj(JOUR, dict(start=None, days=[])); JW = loadj(JOURW, dict(start=None, days=[]))
     dt = E.day_type(day)
@@ -412,7 +430,7 @@ def main(feed=None, get=None, getd=None, getc=None, now=None):
     if cl and cl.get('fresh') and len(cl['series']):
         _s = cl['series'][cl['series'].index < day].dropna()
         if len(_s): pclose = float(_s.iloc[-1])
-    trades_all = E.run_day(b, day, dt, A, hi, lo, sd, cost=cost, dcl=dcl, sd12=sd12, mid=mid, v115=v115, v116=v116, pclose=pclose, v117=v117) if (len(b) and np.isfinite(A)) else []
+    trades_all = E.run_day(b, day, dt, A, hi, lo, sd, cost=cost, dcl=dcl, sd12=sd12, mid=mid, v115=v115, v116=v116, pclose=pclose, v117=v117, v118=v118) if (len(b) and np.isfinite(A)) else []
     trades = [t for t in trades_all if t['rule'] not in E.WATCH_RULES or t.get('live')]; wtrades = [t for t in trades_all if t['rule'] in E.WATCH_RULES and not t.get('live')]   # v1.17: W1-W4 are live rows from E.V117_FROM, W5 stays watch
     rows = [row(t) for t in trades]; wrows = [row(t) for t in wtrades]
     if J.get('start') is None: J['start'] = str(day.date())
@@ -435,14 +453,15 @@ def main(feed=None, get=None, getd=None, getc=None, now=None):
     elif rows:
         sides = ', '.join(f"{r['side']} ({r['rule']})" for r in rows)
         state = 'mixed' if len(set(r['side'] for r in rows)) > 1 else rows[0]['side'].lower()
-        msg = f"Today's signals: {sides}. Stop 1.0x the 20-day range (rule C and MGAP: 2.0x), no target; closes {exit_lbl} Dubai if not stopped first."
+        msg = f"Today's signals: {sides}. Stop 1.0x the 20-day range (rule C, MGAP and GF: 2.0x), no target; closes {exit_lbl} Dubai if not stopped first."
     elif dt['wed']: state, msg = 'waiting', "Wednesday - checking the 10:00→14:00 broker move against its 60-day spread (enters 14:00 broker if big enough)."
     else: state, msg = 'none', 'No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break).'
     if v115 and dt['wed'] and mid: msg += f" v1.15 mid-range skip: yesterday's close sits {round(100 * mid_p)}% of the way up its past-{min(E.MID_DAYS, cl['have'])}-close range (middle third) - rule A, AW, A16 and A12K sit out today."
     elif v115 and dt['wed'] and mid_p is None: msg += ' (v1.15 mid-range check unavailable - not enough fresh daily closes yet, rule A runs unfiltered.)'
     if v116 and day.dayofweek == 0 and not any(r['rule'] == 'MGAP' for r in rows):
         msg += ' v1.16 Monday gap check: ' + ('no gap trade (the 10:00 gap was not bigger than 0.5x the range).' if now.hour >= 10 and pclose is not None else ('unavailable (no fresh Friday close), no gap trade.' if pclose is None else 'runs at 10:00 broker.'))
-    if v117 and any(r['rule'] in E.PROMOTED for r in rows): msg += ' v1.17: ' + ', '.join(f"{r['side']} ({r['rule']})" for r in rows if r['rule'] in E.PROMOTED) + ' = W rule(s) now LIVE.'
+    if v117 and any(r['rule'] in (E.PROMOTED_118 if v118 else E.PROMOTED) for r in rows): msg += ' v1.17: ' + ', '.join(f"{r['side']} ({r['rule']})" for r in rows if r['rule'] in (E.PROMOTED_118 if v118 else E.PROMOTED)) + ' = W rule(s) now LIVE.'
+    if v118 and any(r['rule'] == 'GF' for r in rows): msg += ' v1.18 GF: the price opened outside the 20-day high/low at 09:00 and was still outside at 10:00 - trade back into the range, stop 2.0x.'
     if wrows: msg += ' Watch (DEMO forward test): ' + ', '.join(f"{r['side']} ({r['rule']})" for r in wrows) + f'; closes {exit_lbl} Dubai.'
     if dt.get('list_expiring'): msg += ' (A rule\'s holiday dates run out soon - the Brent chat needs to extend the EA\'s baked-in lists.)'
     spark = []
@@ -452,6 +471,7 @@ def main(feed=None, get=None, getd=None, getc=None, now=None):
     mk['BRENT'] = dict(base_card(), state=state, message=msg, price=last, change=(None if last is None or first is None else round(last - first, 2)),
                        entries=rows + wrows, spark=spark, journal=J['summary'], jdays=jdays(J), feed_error=False, epic=EPIC, watch=watch_block(JW, now, cl),
                        range_usd=(None if not np.isfinite(A) else round(A, 2)),
+                       v118=dict(live_from=str(E.V118_FROM.date()), active=v118, next=live_w_next(now)),
                        v117=dict(live_from=str(E.V117_FROM.date()), active=v117, next=live_w_next(now)),
                        v116=dict(live_from=str(E.V116_FROM.date()), active=v116, prev_close=(None if pclose is None else round(pclose, 3))),
                        v115=dict(live_from=str(E.V115_FROM.date()), active=v115, mid=dict(pos=(None if mid_p is None else round(mid_p, 3)), skip=bool(mid), closes=(int(cl['have']) if cl else 0), fresh=bool(cl and cl.get('fresh')), window=E.MID_DAYS, low=E.MID_LOW, high=E.MID_HIGH), sd12=(None if not np.isfinite(sd12) else round(sd12, 3))),
