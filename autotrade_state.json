@@ -1,15 +1,15 @@
 {
- "balance": 1653.14,
+ "balance": 1653.23,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-04",
-  "pl": -73.54,
+  "pl": -73.36,
   "start_balance": 1725.85,
   "start_equity": 1725.1899999999998,
   "stopped": false
  },
- "open_positions": 2,
- "open_risk_aed": 40.68,
+ "open_positions": 4,
+ "open_risk_aed": 50.02,
  "risk_usd": 8.168822328114365,
  "trades": {
   "BRENT|2026-12-01|5:00 pm|SELL|WM1": {
@@ -674,6 +674,33 @@
    "side": "SELL",
    "state": "closed",
    "stop": 27264.8
+  },
+  "US100|2026-12-04|4:41 pm|SELL|REV H2 round $400 break, close beyond, then retest -> follow, from 1pm": {
+   "desk_price": 27200.0,
+   "market": "US100",
+   "opened_at": "Fri 4 Dec 4:42 PM",
+   "overnight": false,
+   "part": {
+    "id": "00000000-7893-3216-0495-7fc60004511e",
+    "level": 27191.0,
+    "open": true,
+    "size": 0.001,
+    "tp": 27084.4
+   },
+   "part_x": 0.15,
+   "px_adj": 0.0,
+   "rest": {
+    "id": "00000000-7893-3225-0495-7fc60004511e",
+    "level": 27190.6,
+    "open": true,
+    "size": 0.01,
+    "tp": null
+   },
+   "risk_aed": 9.34,
+   "risk_usd": 2.72,
+   "side": "SELL",
+   "state": "open",
+   "stop": 27431.3
   },
   "US500|2026-11-30|6:40 pm|SELL|S&P yesterday high swept (2pm scan), back inside -> reverse": {
    "desk_price": 7327.0,
