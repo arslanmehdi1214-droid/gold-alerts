@@ -1,15 +1,15 @@
 {
- "balance": 1685.01,
+ "balance": 1684.87,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-04",
-  "pl": -54.0,
+  "pl": -54.28,
   "start_balance": 1725.85,
   "start_equity": 1725.1899999999998,
   "stopped": false
  },
- "open_positions": 1,
- "open_risk_aed": 44.06,
+ "open_positions": 2,
+ "open_risk_aed": 53.17,
  "risk_usd": 8.168822328114365,
  "trades": {
   "BRENT|2026-12-01|5:00 pm|SELL|WM1": {
@@ -367,6 +367,26 @@
    "side": "SELL",
    "state": "closed",
    "stop": 86.09
+  },
+  "OIL|2026-12-04|9:00 am|SELL|Side sell (weak close)": {
+   "desk_price": 82.97,
+   "market": "OIL",
+   "opened_at": "Fri 4 Dec 9:01 AM",
+   "overnight": false,
+   "part_x": 0.35,
+   "px_adj": 0.04,
+   "rest": {
+    "id": "00000000-788e-fb88-0495-7fc60004511e",
+    "level": 82.949,
+    "open": true,
+    "size": 1.0,
+    "tp": null
+   },
+   "risk_aed": 9.11,
+   "risk_usd": 2.04,
+   "side": "SELL",
+   "state": "open",
+   "stop": 85.45
   },
   "US100|2026-11-30|10:19 pm|BUY|US+10 L1 daily trend EMA20>50: first touch of EMA20 from 1am -> break": {
    "desk_price": 27186.5,
