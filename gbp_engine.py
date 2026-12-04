@@ -1,4 +1,5 @@
-"""GBP/USD crowd engine (GBP_CROWD v1.04 rules, MT4-proven 24 Oct 2026: his run 5, 3,810 trades 2011-2026, net $15,966.95 at 0.10 lot,
+"""GBP/USD crowd engine (v1.14 = v1.13 + SECOND trade at 10:00 on every main-trade day: same final side, stop 1.0 x range, target 0.2 x stop, no lock, close 23:45 (desk code +/-10); FOMC buy now FULL size. MT4 his run 16, 3 Dec 2026: net $35,652.91, max DD $2,790.97, 8,444 trades, 69.6% closed in profit, 36.9% hit target, profit days 68.8%.
+GBP_CROWD v1.04 rules, MT4-proven 24 Oct 2026: his run 5, 3,810 trades 2011-2026, net $15,966.95 at 0.10 lot,
 max DD $1,636.34, net/DD 9.76, profit days 54.3% of weekdays, 57.3% of trades closed in profit; v1.03 = his run 4, 3,810 trades 2011-2026, net $12,108.90 at 0.10 lot,
 max DD $2,090.54, net/DD 5.79, all 4 periods positive, 95.3% of weekdays traded, profit days 49.2%; v1.02 = layers 1-3 only). Pure functions, no I/O - used by gbp_run.py (desk) and the parity tests.
 Signal (weekly, CFTC Traders in Financial Futures, British Pound 096742; Tuesday report used from the Monday after = report date + 6 days):
@@ -43,7 +44,8 @@ ENTRY_MIN, ENTRY_LATE, CLOSE_MIN = 10 * 60, 5, 23 * 60 + 45
 COST = 0.00015                                   # 1.5 pips (the research cost); the desk uses max(this, live spread)
 LAYER_NAME = {1: 'Layer 1 · hedge funds crowded', 2: 'Layer 2 · small traders crowded', 3: 'Layer 3 · small traders jumped in',
               4: 'Layer 4 · pound stretched vs euro', 5: 'Layer 5 · euro hedge funds trend', 6: 'Holiday sell · day after a UK/US holiday',
-              7: 'FOMC buy · Fed decision day', 8: 'Layer 6 · euro asset managers moving', 9: 'Layer 7 · pound corporates crowded'}
+              7: 'FOMC buy · Fed decision day', 8: 'Layer 6 · euro asset managers moving', 9: 'Layer 7 · pound corporates crowded',
+              10: 'Second trade · small target, same side'}
 Q5, EG_W, EG_Z = 0.25, 20, 1.5
 HOL_SIZE, HOL_STOP = 0.5, 1.5                    # v1.05 extra trade
 POST_HOL = frozenset([
@@ -76,7 +78,8 @@ POST_HOL = frozenset([
     '2027-01-19', '2027-02-16', '2027-03-29', '2027-05-04', '2027-06-01', '2027-06-21', '2027-07-06', '2027-09-07',
     '2027-10-12', '2027-11-12', '2027-11-26', '2027-12-29'])
 
-FOMC_SIZE, FOMC_STOP, FOMC_CLOSE_MIN = 0.5, 1.0, 20 * 60 + 55      # v1.06 extra trade
+FOMC_SIZE, FOMC_STOP, FOMC_CLOSE_MIN = 1.0, 1.0, 20 * 60 + 55      # v1.06 extra trade; v1.14: FULL size (was 0.5)
+SEC_SIZE, SEC_STOP, SEC_TGT = 1.0, 1.0, 0.2                         # v1.14 second trade: same side as the main trade, stop 1.0 x range, target 0.2 x stop, no lock, close 23:45
 FOMC_DAYS = frozenset([
     '2010-08-10', '2010-09-21', '2010-11-03', '2010-12-14', '2011-01-26', '2011-03-15', '2011-04-27', '2011-06-22',
     '2011-08-09', '2011-09-21', '2011-11-02', '2011-12-13', '2012-01-25', '2012-03-13', '2012-04-25', '2012-06-20',

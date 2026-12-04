@@ -28,11 +28,11 @@ CFTC = os.path.join(HERE, 'docs', 'cftc_gbp.json'); CFTC_EUR = os.path.join(HERE
 CFTC_URL = 'https://publicreporting.cftc.gov/resource/gpe5-46if.json'
 CAL = os.path.join(HERE, 'docs', 'calendar.json'); FF_URL = 'https://nfs.faireconomy.media/ff_calendar_thisweek.json'   # v1.13 news calendar
 EPIC = os.environ.get('CAPITAL_EPIC_GBP', 'GBPUSD'); EPIC_EUR = os.environ.get('CAPITAL_EPIC_EUR', 'EURUSD')
-RULES = 'v1.13'
+RULES = 'v1.14'
 PASS = dict(pf=1.10, months=3)
-BACKTEST = dict(direction='—', days='98% of weekdays traded, 1 trade a day (2 on ~22 days a year: + holiday sell / FOMC buy) · profit days 64.5%', perday='1.06', win='3.3% hit target · 64.5% closed in profit', pf='1.38',
-                net='+$28,212.42 at 0.10 lot (net/DD 18.4)',
-                source='MT4 test GBP_CROWD v1.13 news-free days (his run 15, 25 Nov 2026, spread 1.8 pips), 2010-08..2026-06-19, 4,385 trades (4,059 main + 326 half-size holiday/FOMC); max DD $1,534.88; v1.12 same data: $27,346.73 / DD $1,667.28; v1.09: $22,746 / DD $1,420')
+BACKTEST = dict(direction='—', days='98% of weekdays traded, 2 trades a day (main + second; 3 on ~22 days a year: + holiday sell / FOMC buy) · profit days 68.8%', perday='2.06', win='36.9% hit target · 69.6% closed in profit', pf='1.28',
+                net='+$35,652.91 at 0.10 lot (net/DD 12.8)',
+                source='MT4 test GBP_CROWD v1.14 (his run 16, 3 Dec 2026, spread 1.8 pips), 2010-08..2026-06-19, 8,444 trades (main + second trade + holiday/FOMC); max DD $2,790.97; halves $14,974 / $20,679; v1.13 same data (run 15): $28,212.42 / DD $1,534.88')
 
 _CALF = {}                             # v1.13 fallback: direct calendar fetch, at most every 30 min
 def cal_events(fget=None, day=None):
@@ -188,13 +188,13 @@ def feed_check(b, now):
 # ---------------- page rows / journal ----------------
 def row(t, now_px, cost):
     s = t['dir']; st = t['status']; dp = 5
-    hol = t['layer'] == 6; fom = t['layer'] == 7; sz = E.HOL_SIZE if hol else E.FOMC_SIZE if fom else 1.0
+    hol = t['layer'] == 6; fom = t['layer'] == 7; sec = t['layer'] == 10; sz = E.HOL_SIZE if hol else E.FOMC_SIZE if fom else 1.0
     live = None if st != 'open' or now_px is None else round((s * (now_px - t['entry']) - cost) * 1e4, 1)
     nxt = None
     if st == 'open':
         cl = f"closes at {dubai(t['t'].normalize() + pd.Timedelta(minutes=E.CLOSE_MIN))} Dubai"
         if fom:
-            nxt = f"Hold · HALF-size FOMC buy · stop {t['stop']:.5f} · no target · closes at {dubai(t['t'].normalize() + pd.Timedelta(minutes=E.FOMC_CLOSE_MIN))} Dubai (before the Fed statement)"
+            nxt = f"Hold · FULL-size FOMC buy · stop {t['stop']:.5f} · no target · closes at {dubai(t['t'].normalize() + pd.Timedelta(minutes=E.FOMC_CLOSE_MIN))} Dubai (before the Fed statement)"
         elif hol:
             nxt = f"Hold · HALF-size holiday sell · stop {t['stop']:.5f} · no target · {cl}"
         elif t.get('lock') and t.get('locked'):
@@ -204,6 +204,8 @@ def row(t, now_px, cost):
             tg = 'no target' if t['target'] is None else f"target {t['target']:.5f}"
             nxt = (f"Hold · stop {t['stop']:.5f} · {tg} · when price reaches {t['lock_px']:.5f}, MOVE THE STOP to {t['lock_stop']:.5f} "
                    f"(entry + 5 pips) · no half-close · {cl}")
+        elif sec:
+            nxt = f"Hold · SECOND trade · stop {t['stop']:.5f} · small target {t['target']:.5f} (close it there) · no stop move · {cl}"
         else:
             nxt = f"Hold · stop {t['stop']:.5f} · target {t['target']:.5f} (close the WHOLE trade there) · no half-close, no stop move · {cl}"
     return dict(time=dubai(t['t']), side='BUY' if s == 1 else 'SELL', name=E.LAYER_NAME[t['layer']], layer=t['layer'],
@@ -244,14 +246,14 @@ def base_card(A=None, rep=None, code=0, md=None, pct=None, hol=False, fom=False,
                ' · stop 1.0 x range, target 1.0 x stop (close the whole trade there), no half-close · ')
             + ('TUESDAY: move the stop to entry + 5 pips once +0.2 x stop in profit · ' if (code and day_is_tue and md not in ('calm', 'calm_gap', 'nonews')) else '')
             + ('DAY AFTER A UK/US HOLIDAY: extra HALF-size SELL at 10:00, stop 1.5 x range, no target · ' if hol else '')
-            + ('FED DECISION DAY: extra HALF-size BUY at 10:00, stop 1.0 x range, no target, closed at 20:55 broker before the statement · ' if fom else '')
-            + 'one trade a day at 10:00 broker (11:00 am Dubai in summer, 12:00 pm in winter) · everything closes at 23:45 broker '
+            + ('FED DECISION DAY: extra FULL-size BUY at 10:00, stop 1.0 x range, no target, closed at 20:55 broker before the statement · ' if fom else '')
+            + 'main trade + a SECOND trade (same side, stop 1.0 x range, target 0.2 x stop, no stop move) at 10:00 broker (11:00 am Dubai in summer, 12:00 pm in winter) · everything closes at 23:45 broker '
             + '(12:45 am Dubai in summer, 1:45 am in winter)')
     return dict(code='GBPUSD', name='GBP/USD', symbol='GBPUSD · Capital.com GBP/USD', live=False, paper=True, status='Paper', version=RULES,
                 unit='pips', dp=5, stats=BACKTEST, pass_bar=PASS, day_note=note,
-                what_note='Tracks whether live GBP/USD signals do as well as the v1.12 MT4 test. The auto-trader places each trade on the Capital.com demo (from 27 Oct). Decision after about 3 months.',
+                what_note='Tracks whether live GBP/USD signals do as well as the v1.14 MT4 test (his run 16). The auto-trader places each trade on the Capital.com demo (from 27 Oct). Decision after about 3 months.',
                 cost_note='Results are pips per trade after the spread (at least 1.5 pips). 0.01 lot = 1,000 units = $0.10 per pip.',
-                net_label='Net pips (v1.12 rules, holiday sell / FOMC buy at half size)')
+                net_label='Net pips (v1.14 rules: main + second trade; holiday sell half size, FOMC buy full size)')
 
 def main(feed=None, get=None, getd=None, cget=None, now=None, eget=None, cget_eur=None, eoget=None, fget=None):
     global DEADLINE; DEADLINE = time.time() + 75     # own 75 s time budget per market
@@ -361,6 +363,11 @@ def main(feed=None, get=None, getd=None, cget=None, now=None, eget=None, cget_eu
     if t: t['mode'] = md
     last = float(b.c.iloc[-1]) if len(b) else None; first = float(b.o.iloc[0]) if len(b) else None
     rows = [row(t, last, cost)] if t else []
+    st2 = None
+    if t:                                                                 # v1.14: SECOND trade at 10:00 - same final side, stop 1.0 x range, target 0.2 x stop, no lock, close 23:45
+        st2 = E.trade(b[['o', 'h', 'l', 'c']], day, int(np.sign(code)) * 10, A, now=now, cost=cost, k=E.SEC_STOP, tx=E.SEC_TGT, lock=False)
+        if st2: st2['mode'] = 'second'
+    srows = [row(st2, last, cost)] if st2 else []
     hol = E.is_post_holiday(day); ht = None
     if hol and np.isfinite(A0):                                           # v1.05: extra half-size SELL on the day after a UK/US holiday
         ht = E.trade(b[['o', 'h', 'l', 'c']], day, -6, A0, now=now, cost=cost, k=E.HOL_STOP, tx=0.0, lock=False)
@@ -372,8 +379,8 @@ def main(feed=None, get=None, getd=None, cget=None, now=None, eget=None, cget_eu
     hrows = ([row(ht, last, cost)] if ht else []) + ([row(ft, last, cost)] if ft else [])
     t_out = day + pd.Timedelta(minutes=E.CLOSE_MIN)
     if J.get('start') is None: J['start'] = str(day.date())
-    nd = dict(date=str(day.date()), rules=RULES, label=day.strftime('%a %d %b'), side=(rows[0]['side'] if rows else None), trades=rows + hrows,
-              final=(bool(t is None and now >= t_in + pd.Timedelta(minutes=E.ENTRY_LATE + 1)) or bool(t and t['status'] != 'open')) and not (ht and ht['status'] == 'open') and not (ft and ft['status'] == 'open'),
+    nd = dict(date=str(day.date()), rules=RULES, label=day.strftime('%a %d %b'), side=(rows[0]['side'] if rows else None), trades=rows + srows + hrows,
+              final=(bool(t is None and now >= t_in + pd.Timedelta(minutes=E.ENTRY_LATE + 1)) or bool(t and t['status'] != 'open')) and not (st2 and st2['status'] == 'open') and not (ht and ht['status'] == 'open') and not (ft and ft['status'] == 'open'),
               code=int(code), report=None if rep is None else str(pd.Timestamp(rep).date()), mode=md,
               regime=None if not np.isfinite(pct) else round(pct, 3), gap=None if not np.isfinite(dv) else round(dv, 3), code_before_gap=int(code0),
               aud_code=int(acode), aud_flip=bool(aflip), vote=int(vote), vote_parts=[int(x) for x in vparts], vote_flip=bool(vflip), nonews=nonews)
@@ -406,7 +413,7 @@ def main(feed=None, get=None, getd=None, cget=None, now=None, eget=None, cget_eu
         else: msg = f"Day ended without a {dubai(t_out)} price - closed at the last price: {r0['pips']:+.1f} pips."
     elif side is None: state, msg = 'none', 'No GBP/USD trade today: no layer is on (pound crowds, EUR/GBP stretch, euro funds, euro asset managers and pound corporates all neutral).'
     elif now < t_in:
-        state, msg = 'waiting', f"Today is a {side} day ({E.LAYER_NAME[abs(code)].split(' · ')[1]}). The trade opens at {dubai(t_in)} Dubai (10:00 broker)."
+        state, msg = 'waiting', f"Today is a {side} day ({E.LAYER_NAME[abs(code)].split(' · ')[1]}). Two trades open at {dubai(t_in)} Dubai (10:00 broker): the main trade + a SECOND trade (same side, small target 0.2 x stop)."
         if aflip: msg += ' Side set by the v1.09 AUD rule (Australian-dollar hedge funds made a big 1-week move; on calm days we follow them).'
         if md in ('calm', 'calm_gap'): msg += f" CALM market: at 10:00 the side can switch if GBP runs away from EUR overnight, or by the v1.12 price vote; no target; stop moves to entry + 5 pips once +{0.2 if day.dayofweek == 1 else 0.25} x stop in profit."
         elif md == 'nonews': msg += ' NEWS-FREE day (no high-impact UK/US news on the calendar): calm rules - no target; stop moves to entry + 5 pips once +0.2 x stop in profit; at 10:00 the side can switch by the price vote (v1.13).'
@@ -415,20 +422,23 @@ def main(feed=None, get=None, getd=None, cget=None, now=None, eget=None, cget_eu
 
     elif not np.isfinite(A): state, msg = 'none', 'No trade: fewer than 14 days of price history for the average range.'
     else: state, msg = 'none', f'No trade today: no price bar between {dubai(t_in)} and {dubai(t_in + pd.Timedelta(minutes=E.ENTRY_LATE))} Dubai.'
+    for s0 in srows:
+        msg += (f" + SECOND {s0['side']} (full size) at {s0['price']:.5f} ({s0['time']} Dubai), stop {s0['stop']:.5f}, small target {s0['half_px']:.5f}, closes {dubai(t_out)} Dubai." if s0['status'] == 'open'
+                else f" + Second trade closed ({s0['exit_time']} Dubai): {s0['pips']:+.1f} pips" + (' (target hit).' if s0['status'] == 'target' else '.'))
     for h0 in hrows:
         if h0['layer'] == 6:
             msg += (f" + HOLIDAY SELL (half size, day after a UK/US holiday) at {h0['price']:.5f} ({h0['time']} Dubai), stop {h0['stop']:.5f}, no target, closes {dubai(t_out)} Dubai." if h0['status'] == 'open'
                     else f" + Holiday sell closed ({h0['exit_time']} Dubai): {h0['pips']:+.1f} pips (half size).")
         else:
             f_out = day + pd.Timedelta(minutes=E.FOMC_CLOSE_MIN)
-            msg += (f" + FOMC BUY (half size, Fed decision day) at {h0['price']:.5f} ({h0['time']} Dubai), stop {h0['stop']:.5f}, no target, closes {dubai(f_out)} Dubai before the statement." if h0['status'] == 'open'
-                    else f" + FOMC buy closed ({h0['exit_time']} Dubai): {h0['pips']:+.1f} pips (half size).")
+            msg += (f" + FOMC BUY (full size, Fed decision day) at {h0['price']:.5f} ({h0['time']} Dubai), stop {h0['stop']:.5f}, no target, closes {dubai(f_out)} Dubai before the statement." if h0['status'] == 'open'
+                    else f" + FOMC buy closed ({h0['exit_time']} Dubai): {h0['pips']:+.1f} pips (full size).")
     if not hrows and hol and now < t_in: msg += f" Day after a UK/US holiday: an extra HALF-size SELL opens at {dubai(t_in)} Dubai."
-    if not hrows and fom and now < t_in: msg += f" Fed decision day: an extra HALF-size BUY opens at {dubai(t_in)} Dubai and closes before the statement."
+    if not hrows and fom and now < t_in: msg += f" Fed decision day: an extra FULL-size BUY opens at {dubai(t_in)} Dubai and closes before the statement."
     if cnote: msg += f' ({cnote}.)'
     if not rows and hrows: state = hrows[0]['side'].lower()
     mk['GBPUSD'] = dict(base_card(A if np.isfinite(A) else None, rep, code, md, pct if np.isfinite(pct) else None, hol, fom, day.dayofweek == 1), state=state, mode=md, regime=None if not np.isfinite(pct) else round(pct, 3), gap=None if not np.isfinite(dv) else round(dv, 3), message=msg, price=last,
-                        change=(None if last is None or first is None else round(last - first, 5)), entries=rows + hrows, spark=spark, journal=J['summary'], jdays=jdays(J),
+                        change=(None if last is None or first is None else round(last - first, 5)), entries=rows + srows + hrows, spark=spark, journal=J['summary'], jdays=jdays(J),
                         feed_error=False, epic=EPIC, close_at=dubai(t_out), open_at=dubai(t_in), signal=side, layer=abs(int(code)), cftc_note=cnote,
                         report=None if rep is None else str(pd.Timestamp(rep).date()), range_pips=None if not np.isfinite(A) else round(A * 1e4, 1),
                         cftc=dict(levp=None if rep is None else round(float(C.loc[rep, 'levp']), 3), nrp=None if rep is None else round(float(C.loc[rep, 'nrp']), 3),
