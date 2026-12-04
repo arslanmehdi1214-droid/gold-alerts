@@ -1,15 +1,15 @@
 {
- "balance": 1702.94,
+ "balance": 1699.86,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-04",
-  "pl": -49.06,
+  "pl": -25.33,
   "start_balance": 1725.85,
   "start_equity": 1725.1899999999998,
   "stopped": false
  },
- "open_positions": 1,
- "open_risk_aed": 29.31,
+ "open_positions": 0,
+ "open_risk_aed": 0,
  "risk_usd": 8.168822328114365,
  "trades": {
   "BRENT|2026-12-01|5:00 pm|SELL|WM1": {
@@ -520,9 +520,10 @@
    "opened_at": "Fri 4 Dec 1:00 AM",
    "overnight": true,
    "part": {
+    "closed_by": "Capital.com stop/target",
     "id": "00000000-788a-d99b-0495-7fc60004511e",
     "level": 27616.7,
-    "open": true,
+    "open": false,
     "size": 0.024,
     "tp": 27949.3
    },
@@ -531,7 +532,7 @@
    "risk_aed": 29.31,
    "risk_usd": 8.17,
    "side": "BUY",
-   "state": "open",
+   "state": "closed",
    "stop": 27277.7
   },
   "US100|2026-12-03|2:00 pm|SELL|J1 Camarilla H4/L4 first touch from 1pm break": {
