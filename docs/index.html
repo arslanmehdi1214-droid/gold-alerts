@@ -2,7 +2,7 @@
 <html lang="en" data-theme="graphite">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="v61">
+<meta name="build" content="v63">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trading Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -675,6 +675,10 @@ html{overscroll-behavior-y:contain}
 .sc-ex{padding:0 10px 10px;border-top:1px solid var(--line)}.sc-ex .sc-card{border:0;padding:12px 6px;background:none}
 .sc-more{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--text);font:inherit;font-weight:600;cursor:pointer;margin-bottom:14px}
 .sc-sm .sc-hero{padding:14px 16px}
+.cpl{padding:9px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.55}.cpl:first-child{border-top:0}.cpl.tap{cursor:pointer}.cpl b{font-weight:600}
+.cpl .lv{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:1px 8px;border-radius:8px;margin-right:7px;background:color-mix(in srgb,var(--gold2) 20%,transparent);color:var(--ink)}
+.cvd{font-size:14.5px;line-height:1.6;margin-bottom:10px}.cvd b{font-weight:600}
+.cph{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--dim);margin:12px 0 2px}
 @media(max-width:700px){.sc-tr{grid-template-columns:minmax(0,1.4fr) 1fr 1fr 44px;padding:10px 12px}.sc-tr .pfc{display:none}}
 </style>
 </head>
@@ -735,6 +739,10 @@ html{overscroll-behavior-y:contain}
       <div class="ph"><h2>Open now</h2><span class="ovs" id="ovsum"></span><a class="lnk" href="#tr" onclick="showTab('tr');return false" style="font-size:12px;margin-left:auto">All trades →</a></div>
       <div id="ovOpen"></div>
     </div>
+    <div class="panel rise" id="coachp" style="margin-top:12px">
+      <div class="ph an-h"><h2>Coach</h2><div class="sc-sub">Automatic read of every market's real demo deals</div></div>
+      <div id="coach" style="padding:16px"></div>
+    </div>
     <div class="panel rise" id="scorecard" style="margin-top:12px">
       <div class="ph an-h"><h2>All markets together</h2><div class="sc-sub">Real Capital.com demo deals · AED</div></div>
       <div id="sc"></div>
@@ -746,7 +754,6 @@ html{overscroll-behavior-y:contain}
       <div class="ph an-h"><h2>Market report</h2><div class="sc-sub">One market at a time · real Capital.com demo deals · AED</div></div>
       <div id="mkr"></div>
     </div>
-    <div class="panel rise" style="margin-top:12px"><div class="ph"><h2>Live prices</h2><div class="msz" id="msz"><button data-s="S">S</button><button data-s="M">M</button><button data-s="L">L</button></div><span>live</span></div><div id="grid" data-sz="M"></div></div>
   </section>
 
   <section class="pane" id="pane-tr">
@@ -1146,9 +1153,10 @@ async function liveFast(){
 let lastAct=Date.now();['mousemove','mousedown','keydown','touchstart','scroll','visibilitychange'].forEach(e=>addEventListener(e,()=>{lastAct=Date.now()},{passive:true}));
 (function loopFast(){liveFast();setTimeout(loopFast,Date.now()-lastAct>300000?10000:1000)})();
 setInterval(live,20000);setInterval(tick,3000);live().then(tick);setTimeout(()=>document.body.classList.remove('loading'),6000);
-/* v31: if the browser served an old saved copy of this page, load the newest one once */
-(async()=>{try{const t=await fetch(location.href.split('#')[0].split('?')[0]+'?b='+Date.now(),{cache:'no-store'}).then(r=>r.text()),m=/name="build" content="([^"]+)"/.exec(t),me=document.querySelector('meta[name=build]').content;
-  if(m&&m[1]!==me&&!sessionStorage.getItem('td_rl_'+m[1])){sessionStorage.setItem('td_rl_'+m[1],'1');location.replace(location.pathname+'?v='+Date.now()+location.hash)}}catch(e){}})();
+/* v62: auto-update. Every 5 min, and whenever you come back to the tab, look for a newer build of this page and load it (once per build, so it can never loop) */
+async function chkBuild(){try{const t=await fetch(location.href.split('#')[0].split('?')[0]+'?b='+Date.now(),{cache:'no-store'}).then(r=>r.text()),m=/name="build" content="([^"]+)"/.exec(t),me=document.querySelector('meta[name=build]').content;
+  if(m&&m[1]!==me&&!sessionStorage.getItem('td_rl_'+m[1])){sessionStorage.setItem('td_rl_'+m[1],'1');try{const tt=document.getElementById('ttxt'),to=document.getElementById('toast');if(tt&&to){tt.textContent='New version '+m[1]+' found. Updating\u2026';to.classList.add('show')}}catch(e){}setTimeout(()=>location.replace(location.pathname+'?v='+Date.now()+location.hash),900)}}catch(e){}}
+chkBuild();setInterval(chkBuild,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkBuild()});
 /* v31: pull down at the top of the page to refresh (phone) */
 (()=>{const el=document.getElementById('ptr'),tx=document.getElementById('ptxt');let y0=null,dy=0,busy=false;
   const set=(d)=>{el.style.transform=`translate(-50%,${Math.min(d,90)-60+ (document.documentElement.style.getPropertyValue('--sat')?0:0)}px)`};
@@ -1321,6 +1329,34 @@ function renderSc(){
   const tbl=`<div class="sc-tb sc-sec" style="--d:.1s"><div class="sc-tr hd"><span>Market</span><span class="r">Net AED</span><span class="r">Today</span><span class="r">In profit</span><span class="r pfc">PF</span></div>${rowsH}</div><div class="sc-q" style="margin:-6px 4px 14px">Tap a market to open its own report.</div>`;
   const more=`<button class="sc-more" data-more="1">${SC.more?'Hide extra detail ▲':'More detail ▼  what-if · heatmap · best hours · research'}</button>`+(SC.more?whatif+heat+when+`<div class="sc-g">${rs}</div>`:'');
   const html=warn+hero+tbl+live+more+`<div class="note" style="border-top:0;padding:14px 4px 0">Source: real Capital.com demo deals in AED (${R.length} deals); exit mix from the desk journals since 1 Nov (a "Hit target" trade is one that reached its fixed target; many markets exit by moved stop or day end instead). MT4 test numbers come from each market's own MT4 run and count whole trades, the demo counts part-closes as separate deals, so compare direction, not exact values. In profit = deals closed in profit. Break-even = the share of deals that must close in profit for average wins to pay for average losses. Status: Winning = up overall and over 7 days · Cooling = up overall, down 7 days · Recovering = down overall, up 7 days · Losing = down on both · Few trades = under 20 deals. Trading day starts 2:00 am Dubai time.</div>`;
+  const spanD=tot.d||1;
+  const coach=m=>{const a=m.a,w=m.w,ex=SC.EX[m.k],et=ex?ex.t+ex.m+ex.s+ex.e+ex.o:0,mt=MT4REF[m.k],I=[];
+    if(!a.n)return {head:'No deals yet',lv:'',I:[['Wait','No closed demo deals yet.']]};
+    if(a.n<20)I.push(['Wait',`Only ${a.n} deals so far. Too early to judge, let it reach 20.`]);
+    else{const need=(a.aw+a.al)?a.al/(a.aw+a.al):null,ratio=a.al?a.aw/a.al:null;
+      if(need!=null&&a.win<need-0.02)I.push(['Accuracy',`Needs ${pc(need)} of deals in profit to break even, has ${pc(a.win)}. About ${Math.ceil((need-a.win)*a.n)} more winners per ${a.n} deals: stricter entries, skip the weakest setup.`]);
+      if(ratio!=null&&ratio<0.8)I.push(['Payoff',`Average win ${fmt(a.aw,1)} vs average loss ${fmt(a.al,1)} (${ratio.toFixed(2)}x). Wins are too small for the losses: test a farther target or a tighter stop.`]);
+      if(et&&ex.s/et>=0.3)I.push(['Stops',`${Math.round(ex.s/et*100)}% of trades end at the stop. Check entry timing and stop distance.`]);
+      if(et&&ex.e/et>=0.55)I.push(['Targets',`${Math.round(ex.e/et*100)}% of trades end at day end and only ${Math.round(ex.t/et*100)}% hit the target. The target may be too far, or exits too early.`]);
+      if(a.d/spanD<0.6)I.push(['Frequency',`Traded ${a.d} of ${spanD} trading days. More days with a trade means more chances for green days.`]);
+      if(a.net>0&&w.n&&w.net<0)I.push(['Last 7 days',`Up overall but down ${fmt(Math.abs(w.net))} AED this week. Check what changed.`]);
+      if(m.streak>=3)I.push(['Streak',`Lost the last ${m.streak} trading days in a row.`]);
+      if(mt&&mt.pf&&a.pf!=null&&a.pf<0.75*mt.pf)I.push(['vs MT4',`Demo profit factor ${fmt(a.pf)} vs MT4 test ${fmt(mt.pf)}. Slipping from the test.`])}
+    if(!I.length)I.push(['Keep going','Clears break-even with room. No change needed now.']);
+    const cool=a.net>0&&w.n&&w.net<0;
+    return {head:a.net<0?'Losing money':a.n<20?'Few trades':cool?'Cooling':'Making money',lv:a.net<0?'neg':(a.n<20||cool)?'mid':'pos',I}};
+  const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const cb=document.getElementById('coach');
+  if(cb){const dayT={},dayM={};R.forEach(r=>{dayT[r.day]=(dayT[r.day]||0)+r.aed;const o=dayM[r.day]=dayM[r.day]||{};o[r.name]=(o[r.name]||0)+r.aed});
+    const red=Object.keys(dayT).filter(d=>dayT[d]<0),cul={};red.forEach(d=>{const e=Object.entries(dayM[d]).sort((x,y)=>x[1]-y[1])[0];if(e)cul[e[0]]=(cul[e[0]]||0)+1});
+    const culL=Object.entries(cul).sort((x,y)=>y[1]-x[1]).slice(0,2),upM=act.filter(m=>m.a.net>0).length,good=tot.net>0&&w7.net>=0;
+    const pri=act.map(m=>({m,c:coach(m)})).filter(x=>!['Keep going','Wait'].includes(x.c.I[0][0])&&(x.c.lv!=='pos'||['Accuracy','Payoff'].includes(x.c.I[0][0]))).sort((x,y)=>x.m.a.net-y.m.a.net).slice(0,3);
+    const first=t=>t.split('. ')[0].replace(/\.$/,'');
+    const cj=window.__CJ,age=cj&&cj.iso?Math.floor((Date.now()-Date.parse(cj.iso+'T12:00:00Z'))/864e5):0;
+    const cjh=cj?`<div class="cph" style="margin-top:0">Claude's daily review \u00b7 ${esc(cj.date)}${age>3?' \u00b7 older review':''}</div><div class="cvd">${esc(cj.verdict)}</div>${(cj.top||[]).map(x=>`<div class="cpl tap" data-open="${esc(x.k)}"><b>${esc(x.k)}</b> \u00b7 ${esc(x.t)}</div>`).join('')}<div class="cph">Live check from the latest deals</div>`:'';
+    cb.innerHTML=cjh+`<div class="cvd"><b>${good?'On the right path.':'Not there yet.'}</b> Net <b class="${cl(tot.net)}">${aed(tot.net)} AED</b>, ${upM} of ${act.length} markets making money, <b>${tot.d?Math.round(tot.g/tot.d*100):0}%</b> of days green (goal: every day). Last 7 days ${aed(w7.net)} AED.</div>
+      ${culL.length?`<div class="cph">Why days go red · ${red.length} red days</div><div class="cpl">${culL.map(([k,n])=>`<b>${k}</b> was the biggest loser on ${n} of them`).join(' · ')}.</div>`:''}
+      <div class="cph">Do next · tap to open</div>${pri.length?pri.map(x=>`<div class="cpl tap" data-open="${x.m.k}"><span class="lv">${x.c.I[0][0]}</span><b>${x.m.k}</b> <span class="num ${cl(x.m.a.net)}">${aed(x.m.a.net)}</span> · ${first(x.c.I[0][1])}.</div>`).join(''):'<div class="cpl">Every market clears its checks right now. Keep watching.</div>'}`}
   const mkb=document.getElementById('mkr');
   if(mkb){const list=M.map(m=>m.k).concat(['Bitcoin','Ethereum']);if(!SC.sel||!list.includes(SC.sel))SC.sel=(act[0]||M[0]).k;
     const cur=M.find(m=>m.k===SC.sel);
@@ -1328,7 +1364,11 @@ function renderSc(){
     let body='';
     if(cur){const mp=pos.filter(p=>nm(p.epic)===cur.k);
       const op=mp.length?mp.map(p=>{const buy=p.direction==='BUY';return `<div class="sc-op"><span><span class="d ${buy?'b':'s'}">${p.direction}</span><b>Open now</b><small>entry ${p.level}${p.stop!=null?' · stop '+p.stop:''}${p.limit!=null?' · target '+p.limit:''}</small></span><b class="num ${cl(p.upl)}">${aed(p.upl)}</b></div>`}).join(''):`<div class="sc-q" style="margin-bottom:8px">No open trade on ${cur.k} right now.</div>`;
-      body=`<div class="sc-box" style="margin-bottom:12px"><div class="sec">${cur.k} · open trade</div>${op}</div><div class="sc-g" style="grid-template-columns:1fr">${card(cur,0)}</div>`}
+      const CODE={'Gold':'GOLD','USD/JPY':'USDJPY','Oil (WTI)':'OIL','S&P 500':'US500','Nasdaq':'US100','GBP/USD':'GBPUSD','Brent':'BRENT'},sm=((typeof SNAP!=='undefined'&&SNAP.markets)||[]).find(x=>x.code===CODE[cur.k]);
+      let pxb='';if(sm&&sm.spark&&sm.spark.length>3){const sp=sm.spark,l=sp[sp.length-1],f=sp[0],pct=sm.change!=null?sm.change/(sm.price-sm.change)*100:(l-f)/f*100,up=pct>=0,d=dp(sm.code);
+        pxb=`<div class="sc-box" style="margin-bottom:12px"><div class="sec">${cur.k} price <span>live</span></div><div class="sc-big2 num"><span id="p_${sm.code}">${fmt(sm.price,d)}</span><small class="${up?'pos':'neg'}">${up?'+':''}${pct.toFixed(2)}%</small></div>${chartBox(sp,up,110,{grid:1,hl:1,d,fill:.3,sw:2})}</div>`}
+      const cc=coach(cur),adv=`<div class="sc-box" style="margin-bottom:12px"><div class="sec">What to improve <span class="${cc.lv}">${cc.head}</span></div>${(window.__CJ&&window.__CJ.markets&&window.__CJ.markets[cur.k])?`<div class="cpl"><span class="lv">Claude</span>${esc(window.__CJ.markets[cur.k])}</div>`:''}${cc.I.slice(0,3).map(x=>`<div class="cpl"><span class="lv">${x[0]}</span>${x[1]}</div>`).join('')}</div>`;
+      body=pxb+adv+`<div class="sc-box" style="margin-bottom:12px"><div class="sec">${cur.k} · open trade</div>${op}</div><div class="sc-g" style="grid-template-columns:1fr">${card(cur,0)}</div>`}
     else{const c=cr.find(x=>x[0]===SC.sel);body=c?`<div class="sc-card off"><div class="sc-th"><b>${c[0]}</b><span class="st">Research only</span></div><div class="sc-q"><span class="sc-pu"></span>${c[1]}</div></div>`:''}
     const mh=chips+body;if(mkb.__h!==mh){mkb.__h=mh;mkb.innerHTML=mh;scFinal()}}
   if(box.__h===html)return;box.__h=html;box.innerHTML=html;
@@ -1337,6 +1377,8 @@ function renderSc(){
   if(x.dataset.open){return}else if(x.dataset.more){SC.more=!SC.more}else if(x.dataset.wm){SC.wm=x.dataset.wm}else{const k=x.dataset.ex;if(k==='__all')SC.ex={};else if(k==='__losers'){SC.ex={};document.querySelectorAll('#sc [data-ex]').forEach(y=>{});window.__scLosers&&window.__scLosers.forEach(n=>SC.ex[n]=1)}else SC.ex[k]=!SC.ex[k]}
   renderSc()})})();
 setTimeout(scLoadJ,1500);setInterval(scLoadJ,900000);
+async function loadCJ(){try{const j=await fetch('coach.json?b='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(j&&j.verdict){window.__CJ=j;renderSc()}}catch(e){}}
+setTimeout(loadCJ,1200);setInterval(loadCJ,1800000);
 function renderAn(){
   try{renderSc()}catch(e){}
   anCtl();const box=document.getElementById('an'),R=anFilter();
