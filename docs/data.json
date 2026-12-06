@@ -1,5 +1,5 @@
 {
- "updated": "Mon 07 Dec \u00b7 2:49 am",
+ "updated": "Mon 07 Dec \u00b7 3:00 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -208,8 +208,8 @@
     "dollar_5d": "rose",
     "vix_5d": "fell",
     "tnx_5d": "rose",
-    "dollar_driven": null,
-    "corr": null,
+    "dollar_driven": false,
+    "corr": -0.068,
     "low_attention": true,
     "missing": [],
     "notes": []
@@ -1627,7 +1627,7 @@
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 160.645,
+   "price": 160.654,
    "change_pips": null,
    "atr_pips": 80.6,
    "entries": [],
@@ -4244,7 +4244,7 @@
     }
    ],
    "feed_error": false,
-   "live_spread_pips": 9.0,
+   "live_spread_pips": 8.0,
    "history_note": "history to 2026-12-06 (300 days)"
   },
   "OIL": {
@@ -10310,8 +10310,8 @@
    "regime": 0.384,
    "gap": null,
    "message": "Today is a SELL day (small traders crowded). Two trades open at 12:00 pm Dubai (10:00 broker): the main trade + a SECOND trade (same side, small target 0.2 x stop). Side set by the v1.09 AUD rule (Australian-dollar hedge funds made a big 1-week move; on calm days we follow them). CALM market: at 10:00 the side can switch if GBP runs away from EUR overnight, or by the v1.12 price vote; no target; stop moves to entry + 5 pips once +0.25 x stop in profit.",
-   "price": 1.29798,
-   "change": 0.00023,
+   "price": 1.29806,
+   "change": 0.00031,
    "entries": [],
    "spark": [
     [
@@ -10379,10 +10379,24 @@
     ],
     [
      "2:45 am",
-     1.29798,
+     1.29797,
      1.29792,
      1.29807,
      1.29787
+    ],
+    [
+     "2:50 am",
+     1.29796,
+     1.29796,
+     1.29797,
+     1.29783
+    ],
+    [
+     "2:55 am",
+     1.29806,
+     1.29796,
+     1.29828,
+     1.29795
     ]
    ],
    "journal": {
@@ -12567,7 +12581,7 @@
     "source": "MT4 BRENT_WED_HOL_v118.mq4 (md5 133efd7d6bab7f1c8b835d3a46128c57), his run 4 Dec 2026. y1 = 2018-21, y2 = 2022-26. My Python replay of the desk port on his M1 file (not MT4): GF 102 closed trades +$10,785 (2018-21 +$2,566 / 2022-26 +$8,219), W5 103 closed +$4,483."
    },
    "state": "none",
-   "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break). v1.16 Monday gap check: runs at 10:00 broker.",
+   "message": "Brent paper update failed at 3:00 am Dubai (FeedError: no price bars received for today) \u2014 shows the last good update; retries every minute. (If this persists, the Capital.com epic 'OIL_BRENT' may be wrong - tell the Trading Dashboard chat.)",
    "price": null,
    "change": null,
    "entries": [],
@@ -13123,7 +13137,7 @@
      "wed": false
     }
    ],
-   "feed_error": false,
+   "feed_error": true,
    "epic": "OIL_BRENT",
    "watch": {
     "version": "v1.13W",
