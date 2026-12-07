@@ -1,19 +1,5 @@
 [
  {
-  "action": "close rest",
-  "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (watchdog: past day-end 11:00 PM broker) {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 21:00, 23:00",
-  "market": "US100",
-  "ok": false,
-  "t": "Fri 27 Nov 1:57 AM"
- },
- {
-  "action": "close rest",
-  "detail": "GOLD|2026-11-26|2:17 pm|SELL|G14 sq2husd (desk: close_now) {\"errorCode\":\"Rejected. GOLD is currently closed. Timetable in place: UTC; Mon - 21:59, 23:00 -; Tue - 21:59, 23:00 -; Wed - 21:59, 23:00 -; Thu - 19:30, 23:00 ",
-  "market": "GOLD",
-  "ok": false,
-  "t": "Fri 27 Nov 1:58 AM"
- },
- {
   "action": "close part",
   "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (desk: eod) {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 21:00, 23:00",
   "market": "US100",
@@ -2798,5 +2784,19 @@
   "market": "ALL",
   "ok": false,
   "t": "Sat 5 Dec 11:23 PM"
+ },
+ {
+  "action": "OPEN BUY part",
+  "detail": "US100|2026-12-07|5:01 am|BUY|REV H2 round $200 touch then close back -> reverse, from 4am size 0.009 at 26739.1 stop 26385.3 target 26933.4 | trade risk 49.41 AED",
+  "market": "US100",
+  "ok": true,
+  "t": "Mon 7 Dec 5:02 AM"
+ },
+ {
+  "action": "OPEN BUY rest",
+  "detail": "US100|2026-12-07|5:01 am|BUY|REV H2 round $200 touch then close back -> reverse, from 4am size 0.028 at 26738.9 stop 26385.3 | trade risk 49.41 AED",
+  "market": "US100",
+  "ok": true,
+  "t": "Mon 7 Dec 5:02 AM"
  }
 ]
