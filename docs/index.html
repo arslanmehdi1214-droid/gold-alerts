@@ -2,7 +2,7 @@
 <html lang="en" data-theme="graphite">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="v71">
+<meta name="build" content="v73">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trading Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -765,21 +765,11 @@ html .panel.flat::before{display:none!important}
 .fpick{flex:none;font-size:12px;color:var(--dim);display:flex;align-items:center;gap:6px;margin-left:4px;white-space:nowrap}.fpick input{font:inherit;font-size:12px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:4px 8px;color-scheme:dark light}
 .fempty{padding:28px 16px;text-align:center;color:var(--dim);font-size:13px}
 
+.lk{display:grid;grid-template-columns:minmax(0,1.2fr) .5fr .7fr 1fr 1fr 1fr;gap:8px;padding:10px 0;border-top:1px solid var(--line);font-size:12.5px;align-items:center}.lk.hd{border-top:0;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--dim);padding:6px 0}.lk .r{text-align:right}.lk b{font-weight:600}.lk .hot{color:var(--sell);font-weight:600}.lk small{color:var(--dim)}
+.lsn{font-size:12.5px;line-height:1.5;padding:9px 0;border-top:1px solid var(--line)}.lsn b{font-weight:600}.lsn small{display:block;color:var(--dim);font-size:11.5px;margin-top:2px}
+@media(max-width:700px){.lk{grid-template-columns:minmax(0,1.2fr) 1fr 1fr 1fr}.lk .c2,.lk .c3{display:none}}
+
 /* v71 */
-.fdays{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;padding:14px 18px 8px}
-.fdt{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--ink);font:inherit;cursor:pointer;text-align:left;min-width:0}
-.fdt span{font-size:12px;font-weight:600}.fdt small{font-size:10.5px;color:var(--dim)}.fdt b{font-size:14px;margin-top:5px;font-weight:600}.fdt b:not(.pos):not(.neg){color:var(--dim)}
-.fdt.on{border-color:var(--ink);background:var(--panel)}
-.fdt.fpick{margin:0;gap:4px;cursor:default;color:var(--dim)}.fdt.fpick input{font:inherit;font-size:11.5px;color:var(--ink);background:transparent;border:0;padding:0;width:100%;color-scheme:dark light}
-.al{padding:2px 18px 14px}
-.als{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0 10px;font-size:12.5px;color:var(--dim)}.als b{font-size:20px;font-weight:600}
-.alr{display:grid;grid-template-columns:78px 60px minmax(0,1fr) minmax(0,1.5fr) 92px;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:13px}
-.alr.hd{border-top:0;padding:4px 0 8px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
-.alr b{font-weight:600}.alr small{color:var(--dim);font-size:12px}.alr .r{text-align:right;font-weight:600}.alr.hd .r{font-weight:500}
-.alp{font:700 10.5px var(--ui);letter-spacing:.06em;text-align:center;padding:4px 0;border-radius:7px;background:var(--panel2);color:var(--dim)}
-.alp.b{background:color-mix(in srgb,var(--buy) 16%,transparent);color:var(--buy)}.alp.s{background:color-mix(in srgb,var(--sell) 16%,transparent);color:var(--sell)}
-@media(max-width:720px){.fdays{display:flex;overflow-x:auto;padding:12px 14px 6px}.fdt{flex:none;min-width:84px}.al{padding:2px 14px 12px}
- .alr{grid-template-columns:62px 52px minmax(0,1fr) 72px;gap:4px 10px;padding:11px 0}.alr small{grid-column:3/5;grid-row:2}.alr.hd{display:none}}
 .sc-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.sc-btns .sc-more{margin:0}
 .sc-w .h small{margin-left:8px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--dim);font-size:11.5px}
 .sc-w .l.dim{color:var(--dim)}
@@ -789,7 +779,7 @@ html .panel.flat::before{display:none!important}
 .hm .sq{grid-template-columns:repeat(14,1fr);gap:3px}.hm .sq i{aspect-ratio:auto;height:22px;border-radius:4px}
 .hm.ax .sq{display:grid!important}.hm.ax .sq span{text-align:center}.hm.ax .sq span.td{color:var(--ink);font-weight:700}
 @media(max-width:700px){.sc-tr{grid-template-columns:minmax(0,1.4fr) 1fr 1fr 44px}.sc-tr .sq14,.sc-tr .sq14h{display:none}.hm .sq i{height:20px}.hm .sq{gap:2px}}
-.lrn .it{display:block;padding:0}.lrn .it summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0}.lrn .it summary::-webkit-details-marker{display:none}
+.lrnOLD .it{display:block;padding:0}.lrn .it summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0}.lrn .it summary::-webkit-details-marker{display:none}
 .lrn .it .tg{display:inline-block;padding:3px 7px;gap:0;min-width:0;width:auto;justify-self:start}.lrn .it .cst{font-weight:600;font-size:12.5px}.lrn .it .dtl{font-size:12px;color:var(--dim);line-height:1.55;padding:0 0 10px 2px}.lrn .it .dtl b{color:var(--ink);font-weight:600}
 </style>
 </head>
@@ -1190,7 +1180,7 @@ function closedEntries(pos,cl,ds0){const Z=t=>Date.parse(/Z$/.test(t)?t:t+'Z'),o
   pos.forEach(p=>ev.push({t:p.opened,mk:nm(p.epic),verb:p.direction==='BUY'?'Bought':'Sold',sub:`size ${p.size} at ${fmt(p.level,dp(p.epic))}`,sz:p.size,pxs:fmt(p.level,dp(p.epic)),col:p.direction==='BUY'?'var(--buy)':'var(--sell)',side:p.direction}));
   try{closedEntries(pos,cl,W&&W.s).forEach(e=>ev.push(e))}catch(e){}
   cl.forEach(c=>ev.push({t:c.t,mk:nm(c.name),verb:'Closed',sub:c.note||'Trade closed',amt:c.amount,col:c.amount>=0?'var(--buy)':'var(--sell)',side:'CLOSE'}));
-  {const Zt=t=>Date.parse(/Z$/.test(t)?t:t+'Z'),M=[];ev.filter(e=>e.sz!=null).sort((x,y)=>Zt(x.t)-Zt(y.t)).forEach(e=>{const g=M.find(o=>o.mk===e.mk&&o.side===e.side&&Math.abs(Zt(o.t)-Zt(e.t))<=180000);if(g){g.szs.push(e.sz);g.sub=g.szs.length+' parts · size '+g.szs.join(' + ')+' at '+g.pxs;g.gone=(g.gone||[]).concat(e)}else M.push(Object.assign(e,{szs:[e.sz]}))});
+  {const Zt=t=>Date.parse(/Z$/.test(t)?t:t+'Z'),M=[];ev.filter(e=>e.sz!=null).sort((x,y)=>Zt(x.t)-Zt(y.t)).forEach(e=>{const g=M.find(o=>o.mk===e.mk&&o.side===e.side&&Math.abs(Zt(o.t)-Zt(e.t))<=180000);if(g){g.szs.push(e.sz);g.sub=g.szs.length+' positions · size '+g.szs.join(' + ')+' at '+g.pxs;g.gone=(g.gone||[]).concat(e)}else M.push(Object.assign(e,{szs:[e.sz]}))});
     for(let i=ev.length-1;i>=0;i--){const e=ev[i];if(e.sz!=null&&!M.includes(e))ev.splice(i,1)}}
   ev.sort((a,b)=>new Date(b.t+'Z')-new Date(a.t+'Z'));
   const hk=e=>{const d=new Date(e.t.endsWith('Z')?e.t:e.t+'Z');return {h:+d.toLocaleTimeString('en-GB',{timeZone:'Asia/Dubai',hour:'2-digit',hour12:false})%24,lab:d.toLocaleTimeString('en-US',{timeZone:'Asia/Dubai',hour:'numeric'}).toLowerCase().replace(' ','')}};
@@ -1199,11 +1189,8 @@ function closedEntries(pos,cl,ds0){const Z=t=>Date.parse(/Z$/.test(t)?t:t+'Z'),o
   const am=e=>e.amt!=null?`<span class="am num ${e.amt>=0?'pos':'neg'}">${e.amt>=0?'+':''}${fmt(e.amt)}</span>`:'<span></span>';
   const nt=g=>g.net?`<b class="num ${g.net>=0?'pos':'neg'}">${g.net>=0?'+':''}${fmt(g.net)}</b>`:`<b class="num" style="color:var(--dim)">${g.opens} in</b>`;
   const line=e=>`<div class="fe"><span class="tm num">${dub(e.t)}</span><div><span class="fi" style="background:${e.col}"></span>${e.verb} <b>${e.mk}</b><small>${e.sub}</small></div>${am(e)}</div>`;
-  const f=document.getElementById('feed'),mode='list';let h='';
-  if(mode==='list'){const nOpen=ev.filter(e=>e.amt==null).reduce((a,e)=>a+(e.szs?e.szs.length:1),0),nCl=ev.filter(e=>e.amt!=null).length,tot=ev.reduce((a,e)=>a+(e.amt||0),0);
-    const pill=e=>`<span class="alp ${e.side==='BUY'?'b':e.side==='SELL'?'s':'c'}">${e.side==='CLOSE'?'CLOSE':e.side}</span>`;
-    h=`<div class="al"><div class="als"><span>${nOpen} ${nOpen===1?'entry':'entries'} · ${nCl} closed</span><b class="num ${nCl?(tot>=0?'pos':'neg'):''}">${nCl?(tot>=0?'+':'')+fmt(tot)+' AED':'—'}</b></div><div class="alr hd"><span>Time</span><span>Side</span><span>Market</span><span class="dtc">Detail</span><span class="r">Result</span></div>`+ev.map(e=>`<div class="alr"><span class="num dim">${dub(e.t)}</span>${pill(e)}<b>${e.mk}</b><small>${e.sub}</small><span class="r num ${e.amt==null?'':e.amt>=0?'pos':'neg'}">${e.amt==null?'':(e.amt>=0?'+':'')+fmt(e.amt)}</span></div>`).join('')+`</div>`}
-  else if(mode==='bars'){const mx=Math.max(...G.map(g=>Math.abs(g.net)),1);
+  const f=document.getElementById('feed'),mode=CFG.act;let h='';
+  if(mode==='bars'){const mx=Math.max(...G.map(g=>Math.abs(g.net)),1);
     h=G.map(g=>`<div class="hb"><div class="hbh"><span class="hl2">${g.lab}</span><div class="hbar"><i style="width:${g.net?Math.max(6,Math.abs(g.net)/mx*100):0}%;background:${g.net>=0?'var(--buy)':'var(--sell)'}"></i></div>${nt(g)}</div>${g.ev.map(e=>`<div class="hbe"><span class="num">${dub(e.t)}</span><span class="sd ${e.side==='BUY'?'buy':e.side==='SELL'?'sell':'waiting'}">${e.side}</span><b>${e.mk}</b>${am(e)}</div>`).join('')}</div>`).join('')}
   else if(mode==='timeline'){h=`<div class="tlv2">`+G.map(g=>`<div class="tg"><div class="tgh"><i class="tgd"></i><span>${g.lab}</span>${nt(g)}</div>${g.ev.map(e=>`<div class="tge"><span class="num dim">${dub(e.t)}</span><span><i class="fi" style="background:${e.col}"></i>${e.verb} <b>${e.mk}</b><small>${e.sub}</small></span>${am(e)}</div>`).join('')}</div>`).join('')+`</div>`}
   else if(mode==='cards'){h=`<div class="hcs">`+G.map(g=>`<div class="hc"><div class="hch"><span class="hl2">${g.lab}</span><span class="dim">${g.n} ${g.n>1?'events':'event'}</span>${nt(g)}</div>${g.ev.map(e=>`<div class="hce"><span class="num dim">${dub(e.t)}</span><span class="sd ${e.side==='BUY'?'buy':e.side==='SELL'?'sell':'waiting'}">${e.side}</span><b>${e.mk}</b>${am(e)}</div>`).join('')}</div>`).join('')+`</div>`}
@@ -1224,7 +1211,7 @@ function feedDraw(){const pos=window.__fp||[],cl=window.__fc||[],Z=t=>Date.parse
   if(bar){const ds=[];for(let i=0;i<7;i++)ds.push(dayStr(base-i*864e5));
     const lab=(d,i)=>i===0?'Today':i===1?'Yesterday':new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
     const mn=tx.length?dayStr(Z(tx[0].t)):'',cur=sel||today;
-    bar.innerHTML='<div class="fdays">'+ds.map((d,i)=>{const n=i===0?cl.reduce((a,x)=>a+(+x.amount||0),0):net(d),dd=new Date(d+'T12:00:00Z'),z=Math.abs(n)<.005;return `<button data-d="${i===0?'':d}" class="fdt ${(sel||'')===(i===0?'':d)?'on':''}"><span>${i===0?'Today':i===1?'Yesterday':dd.toLocaleDateString('en-GB',{weekday:'short',timeZone:'UTC'})}</span><small>${dd.toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'})}</small><b class="num ${z?'':n>=0?'pos':'neg'}">${z?'—':(n>=0?'+':'')+fmt(n,Math.abs(n)<1?2:1)}</b></button>`}).join('')+`<label class="fdt fpick"><span>Other day</span><input type="date" id="fdate" min="${mn}" max="${today}" value="${cur}"></label></div>`;
+    bar.innerHTML='<div class="chs fdays">'+ds.map((d,i)=>{const n=i===0?null:net(d);return `<button data-d="${i===0?'':d}" class="${(sel||'')===(i===0?'':d)?'on':''}">${lab(d,i)}${n!=null&&Math.abs(n)>=.005?` <small class="${n>=0?'pos':'neg'}">${n>=0?'+':''}${fmt(n,1)}</small>`:''}</button>`}).join('')+`<label class="fpick">Pick date <input type="date" id="fdate" min="${mn}" max="${today}" value="${cur}"></label></div>`;
     bar.querySelectorAll('button').forEach(b=>b.onclick=()=>{window.__ad=b.dataset.d||null;feedDraw()});
     const inp=document.getElementById('fdate');if(inp)inp.onchange=()=>{window.__ad=inp.value&&inp.value!==today?inp.value:null;feedDraw()}}
   {const h2=document.querySelector('#pane-ac .ph h2');if(h2)h2.textContent=sel?new Date(sel+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short',timeZone:'UTC'}):"Today's activity"}
@@ -1395,7 +1382,7 @@ const SC={ex:{},wm:'ALL',EX:{"Gold": {"t": 3, "m": 2, "s": 8, "e": 25, "o": 3}, 
 const MT4REF={'Gold':{pf:1.39},'USD/JPY':{pf:1.42,g:68.9},'Oil (WTI)':{pf:2.00,g:91.2},'Nasdaq':{pf:1.28,g:59.2},'GBP/USD':{pf:1.28,g:68.8},'Brent':{pf:1.58}};
 const SCJ={'Gold':'journal.json','USD/JPY':'journal_usdjpy.json','Oil (WTI)':'journal_wti.json','Brent':'journal_brent.json','S&P 500':'journal_sp.json','Nasdaq':'journal_nq.json','GBP/USD':'journal_gbp.json'};
 const scCls=x=>{x=(x||'').toLowerCase();return x.indexOf('target')>=0?'t':['be','lock','trail','day lock'].indexOf(x)>=0?'m':x==='stopped'?'s':['eod','exit'].indexOf(x)>=0?'e':'o'};
-async function scLoadJ(){let ch=0;const LT=[];for(const k in SCJ){try{const j=await fetch(SCJ[k]+'?b='+Date.now(),{cache:'no-store'}).then(r=>r.json()),c={t:0,m:0,s:0,e:0,o:0};(j.days||[]).forEach(d=>{if(d.date>='2026-11-01')(d.trades||[]).forEach(t=>{c[scCls(t.status)]++;const m=/^(\d+):(\d+)\s*(am|pm)/i.exec(t.time||'');if(m&&t.side&&d.date>='2026-11-20'){let h=+m[1]%12+(/pm/i.test(m[3])?12:0);const dd=d.date.split('-');LT.push({t:Date.UTC(+dd[0],+dd[1]-1,+dd[2],h,+m[2])-4*36e5,dir:t.side,name:k,px:t.price!=null?t.price:t.entry,ep:({'GBP/USD':'GBPUSD','USD/JPY':'USDJPY'})[k]||k})}})});if(c.t+c.m+c.s+c.e+c.o){SC.EX[k]=c;ch=1}}catch(e){}}if(LT.length)window.__LT=LT;if(ch)try{renderSc()}catch(e){}try{renderLast()}catch(e){}}
+async function scLoadJ(){let ch=0;const LT=[],JR=[];for(const k in SCJ){try{const j=await fetch(SCJ[k]+'?b='+Date.now(),{cache:'no-store'}).then(r=>r.json()),c={t:0,m:0,s:0,e:0,o:0};(j.days||[]).forEach(d=>{if(d.date>='2026-11-01')(d.trades||[]).forEach(t=>{c[scCls(t.status)]++;try{const e=t.entry!=null?t.entry:t.price,x=t.exit,s0=t.stop0!=null?t.stop0:t.stop;if(t.status!=='open'&&e!=null&&x!=null&&s0!=null&&e!==s0&&(t.side==='BUY'||t.side==='SELL'))JR.push({k:k,d:d.date,st:t.status,r:(t.side==='BUY'?x-e:e-x)/Math.abs(e-s0)})}catch(e2){}const m=/^(\d+):(\d+)\s*(am|pm)/i.exec(t.time||'');if(m&&t.side&&d.date>='2026-11-20'){let h=+m[1]%12+(/pm/i.test(m[3])?12:0);const dd=d.date.split('-');LT.push({t:Date.UTC(+dd[0],+dd[1]-1,+dd[2],h,+m[2])-4*36e5,dir:t.side,name:k,px:t.price!=null?t.price:t.entry,ep:({'GBP/USD':'GBPUSD','USD/JPY':'USDJPY'})[k]||k})}})});if(c.t+c.m+c.s+c.e+c.o){SC.EX[k]=c;ch=1}}catch(e){}}if(LT.length)window.__LT=LT;if(JR.length)window.__JR=JR;if(ch)try{renderSc()}catch(e){}try{renderLast()}catch(e){}}
 function renderSc(){
   const box=document.getElementById('sc');if(!box)return;
   const R=anRows(),by={};R.forEach(r=>(by[r.name]=by[r.name]||[]).push(r));
@@ -1519,7 +1506,7 @@ function renderSc(){
   const moreBtn=`<button class="sc-more" data-more="1">${SC.more?'Hide detail ▲':'More detail ▼'}</button>`;
   const notesBtnS=`<button class="sc-more" data-notes="1">${SC.notes?'Hide notes ▲':'What to improve ▼'}</button>`;
   const notesBtn=`<button class="sc-more" data-notes="1">${SC.notes?'Hide learning ▲':'Learning ▼'}</button>`;
-  const allBody=ovHero+warn+`<div class="sc-btns">${notesBtn}${moreBtn}</div>`+(SC.more?whatif+heat+when+noteFull:'');
+  const allBody=ovHero+`<div class="sc-btns">${notesBtn}${moreBtn}</div>`+(SC.more?whatif+heat+when+noteFull:'');
   const mkb=document.getElementById('mkr');
   if(mkb){const list=M.map(m=>m.k).concat(['Bitcoin','Ethereum']);if(!SC.sel||(SC.sel!=='__ALL'&&!list.includes(SC.sel)))SC.sel='__ALL';
     const cur=M.find(m=>m.k===SC.sel);
@@ -1583,35 +1570,24 @@ setInterval(loadHist,120000);loadHist();
 /* learning: walk-forward lessons from every closed deal (learn on older deals, test on the last 7 days) */
 function renderLearn(){
   const box=document.getElementById('lrn');if(!box)return;
-  const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  const R0=anRows0().filter(r=>!/silver|xag/i.test(r.name)),sel=(typeof SC!=='undefined'&&SC.sel)||'__ALL',one=sel!=='__ALL'?sel:null;
-  const h12=h=>{h=(h+24)%24;return (h%12||12)+(h<12?' am':' pm')},blk=r=>Math.floor((((new Date(r.t.getTime()+4*36e5).getUTCHours()-2)+24)%24)/6),bl=b=>h12(2+b*6)+'–'+h12(2+b*6+6);
-  const net=a=>a.reduce((x,r)=>x+r.aed,0),pf=a=>{const w=a.filter(r=>r.aed>0).reduce((x,r)=>x+r.aed,0),l=-a.filter(r=>r.aed<0).reduce((x,r)=>x+r.aed,0);return l>0?w/l:(w>0?9:0)};
-  const L=[];const groups={};R0.forEach(r=>{(groups[r.name]=groups[r.name]||[]).push(r);(groups['All markets']=groups['All markets']||[]).push(r)});
-  const addL=(mk,key,title,rule,tr,te,kind)=>{const nt=net(tr),ne=net(te),rep=te.filter(r=>r.aed<0).length;let st;
-    if(kind==='keep'){if(te.length<3||ne<0)return;st='k'}
-    else if(te.length<3)st='w';else if(ne<0)st='r';else st='i';
-    L.push({mk,key,title,rule,st,nt,ntn:tr.length,ne,nen:te.length,rep,cost:ne<0?-ne:0})};
-  Object.keys(groups).forEach(mk=>{const G=groups[mk].slice().sort((a,b)=>a.t-b.t),T=G.filter(r=>r.k<=-7),E=G.filter(r=>r.k>=-6);
-    for(let b=0;b<4;b++){const t=T.filter(r=>blk(r)===b),e=E.filter(r=>blk(r)===b);if(t.length>=8){if(net(t)<0&&pf(t)<.85)addL(mk,'h'+b,'Losing hours '+bl(b)+' (Dubai)','Skip new trades in this window or trade smaller',t,e);else if(net(t)>0&&pf(t)>1.6)addL(mk,'k'+b,'Strong hours '+bl(b)+' (Dubai)','Keep: this window is where the money is made',t,e,'keep')}}
-    if(mk!=='All markets'){const aft=a=>{const o=[];let ls=0,dy='';a.forEach(r=>{if(r.day!==dy){dy=r.day;ls=0}if(ls>=2)o.push(r);ls=r.aed<0?ls+1:0});return o};
-      const t=aft(G.filter(r=>r.k<=-7)),e=aft(G.filter(r=>r.k>=-6));if(t.length>=8&&net(t)<0)addL(mk,'s','Trading again after 2 losses in a row','After 2 losses in a row, stop for the day',t,e);
-      const w=T.filter(r=>r.aed>0),l=T.filter(r=>r.aed<0);if(T.length>=15&&w.length&&l.length){const aw=net(w)/w.length,al=-net(l)/l.length;if(al>aw*1.3&&net(T)<0)addL(mk,'z','Losses are bigger than wins','Average loss '+fmt(al)+' vs average win '+fmt(aw)+'. Take profit sooner or cut the stop tighter',T,E)}}
-  });
-  const V=L.filter(x=>one?x.mk===one:x.mk!=='All markets'||true).sort((a,b)=>({r:0,i:1,w:2,k:3}[a.st]-{r:0,i:1,w:2,k:3}[b.st])||b.cost-a.cost||b.ntn-a.ntn);
-  const cnt=k=>V.filter(x=>x.st===k).length,rows=one?(groups[one]||[]):R0;
-  const wk=[4,3,2,1,0].map(w=>net(rows.filter(r=>r.k<=-w*7&&r.k>=-w*7-6)));const mx=Math.max(...wk.map(Math.abs),1);
-  const better=wk[4]>wk[3],tr=rows.length<10?'Not enough deals yet.':(better?`${wk[4]<0?'Losing less':'Getting better'}: last 7 days ${aed(wk[4])} AED vs ${aed(wk[3])} the week before.`:`Not improving yet: last 7 days ${aed(wk[4])} AED vs ${aed(wk[3])} the week before.`);
-  const cj=window.__CJ||{},cn=one?((cj.learn||{})[one]||''):(cj.learning||''),old=cj.iso?(Date.now()-Date.parse(cj.iso+'T12:00:00Z'))/864e5>3.5:false;
-  const all=!!window.__LA,show=all?V:V.slice(0,3),tg={r:'Repeating',i:'Improving',w:'Watching',k:'Keep'};
-  box.innerHTML=`<div class="lrn"><div class="lh"><b>Learning · ${one?esc(one):'All markets'}</b><small>advice only · the live trader does not use it</small></div>
-   <div class="lst">${cnt('r')?`<span class="r">${cnt('r')} repeating</span>`:''}${cnt('i')?`<span class="i">${cnt('i')} improving</span>`:''}${cnt('w')?`<span>${cnt('w')} watching</span>`:''}${cnt('k')?`<span>${cnt('k')} to keep</span>`:''}${V.length?'':'<span>No clear mistake pattern yet</span>'}</div>
-   <div class="wk">${wk.map(v=>`<i style="height:${Math.max(3,Math.abs(v)/mx*34)}px;background:${v>=0?'var(--buy)':'var(--sell)'}"></i>`).join('')}</div><div class="wkl">${['4 wk ago','3 wk','2 wk','last wk','last 7d'].map(x=>`<span>${x}</span>`).join('')}</div>
-   <div class="tr">${tr}</div>
-   ${cn?`<div class="cn"><b>Claude's review${old?' (older)':''}</b> ${esc(cn)}</div>`:''}
-   ${show.map(x=>`<details class="it"><summary><span class="tg ${x.st}">${tg[x.st]}</span><span class="tx2"><b>${x.mk==='All markets'?'All markets':esc(x.mk)}</b> · ${esc(x.title)}</span><span class="cst num ${x.nen&&x.ne<0?'neg':x.nen?'pos':''}">${x.nen?aed(x.ne):'—'}</span></summary><div class="dtl"><b>${x.st==='k'?'What it means':'Suggested rule'}:</b> ${esc(x.rule)}<br>Based on ${x.ntn} older deals (${aed(x.nt)} AED). Last 7 days: ${x.nen?x.nen+' deals, '+aed(x.ne)+' AED'+(x.rep&&x.st==='r'?', '+x.rep+' more losses':''):'no deals in this window'}.</div></details>`).join('')}
-   ${V.length>3?`<button class="mre" data-lall>${all?'Show fewer':'Show all '+V.length+' lessons'}</button>`:''}
-   <div class="note" style="margin-top:8px">Learned on deals older than 7 days, tested on the last 7 days · needs 8+ deals · ${R0.length} real demo deals. Advice only: nothing changes the live trader without your OK.</div></div>`;
+  const JR=window.__JR||[],sel=(typeof SC!=='undefined'&&SC.sel)||'__ALL',one=sel!=='__ALL'?sel:null;
+  const MK=['Gold','S&P 500','Oil (WTI)','GBP/USD','Brent','Nasdaq','USD/JPY'].filter(k=>!one||k===one);
+  const f=r=>(r>=0?'+':'−')+Math.abs(r).toFixed(1)+'R',last7=dayStr(Date.now()-2*36e5-6*864e5);
+  const rows=[],sent=[];
+  MK.forEach(k=>{const T=JR.filter(x=>x.k===k);if(T.length<10){rows.push({k,n:T.length,few:1});return}
+    const C={st:{n:0,c:0,w:0},eod:{n:0,c:0,w:0},be:{n:0,c:0,w:0}};
+    T.forEach(x=>{let c=null;if(x.r<-.3){c=x.st==='stopped'?'st':x.st==='eod'?'eod':null}else if(['be','lock','day lock'].includes(x.st)&&x.r<=.15)c='be';
+      if(c){C[c].n++;C[c].c+=x.r;if(x.d>=last7)C[c].w++}});
+    const net=T.reduce((a,x)=>a+x.r,0);rows.push({k,n:T.length,net,C});
+    [['st','hit the first stop','They fail before they work. Idea: check entry timing and stop distance.',C.st.c],
+     ['eod','were not working and closed at day end at a loss','Idea: cut a trade earlier when it is not working.',C.eod.c],
+     ['be','reached the part target, then fell back to entry and earned about nothing','Idea: keep a second target or trail, so the win is not given back.',C.be.n>=.4*T.length?-.3*C.be.n:0]].forEach(([c,t,idea,cost])=>{if(C[c].n>=3&&cost<0)sent.push({k,c,cost,n:C[c].n,N:T.length,w:C[c].w,t,idea,r:C[c].c})})});
+  sent.sort((a,b)=>a.cost-b.cost);
+  const worst=r=>{if(!r.C)return null;let m=null;['st','eod'].forEach(c=>{if(r.C[c].n&&(!m||r.C[c].c<r.C[m].c))m=c});return m&&r.C[m].c<=-2?m:null};
+  const cell=(r,c)=>r.few?'—':(r.C[c].n?(c==='be'?String(r.C[c].n):r.C[c].n+' · '+f(r.C[c].c)):'0');
+  const tb=`<div class="lk hd"><span>Market</span><span class="r c2">Trades</span><span class="r c3">Net</span><span class="r">Hit first stop</span><span class="r">Day-end loss</span><span class="r">Fell back to entry</span></div>`+rows.map(r=>{const w=worst(r);return `<div class="lk"><b>${r.k}</b><span class="r c2">${r.n}</span><span class="r c3 ${r.few?'':r.net>=0?'pos':'neg'}">${r.few?'—':f(r.net)}</span><span class="r ${w==='st'?'hot':''}">${cell(r,'st')}</span><span class="r ${w==='eod'?'hot':''}">${cell(r,'eod')}</span><span class="r">${cell(r,'be')}</span></div>`}).join('');
+  const sn=sent.slice(0,one?3:4).map(x=>`<div class="lsn"><b>${x.k}</b>: ${x.n} of ${x.N} trades ${x.t}${x.c==='be'?'':' ('+f(x.r)+')'}. ${x.idea}<small>${x.w?x.w+' of them in the last 7 days, still repeating.':'None in the last 7 days.'}</small></div>`).join('')||'<div class="lsn">No repeated mistake pattern found yet.</div>';
+  box.innerHTML=`<div class="lrn"><div class="lh"><b>Learning · ${one?one:'what losing trades have in common'}</b><small>advice only · the live trader does not use it</small></div>${tb}${sn}<div class="note" style="margin-top:8px">Source: ${JR.length} closed desk trades since 1 Nov (desk journals). R = result as a multiple of the trade's own first stop (approximate when a trade closes in parts). Nothing changes the live trader without your OK.</div></div>`;
 }
 (function(){const b=document.getElementById('lrn');if(b)b.addEventListener('click',e=>{if(e.target.closest('[data-lall]')){window.__LA=!window.__LA;renderLearn()}})})();
 
