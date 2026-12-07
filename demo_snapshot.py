@@ -116,7 +116,7 @@ def _acts_load():
     except Exception: pass
     return dict(deals={}, sample=[], act_from=None, act_done=False, act_fail=0)
 
-ACT_VER = 2    # 3 Dec: bump = throw the saved per-deal file away once and rebuild it (the v1 parser missed Capital's real fields)
+ACT_VER = 3    # 7 Dec: bumped 2->3 = rebuild once so closed deals get their real entry back (close rows no longer overwrite the open).  Older note: 3 Dec: bump = throw the saved per-deal file away once and rebuild it (the v1 parser missed Capital's real fields)
 
 def _act_apply(deals, a):
     """3 Dec (v2): one Capital.com activity row -> per-deal record, using the fields Capital really sends (seen in demo_acts.json sample 3 Dec):
@@ -143,10 +143,20 @@ def _act_apply(deals, a):
     did = a['dealId']
     r = deals.setdefault(did, dict(epic=a.get('epic'), dir=None, closes=[]))
     r['epic'] = r.get('epic') or a.get('epic')
-    if d.get('workingOrderId'):                            # OPEN row
+    # 7 Dec fix: Capital's CLOSE order row ALSO carries workingOrderId (opposite direction, same dealId), so the old code booked it as a new OPEN and overwrote the real entry
+    # (closed trades lost their entry in the page's Activity). Rule: the EARLIEST row of a deal is the open; any later row on the same dealId is a close.
+    is_open = bool(d.get('workingOrderId'))
+    if is_open and r.get('open_t'):
+        if str(t) == str(r['open_t']): pass                # same open row read again (idempotent)
+        elif str(t) < str(r['open_t']):                      # this row is older than the stored 'open' -> stored one was really the close; keep it as a close, take this as the open
+            c0 = dict(t=r['open_t'], level=r.get('entry'), size=r.get('size'), src=None, part=False, inferred=True)
+            if c0['level'] is not None and not any(x.get('t') == c0['t'] and x.get('level') == c0['level'] for x in r['closes']): r['closes'].append(c0)
+        else:
+            is_open = False                                # later row on an already-opened deal = close
+    if is_open:                                            # OPEN row
         r.update(dir=d.get('direction'), open_t=t, entry=d.get('level'), size=d.get('size'), sl0=d.get('stopLevel'), sl=r.get('sl') if r.get('sl') is not None else d.get('stopLevel'),
                  tp=d.get('profitLevel', d.get('limitLevel')))
-    elif d.get('level') is not None:                       # CLOSE row (inferred): same dealId, no workingOrderId
+    elif d.get('level') is not None:                       # CLOSE row (inferred): same dealId, no workingOrderId (or a later row)
         c = dict(t=t, level=d.get('level'), size=d.get('size'), src=a.get('source'), part=False, inferred=True)
         if not any(x.get('t') == c['t'] and x.get('level') == c['level'] for x in r['closes']): r['closes'].append(c)
 
