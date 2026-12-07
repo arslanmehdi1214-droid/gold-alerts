@@ -1,15 +1,15 @@
 {
- "balance": 1689.44,
+ "balance": 1683.97,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-07",
-  "pl": -67.17,
+  "pl": -45.05,
   "start_balance": 1723.04,
   "start_equity": 1723.04,
   "stopped": false
  },
- "open_positions": 9,
- "open_risk_aed": 269.38,
+ "open_positions": 7,
+ "open_risk_aed": 236.3,
  "risk_usd": 13.614703880190607,
  "trades": {
   "GBPUSD|2026-12-03|12:00 pm|BUY|Layer 2 \u00b7 small traders crowded": {
@@ -667,9 +667,10 @@
    "opened_at": "Mon 7 Dec 8:01 AM",
    "overnight": false,
    "part": {
+    "closed_by": "Capital.com stop/target",
     "id": "00000000-7913-4185-0495-7fc60004511e",
     "level": 160.898,
-    "open": true,
+    "open": false,
     "size": 1200.0,
     "tp": 161.215
    },
@@ -678,7 +679,7 @@
    "risk_aed": 16.54,
    "risk_usd": 4.54,
    "side": "BUY",
-   "state": "open",
+   "state": "closed",
    "stop": 160.297
   },
   "USDJPY|2026-12-07|9:00 am|BUY|HAM (Heikin-Ashi, 2nd hour)": {
@@ -687,9 +688,10 @@
    "opened_at": "Mon 7 Dec 9:01 AM",
    "overnight": false,
    "part": {
+    "closed_by": "Capital.com stop/target",
     "id": "00000000-7913-a09e-0495-7fc60004511e",
     "level": 160.916,
-    "open": true,
+    "open": false,
     "size": 1200.0,
     "tp": 161.233
    },
@@ -698,7 +700,7 @@
    "risk_aed": 16.54,
    "risk_usd": 4.54,
    "side": "BUY",
-   "state": "open",
+   "state": "closed",
    "stop": 160.315
   }
  },
