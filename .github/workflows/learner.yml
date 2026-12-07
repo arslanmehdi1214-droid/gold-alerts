@@ -1,0 +1,27 @@
+name: learner
+# Advice-only learner: every 3 hours reads the demo deals + desk journals and writes docs/lessons.json.
+# It never touches the live desk, autotrade config or any trading file.
+on:
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: learner
+jobs:
+  learn:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python learner.py
+      - name: Save lessons.json
+        run: |
+          git config user.name gold-bot; git config user.email gold-bot@users.noreply.github.com
+          git add docs/lessons.json
+          git diff --cached --quiet || (git commit -m "learner: lessons.json" && (git push || (git pull --rebase -X theirs && git push)))
