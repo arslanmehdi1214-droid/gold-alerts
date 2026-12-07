@@ -1,5 +1,5 @@
 {
- "updated": "Mon 07 Dec \u00b7 4:38 pm",
+ "updated": "Mon 07 Dec \u00b7 4:39 pm",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -20,9 +20,9 @@
    "feed_error": false,
    "state": "buy",
    "message": "BUY day \u2014 up to 2 BUY trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3765.91,
+   "price": 3763.32,
    "close_at": "12:50 am",
-   "change": -30.93,
+   "change": -33.52,
    "size": 0.1,
    "datr": 120.16,
    "open_now": 1,
@@ -1194,7 +1194,7 @@
     ],
     [
      "4:35 pm",
-     3765.91,
+     3763.32,
      3763.02,
      3766.73,
      3762.63
@@ -2806,8 +2806,8 @@
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "buy",
    "message": "PAPER BUY day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close.",
-   "price": 160.443,
-   "change_pips": -25.8,
+   "price": 160.436,
+   "change_pips": -26.5,
    "atr_pips": 80.6,
    "entries": [
     {
@@ -4006,7 +4006,7 @@
     ],
     [
      "4:35 pm",
-     160.443,
+     160.436,
      160.405,
      160.449,
      160.405
@@ -6716,8 +6716,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "buy",
    "message": "PAPER BUY day \u2014 v1.07: no more trades today (a buy only as the day's first trade). Close 35% at the part level, then move the stop to entry; everything closes at 11:00 pm Dubai. No new trades after 5:30 pm (one late first trade allowed).",
-   "price": 82.605,
-   "change": 0.12,
+   "price": 82.615,
+   "change": 0.13,
    "entries": [
     {
      "time": "12:17 pm",
@@ -9340,7 +9340,7 @@
    ],
    "feed_error": false,
    "epic": "OIL_CRUDE",
-   "live_spread": 0.032,
+   "live_spread": 0.04,
    "history_note": "history to 2026-12-06 (60 days)"
   },
   "US500": {
@@ -13472,8 +13472,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "sell",
    "message": "2 paper trades today (2 running). Each closes 25% (buys) / 15% (sells) at its part level, then the stop goes to the entry and trails 0.45 x range behind the best price; everything closes at the 1:00 am Dubai close. At most 2 trades a day.",
-   "price": 26677.2,
-   "change": -237.7,
+   "price": 26676.3,
+   "change": -238.6,
    "entries": [
     {
      "time": "5:01 am",
@@ -13498,10 +13498,10 @@
      "res_sized": null,
      "r": null,
      "r_sized": null,
-     "live": -73.5,
+     "live": -74.4,
      "rwf": null,
      "spread": 1.8,
-     "spread_live": 1.35
+     "spread_live": 1.8
     },
     {
      "time": "8:13 am",
@@ -13526,10 +13526,10 @@
      "res_sized": null,
      "r": null,
      "r_sized": null,
-     "live": 14.7,
+     "live": 15.0,
      "rwf": null,
      "spread": 1.8,
-     "spread_live": 1.35
+     "spread_live": 1.8
     }
    ],
    "spark": [
@@ -14676,7 +14676,7 @@
     ],
     [
      "4:35 pm",
-     26677.2,
+     26676.3,
      26661.3,
      26684.9,
      26659.5
@@ -14727,10 +14727,10 @@
        "res_sized": null,
        "r": null,
        "r_sized": null,
-       "live": -73.5,
+       "live": -74.4,
        "rwf": null,
        "spread": 1.8,
-       "spread_live": 1.35
+       "spread_live": 1.8
       },
       {
        "time": "8:13 am",
@@ -14755,10 +14755,10 @@
        "res_sized": null,
        "r": null,
        "r_sized": null,
-       "live": 14.7,
+       "live": 15.0,
        "rwf": null,
        "spread": 1.8,
-       "spread_live": 1.35
+       "spread_live": 1.8
       }
      ],
      "final": false
@@ -16359,8 +16359,8 @@
    "regime": 0.384,
    "gap": 0.168,
    "message": "PAPER SELL at 1.29942 (12:00 pm Dubai). Stop 1.30684, no target - it closes at 1:45 am Dubai. CALM day: when price reaches 1.29756, move the stop to 1.29892 (entry + 5 pips). (Side set by the v1.09 AUD rule: Australian-dollar hedge funds made a big 1-week move - on calm days we follow them.) + SECOND SELL (full size) at 1.29942 (12:00 pm Dubai), stop 1.30684, small target 1.29794, closes 1:45 am Dubai.",
-   "price": 1.29894,
-   "change": 0.00119,
+   "price": 1.2988,
+   "change": 0.00105,
    "entries": [
     {
      "time": "12:00 pm",
@@ -16386,7 +16386,7 @@
      "res": null,
      "res_sized": null,
      "r": null,
-     "live": 3.3,
+     "live": 4.7,
      "spread": 1.5,
      "next": "Hold \u00b7 stop 1.30684 \u00b7 no target \u00b7 when price reaches 1.29756, MOVE THE STOP to 1.29892 (entry + 5 pips) \u00b7 no half-close \u00b7 closes at 1:45 am Dubai"
     },
@@ -16414,7 +16414,7 @@
      "res": null,
      "res_sized": null,
      "r": null,
-     "live": 3.3,
+     "live": 4.7,
      "spread": 1.5,
      "next": "Hold \u00b7 SECOND trade \u00b7 stop 1.30684 \u00b7 small target 1.29794 (close it there) \u00b7 no stop move \u00b7 closes at 1:45 am Dubai"
     }
@@ -17647,10 +17647,10 @@
     ],
     [
      "4:35 pm",
-     1.29894,
+     1.2988,
      1.29926,
      1.29926,
-     1.29889
+     1.2988
     ]
    ],
    "journal": {
@@ -17699,7 +17699,7 @@
        "res": null,
        "res_sized": null,
        "r": null,
-       "live": 3.3,
+       "live": 4.7,
        "spread": 1.5,
        "next": "Hold \u00b7 stop 1.30684 \u00b7 no target \u00b7 when price reaches 1.29756, MOVE THE STOP to 1.29892 (entry + 5 pips) \u00b7 no half-close \u00b7 closes at 1:45 am Dubai"
       },
@@ -17727,7 +17727,7 @@
        "res": null,
        "res_sized": null,
        "r": null,
-       "live": 3.3,
+       "live": 4.7,
        "spread": 1.5,
        "next": "Hold \u00b7 SECOND trade \u00b7 stop 1.30684 \u00b7 small target 1.29794 (close it there) \u00b7 no stop move \u00b7 closes at 1:45 am Dubai"
       }
@@ -19904,8 +19904,8 @@
    },
    "state": "none",
    "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break). v1.16 Monday gap check: no gap trade (the 10:00 gap was not bigger than 0.5x the range).",
-   "price": 91.193,
-   "change": 0.47,
+   "price": 91.228,
+   "change": 0.5,
    "entries": [],
    "spark": [
     [
@@ -21051,7 +21051,7 @@
     ],
     [
      "4:35 pm",
-     91.19,
+     91.23,
      91.18,
      91.26,
      91.14
