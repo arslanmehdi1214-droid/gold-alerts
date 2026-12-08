@@ -1,15 +1,15 @@
 {
- "balance": 1663.87,
+ "balance": 1666.18,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-08",
-  "pl": -56.37,
+  "pl": -51.75,
   "start_balance": 1691.77,
   "start_equity": 1691.77,
   "stopped": false
  },
- "open_positions": 6,
- "open_risk_aed": 195.76,
+ "open_positions": 8,
+ "open_risk_aed": 211.63,
  "risk_usd": 13.614703880190607,
  "trades": {
   "GBPUSD|2026-12-04|12:00 pm|BUY|Layer 2 \u00b7 small traders crowded": {
@@ -447,6 +447,33 @@
    "side": "SELL",
    "state": "closed",
    "stop": 26723.0
+  },
+  "US100|2026-12-08|3:10 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am": {
+   "desk_price": 26600.0,
+   "market": "US100",
+   "opened_at": "Tue 8 Dec 3:11 PM",
+   "overnight": false,
+   "part": {
+    "id": "00000000-79b7-269d-0495-7fc60004511e",
+    "level": 26598.4,
+    "open": true,
+    "size": 0.002,
+    "tp": 26486.3
+   },
+   "part_x": 0.15,
+   "px_adj": 0.0,
+   "rest": {
+    "id": "00000000-79b7-26ac-0495-7fc60004511e",
+    "level": 26598.3,
+    "open": true,
+    "size": 0.017,
+    "tp": null
+   },
+   "risk_aed": 15.87,
+   "risk_usd": 4.54,
+   "side": "SELL",
+   "state": "open",
+   "stop": 26827.4
   },
   "US500|2026-12-07|6:40 pm|SELL|S&P 9:40 am New York opening move": {
    "desk_price": 7240.5,
