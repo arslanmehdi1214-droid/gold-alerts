@@ -1,15 +1,15 @@
 {
- "balance": 1688.22,
+ "balance": 1688.7,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-08",
-  "pl": -7.1,
+  "pl": -6.14,
   "start_balance": 1691.77,
   "start_equity": 1691.77,
   "stopped": false
  },
- "open_positions": 4,
- "open_risk_aed": 94.55,
+ "open_positions": 5,
+ "open_risk_aed": 98.98,
  "risk_usd": 13.614703880190607,
  "trades": {
   "GBPUSD|2026-12-04|12:00 pm|BUY|Layer 2 \u00b7 small traders crowded": {
@@ -251,6 +251,26 @@
    "state": "closed",
    "stop": 83.96
   },
+  "OIL|2026-12-08|10:56 am|SELL|Yesterday's high/low": {
+   "desk_price": 80.44,
+   "market": "OIL",
+   "opened_at": "Tue 8 Dec 10:57 AM",
+   "overnight": false,
+   "part_x": 0.35,
+   "px_adj": 0.04,
+   "rest": {
+    "id": "00000000-7960-2630-0495-7fc60004511e",
+    "level": 80.478,
+    "open": true,
+    "size": 1.8,
+    "tp": null
+   },
+   "risk_aed": 16.13,
+   "risk_usd": 4.54,
+   "side": "SELL",
+   "state": "open",
+   "stop": 82.88
+  },
   "OIL|2026-12-08|9:00 am|SELL|Side sell (weak close)": {
    "desk_price": 80.57,
    "market": "OIL",
@@ -269,7 +289,7 @@
    "risk_usd": 3.4,
    "side": "SELL",
    "state": "open",
-   "stop": 83.02
+   "stop": 80.53
   },
   "US100|2026-12-04|4:41 pm|SELL|REV H2 round $400 break, close beyond, then retest -> follow, from 1pm": {
    "desk_price": 27200.0,
