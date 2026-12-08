@@ -2,7 +2,7 @@
 <html lang="en" data-theme="graphite">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="v75">
+<meta name="build" content="v77">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trading Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -761,7 +761,7 @@ html .panel.flat::before{display:none!important}
 #pane-mk.on{display:flex;flex-direction:column}#pane-mk #lrnp{order:2;margin:12px 0 0}
 #pane-mk #analytics{display:none!important}
 
-.fdays{padding:12px 16px 4px;overflow-x:auto;flex-wrap:nowrap;align-items:center}.fdays button{flex:none}.fdays small{font-size:11px;margin-left:3px}
+.fdays{padding:12px 16px 4px;overflow-x:auto;flex-wrap:nowrap;align-items:center}#ovdaysb .chs{padding:10px 16px 12px;margin:0}#ovdaysb small{font-size:11px;margin-left:3px}.fdays button{flex:none}.fdays small{font-size:11px;margin-left:3px}
 .fpick{flex:none;font-size:12px;color:var(--dim);display:flex;align-items:center;gap:6px;margin-left:4px;white-space:nowrap}.fpick input{font:inherit;font-size:12px;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:4px 8px;color-scheme:dark light}
 .fempty{padding:28px 16px;text-align:center;color:var(--dim);font-size:13px}
 
@@ -832,6 +832,7 @@ html .panel.flat::before{display:none!important}
         <div class="lc" id="ltCnt"></div>
       </div>
     </div>
+    <div class="panel rise flat" id="ovdays" style="margin-top:12px"><div class="ph"><h2>Last 7 days</h2><span>money made or lost · tap a day</span></div><div id="ovdaysb"></div></div>
     <div class="panel rise" style="--i:5;display:none">
       <div class="ph"><h2>Markets</h2><span id="mcount"></span></div>
       <div id="gridMini"></div>
@@ -1204,6 +1205,11 @@ function feedDraw(){const pos=window.__fp||[],cl=window.__fc||[],Z=t=>Date.parse
   if(window.__ad===today)window.__ad=null;
   const sel=window.__ad||null;let tx=[];try{tx=DH.tx||[]}catch(e){}
   const net=d=>{const w=dayWin(d);return tx.filter(x=>{const t=Z(x.t);return t>=w.s&&t<w.e}).reduce((a,x)=>a+(+x.amount||0),0)};
+  try{const ob=document.getElementById('ovdaysb');if(ob){const dl=[];for(let i=0;i<7;i++)dl.push(dayStr(base-i*864e5));
+    const lb=(d,i)=>i===0?'Today':i===1?'Yesterday':new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+    const tp=((document.getElementById('pl')||{}).textContent||'').replace(/[+,\s]/g,'').replace('\u2212','-');
+    ob.innerHTML='<div class="chs">'+dl.map((d,i)=>{const n=i===0?parseFloat(tp):net(d);const ok=n!=null&&!isNaN(n);return `<button data-od="${i===0?'':d}">${lb(d,i)}${ok&&Math.abs(n)>=.005?` <small class="${n>=0?'pos':'neg'}">${n>=0?'+':''}${fmt(n,1)}</small>`:''}</button>`}).join('')+'</div>';
+    ob.querySelectorAll('button').forEach(b=>b.onclick=()=>{window.__ad=b.dataset.od||null;showTab('ac');feedDraw()})}}catch(e){}
   if(bar){const ds=[];for(let i=0;i<7;i++)ds.push(dayStr(base-i*864e5));
     const lab=(d,i)=>i===0?'Today':i===1?'Yesterday':new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
     const mn=tx.length?dayStr(Z(tx[0].t)):'',cur=sel||today;
@@ -1415,7 +1421,7 @@ function renderSc(){
     ${ring(tot.d?tot.g/tot.d:0,'',`${tot.d?Math.round(tot.g/tot.d*100):0}%<small>green days</small>`)}</div>`;
   const openT=pos.length?[...pos].sort((a,b)=>b.upl-a.upl).map(p=>{const buy=p.direction==='BUY',cur=buy?p.bid:p.offer,rd=p.stop!=null?Math.abs(p.level-p.stop):0,R_=rd>p.level*1e-5&&cur!=null?(cur-p.level)*(buy?1:-1)/rd:null;
     return `<div class="sc-op"><span><span class="d ${buy?'b':'s'}">${p.direction}</span><b>${nm(p.epic)}</b><small>${R_==null?(p.stop!=null?'protected':'no stop'):(R_>=0?'+':'')+R_.toFixed(2)+'R'}</small></span><b class="num ${cl(p.upl)}">${aed(p.upl)}</b></div>`}).join(''):`<div class="sc-q" style="margin-top:6px">No open trades right now.</div>`;
-  const live=`<div class="sc-slim"><div class="sl1"><span>Daily loss limit</span><b class="num ${cl(dpl)}">${aed(dpl)}<small>AED today</small></b></div><div class="cm"><i style="width:${Math.min(100,used*100).toFixed(0)}%;background:${capC}"></i></div><div class="sl2${used>=.5?' w':''}">${cap>0?`${(used*100).toFixed(0)}% of the −${fmt(cap,0)} AED limit used. At the limit the auto-trader opens no more trades until tomorrow.`:'Waiting for account balance'}</div></div>`+(pos.length?`<div class="sc-box"><div class="sec">Open now <span>${pos.length} · ${aed(pos.reduce((a,p)=>a+p.upl,0))} AED</span></div>${openT}</div>`:'');
+  const live=`<div class="sc-slim"><div class="sl1"><span>Daily loss limit</span><b class="num ${cl(dpl)}">${aed(dpl)}<small>AED today</small></b></div><div class="cm"><i style="width:${Math.min(100,used*100).toFixed(0)}%;background:${capC}"></i></div><div class="sl2${used>=.5?' w':''}">${cap>0?`${(used*100).toFixed(0)}% of the −${fmt(cap,0)} AED limit used. At the limit the auto-trader opens no more trades until tomorrow.`:'Waiting for account balance'}</div></div>`;
   // what-if
   const sel=act.filter(m=>!SC.ex[m.k]),wi=st([].concat(...sel.map(m=>m.rs))),diff=wi.net-tot.net;
   const whatif=`<div class="sc-box sc-sec" style="--d:.15s"><div class="sec">What if… <span>tap a market to remove it</span></div>
