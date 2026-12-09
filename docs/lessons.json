@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T01:20:19Z",
+ "generated": "2026-12-09T16:55:27Z",
  "trading_day": "2026-12-09",
  "advice_only": "Nothing here changes the live trader. A rule only goes live after Arslan says yes.",
  "method": "R = result / the trade's own first stop (approximate when closed in parts). Source: docs/demo_hist.json (Capital.com demo deals, AED) + docs/journal*.json (desk journals) since 2026-11-01.",
@@ -73,7 +73,7 @@
      "eod": 11,
      "stopped": 11,
      "reversed": 4,
-     "day lock": 1
+     "open": 2
     }
    },
    "lessons": [
@@ -111,7 +111,7 @@
    "cleared": []
   },
   "Oil (WTI)": {
-   "deals": 39,
+   "deals": 40,
    "net_aed": 119.1,
    "last7_aed": -8.5,
    "pf": 4.95,
@@ -126,10 +126,10 @@
     -8
    ],
    "desk": {
-    "trades": 48,
+    "trades": 49,
     "net_R": 4.1,
     "exits": {
-     "be": 28,
+     "be": 29,
      "eod": 18,
      "stopped": 2
     }
@@ -138,16 +138,16 @@
     {
      "id": "Oil (WTI):fell_back",
      "kind": "fell_back",
-     "text": "28 of 48 trades reached the part target and then fell back to entry",
+     "text": "29 of 49 trades reached the part target and then fell back to entry",
      "first_seen": "2026-12-07",
      "last_seen": "2026-12-09",
      "status": "still repeating",
      "quiet_since": null,
-     "count": 28,
-     "of": 48,
+     "count": 29,
+     "of": 49,
      "R": 0.3,
-     "last7": 4,
-     "of7": 6
+     "last7": 5,
+     "of7": 7
     }
    ],
    "cleared": []
@@ -234,10 +234,10 @@
    "cleared": []
   },
   "Nasdaq": {
-   "deals": 96,
-   "net_aed": -70.1,
-   "last7_aed": -53.6,
-   "pf": 0.8,
+   "deals": 97,
+   "net_aed": -64.2,
+   "last7_aed": -47.7,
+   "pf": 0.82,
    "avg_win": 6.2,
    "avg_loss": 7.2,
    "weekly_net": [
@@ -246,7 +246,7 @@
     -21,
     -2,
     -16,
-    -54
+    -48
    ],
    "desk": {
     "trades": 44,
@@ -255,7 +255,8 @@
      "be": 14,
      "eod": 14,
      "stopped": 11,
-     "trail": 5
+     "trail": 5,
+     "open": 1
     }
    },
    "lessons": [
@@ -297,7 +298,8 @@
     "exits": {
      "eod": 22,
      "stopped": 5,
-     "target": 5
+     "target": 5,
+     "open": 3
     }
    },
    "lessons": [
