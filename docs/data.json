@@ -1,5 +1,5 @@
 {
- "updated": "Wed 09 Dec \u00b7 5:45 am",
+ "updated": "Wed 09 Dec \u00b7 5:46 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -26,9 +26,9 @@
    "feed_error": false,
    "state": "sell",
    "message": "SELL day \u2014 up to 2 SELL trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3752.48,
+   "price": 3752.02,
    "close_at": "12:50 am",
-   "change": -7.43,
+   "change": -7.89,
    "size": 0.1,
    "datr": 115.19,
    "open_now": 2,
@@ -305,10 +305,17 @@
     ],
     [
      "5:40 am",
-     3752.48,
+     3752.08,
      3749.9,
      3753.89,
      3745.91
+    ],
+    [
+     "5:45 am",
+     3752.02,
+     3752.25,
+     3754.1,
+     3751.25
     ]
    ],
    "history": [
@@ -1917,8 +1924,8 @@
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 160.862,
-   "change_pips": 7.6,
+   "price": 160.867,
+   "change_pips": 8.1,
    "atr_pips": 82.0,
    "entries": [],
    "spark": [
@@ -2141,10 +2148,17 @@
     ],
     [
      "5:40 am",
-     160.862,
+     160.868,
      160.892,
      160.898,
      160.86
+    ],
+    [
+     "5:45 am",
+     160.867,
+     160.867,
+     160.872,
+     160.863
     ]
    ],
    "journal": {
@@ -4763,8 +4777,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 81.688,
-   "change": 0.1,
+   "price": 81.753,
+   "change": 0.17,
    "entries": [],
    "spark": [
     [
@@ -4993,10 +5007,17 @@
     ],
     [
      "5:40 am",
-     81.69,
+     81.7,
      81.74,
      81.75,
      81.63
+    ],
+    [
+     "5:45 am",
+     81.75,
+     81.69,
+     81.76,
+     81.69
     ]
    ],
    "journal": {
@@ -6479,8 +6500,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": 7225.6,
-   "change": -18.9,
+   "price": 7223.9,
+   "change": -20.6,
    "entries": [],
    "spark": [
     [
@@ -6790,6 +6811,13 @@
      7226.9,
      7227.4,
      7223.6
+    ],
+    [
+     "5:45 am",
+     7223.9,
+     7225.9,
+     7226.4,
+     7223.9
     ]
    ],
    "journal": {
@@ -9800,8 +9828,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 26533.6,
-   "change": -125.4,
+   "price": 26529.9,
+   "change": -129.1,
    "entries": [],
    "spark": [
     [
@@ -10111,6 +10139,13 @@
      26545.9,
      26550.6,
      26522.6
+    ],
+    [
+     "5:45 am",
+     26529.9,
+     26534.3,
+     26538.6,
+     26528.1
     ]
    ],
    "journal": {
@@ -11699,7 +11734,7 @@
     "stop": 26368.2,
     "target": 27004.6,
     "r": 318.15,
-    "live": -152.8,
+    "live": -156.5,
     "note": "FOMC overnight: long from 2026-12-08 22:59:00, stop 26368.2 / target 27004.6 (R=318.15), force-closes at the 2026-12-09 RTH open if neither hits first."
    },
    "cpi": {
@@ -11721,7 +11756,7 @@
     "stop": 26368.2,
     "target": 27004.6,
     "r": 318.15,
-    "live": -152.8,
+    "live": -156.5,
     "note": "Turnaround Tuesday: long from 2026-12-08 22:59:00, stop 26368.2 / target 27004.6 (R=318.15), force-closes at the next trading day's RTH close if neither hits first."
    },
    "bigup": null,
@@ -12110,6 +12145,13 @@
      1.30156,
      1.30174,
      1.30153
+    ],
+    [
+     "5:45 am",
+     1.30166,
+     1.30167,
+     1.30172,
+     1.30158
     ]
    ],
    "journal": {
@@ -14377,8 +14419,8 @@
    },
    "state": "waiting",
    "message": "Wednesday - checking the 10:00\u219214:00 broker move against its 60-day spread (enters 14:00 broker if big enough). v1.15 mid-range skip: yesterday's close sits 57% of the way up its past-250-close range (middle third) - rule A, AW, A16 and A12K sit out today.",
-   "price": 89.941,
-   "change": -0.01,
+   "price": 89.996,
+   "change": 0.04,
    "entries": [],
    "spark": [
     [
@@ -14520,6 +14562,13 @@
      90.0,
      90.01,
      89.87
+    ],
+    [
+     "5:45 am",
+     90.0,
+     89.95,
+     90.01,
+     89.94
     ]
    ],
    "journal": {
