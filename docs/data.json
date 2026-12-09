@@ -1,5 +1,5 @@
 {
- "updated": "Wed 09 Dec \u00b7 6:19 am",
+ "updated": "Wed 09 Dec \u00b7 6:20 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -26,9 +26,9 @@
    "feed_error": false,
    "state": "sell",
    "message": "SELL day \u2014 up to 2 SELL trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3749.87,
+   "price": 3744.78,
    "close_at": "12:50 am",
-   "change": -10.04,
+   "change": -15.13,
    "size": 0.1,
    "datr": 115.19,
    "open_now": 2,
@@ -354,10 +354,10 @@
     ],
     [
      "6:15 am",
-     3749.87,
+     3744.78,
      3749.79,
      3752.68,
-     3747.15
+     3744.69
     ]
    ],
    "history": [
@@ -1966,8 +1966,8 @@
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 160.943,
-   "change_pips": 15.7,
+   "price": 160.944,
+   "change_pips": 15.8,
    "atr_pips": 82.0,
    "entries": [],
    "spark": [
@@ -2239,10 +2239,10 @@
     ],
     [
      "6:15 am",
-     160.943,
+     160.944,
      160.969,
      160.973,
-     160.937
+     160.936
     ]
    ],
    "journal": {
@@ -4861,8 +4861,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 81.833,
-   "change": 0.25,
+   "price": 81.818,
+   "change": 0.23,
    "entries": [],
    "spark": [
     [
@@ -5140,7 +5140,7 @@
     ],
     [
      "6:15 am",
-     81.83,
+     81.82,
      81.76,
      81.84,
      81.76
@@ -6625,9 +6625,9 @@
    "cost_note": "Results are index points per trade after 0.8 points of cost (Capital.com spread + slippage).",
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
-   "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": 7230.6,
-   "change": -13.9,
+   "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). No night trade today (not a high-fear night, no gold+WTI shock, no weak-close + volume spike, no dollar-weak + breadth-narrow, no dollar-basket-weak + Europe-shock, no materials-weak + communications-rally, no credit-de-risking + industrials-weak, no duration-curve-steepening + tech-weak, no bank-loan-weak + E-mini COT net-long, no DJIA-COT-bullish-fast + crypto-risk-off, no MSCI-EM-COT-extreme-long + communications-weak, no Brazilian-Real-COT-bullish-fast + UST-2yr-COT-falling-fast, no UST5yr-COT-falling-fast + credit-de-risking, no Micro-Bitcoin-COT-slow + nat-gas-vs-WTI-divergence, no Ultra-T-Bond-COT-extreme-long + MSCI-EM-COT-extreme-long, no ES-asset-manager-COT-fast-bullish + staples-weak, no VIX-other-reportables-COT-fast-long-vol + CHF-COT-fast-bearish, no UST2yr-retail-COT-falling-fast + MSCI-EM-COT-falling-fast, no Utilities-retail-COT-falling-fast + transports-weak, no Sugar-COT-net-long + financials-weak, no Feeder-Cattle-COT-rising-fast + credit-de-risking, no VIX-Legacy-commercial-COT-fast-long-vol + Dollar-Index-COT-fast-bullish, no EURJPY-Legacy-noncommercial-COT-falling-fast + Bitcoin-rising-fast, no jobless-claims-falling-flat + EURJPY-Legacy-noncommercial-COT-falling-fast, no VVIX-vol-of-vol-falling-flat + defense-aerospace-vs-market-falling, no SPY-RSP-mega-cap-concentration-rising-fast + EURJPY-Legacy-noncommercial-COT-falling-fast, no TLT-SPY-flight-to-safety-rising-fast + AUD-Other-Reportables-COT-falling-fast, no XLE-SPY-energy-underperforming + CAD-leveraged-money-COT-falling-fast, no IWM-SPY-small-cap-breadth-weak + 3mo-T-bill-yield-falling-fast, no MTUM-SPY-momentum-running-hot + MXN-Other-Reportables-COT-falling-fast).",
+   "price": 7228.4,
+   "change": -16.1,
    "entries": [],
    "spark": [
     [
@@ -6982,10 +6982,10 @@
     ],
     [
      "6:15 am",
-     7230.6,
+     7228.4,
      7235.0,
      7236.4,
-     7228.6
+     7226.2
     ]
    ],
    "journal": {
@@ -7006,6 +7006,97 @@
     {
      "picks_seen": {},
      "legs_frozen": [],
+     "stress": false,
+     "v3": false,
+     "v3_detail": {
+      "date": "2026-12-07",
+      "gc_pct": 0.027777777777777776,
+      "cl_pct": 0.4523809523809524,
+      "combo_min": 0.027777777777777776
+     },
+     "v4": false,
+     "v4_detail": {
+      "date": "2026-12-08",
+      "lh_pct": 0.36904761904761907,
+      "lhvol_z": -0.8859379248487782
+     },
+     "v5": false,
+     "v5_detail": {
+      "date": "2026-12-08",
+      "dxy_chg5_pct": 0.44047619047619047,
+      "rs_chg10_pct": 0.8174603174603174,
+      "rs_chg20_pct": 0.7380952380952381
+     },
+     "v6": false,
+     "v7": false,
+     "v8": false,
+     "v8_detail": {
+      "date": "2026-12-08",
+      "cq_chg10_pct": 0.6190476190476191,
+      "in_chg10_pct": 0.7936507936507936
+     },
+     "v9": false,
+     "v9_detail": {
+      "date": "2026-12-08",
+      "du_chg10_pct": 0.2619047619047619,
+      "tk_chg10_pct": 0.23809523809523808
+     },
+     "v10": false,
+     "v10_detail": {
+      "date": "2026-12-08",
+      "bk_chg10_pct": 0.746031746031746,
+      "es_cot_pct": 0.9423076923076923
+     },
+     "v12": false,
+     "v13": false,
+     "v14": false,
+     "v14_detail": {
+      "date": "2026-12-08",
+      "brlfx_cot_chg4_pct": 0.4423076923076923,
+      "ust2y_cot_chg4_pct": 0.75
+     },
+     "v16": false,
+     "v16_detail": {
+      "date": "2026-12-08",
+      "ust5y_cot_chg4_pct": 0.4423076923076923,
+      "cq_chg10_pct": 0.6190476190476191
+     },
+     "v18": false,
+     "v18_detail": {
+      "date": "2026-12-08",
+      "mbtc_cot_chg4_pct": 0.6538461538461539,
+      "ng_lvl_pct": 0.7341269841269841
+     },
+     "v19": false,
+     "v19_detail": {
+      "date": "2026-12-08",
+      "ultbond_cot_pct": 0.4230769230769231,
+      "msciem_cot_pct": 0.057692307692307696
+     },
+     "v20": false,
+     "v20_detail": {
+      "date": "2026-12-08",
+      "es_am_chg4_pct": 0.3269230769230769,
+      "cp_chg10_pct": 0.6746031746031746
+     },
+     "v21": false,
+     "v21_detail": {
+      "date": "2026-12-08",
+      "vixf_oth_chg4_pct": 0.15384615384615385,
+      "chffx_cot_chg4_pct": 0.9038461538461539
+     },
+     "v22": false,
+     "v22_detail": {
+      "date": "2026-12-08",
+      "ust2y_nr_chg4_pct": 0.6153846153846154,
+      "msciem_cot_chg4_pct": 0.09615384615384616
+     },
+     "v23": false,
+     "v23_detail": {
+      "date": "2026-12-08",
+      "uti2_nr_chg4_pct": 0.019230769230769232,
+      "tr_chg10_pct": 0.5079365079365079
+     },
      "date": "2026-12-09",
      "rules": "v1.27",
      "label": "Wed 09 Dec",
@@ -9996,8 +10087,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 26546.8,
-   "change": -112.2,
+   "price": 26531.7,
+   "change": -127.3,
    "entries": [],
    "spark": [
     [
@@ -10352,10 +10443,10 @@
     ],
     [
      "6:15 am",
-     26546.8,
+     26531.7,
      26590.3,
      26599.4,
-     26535.6
+     26517.3
     ]
    ],
    "journal": {
@@ -11944,7 +12035,7 @@
     "stop": 26368.2,
     "target": 27004.6,
     "r": 318.15,
-    "live": -139.6,
+    "live": -154.7,
     "note": "FOMC overnight: long from 2026-12-08 22:59:00, stop 26368.2 / target 27004.6 (R=318.15), force-closes at the 2026-12-09 RTH open if neither hits first."
    },
    "cpi": {
@@ -11966,7 +12057,7 @@
     "stop": 26368.2,
     "target": 27004.6,
     "r": 318.15,
-    "live": -139.6,
+    "live": -154.7,
     "note": "Turnaround Tuesday: long from 2026-12-08 22:59:00, stop 26368.2 / target 27004.6 (R=318.15), force-closes at the next trading day's RTH close if neither hits first."
    },
    "bigup": null,
@@ -12044,8 +12135,8 @@
    "regime": 0.26,
    "gap": null,
    "message": "Today is a SELL day (small traders crowded). Two trades open at 12:00 pm Dubai (10:00 broker): the main trade + a SECOND trade (same side, small target 0.2 x stop). Side set by the v1.09 AUD rule (Australian-dollar hedge funds made a big 1-week move; on calm days we follow them). CALM market: at 10:00 the side can switch if GBP runs away from EUR overnight, or by the v1.12 price vote; no target; stop moves to entry + 5 pips once +0.25 x stop in profit. Fed decision day: an extra FULL-size BUY opens at 12:00 pm Dubai and closes before the statement.",
-   "price": 1.30206,
-   "change": 0.00059,
+   "price": 1.30203,
+   "change": 0.00056,
    "entries": [],
    "spark": [
     [
@@ -12400,7 +12491,7 @@
     ],
     [
      "6:15 am",
-     1.30206,
+     1.30203,
      1.30194,
      1.30217,
      1.30188
@@ -14671,8 +14762,8 @@
    },
    "state": "waiting",
    "message": "Wednesday - checking the 10:00\u219214:00 broker move against its 60-day spread (enters 14:00 broker if big enough). v1.15 mid-range skip: yesterday's close sits 57% of the way up its past-250-close range (middle third) - rule A, AW, A16 and A12K sit out today.",
-   "price": 90.086,
-   "change": 0.13,
+   "price": 90.061,
+   "change": 0.11,
    "entries": [],
    "spark": [
     [
@@ -14859,7 +14950,7 @@
     ],
     [
      "6:15 am",
-     90.09,
+     90.06,
      90.03,
      90.09,
      90.02
