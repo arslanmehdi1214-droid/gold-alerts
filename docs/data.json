@@ -1,5 +1,5 @@
 {
- "updated": "Wed 09 Dec \u00b7 4:15 am",
+ "updated": "Wed 09 Dec \u00b7 4:16 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -20,9 +20,9 @@
    "feed_error": false,
    "state": "sell",
    "message": "SELL day \u2014 up to 2 SELL trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3760.6,
+   "price": 3762.56,
    "close_at": "12:50 am",
-   "change": 0.69,
+   "change": 2.65,
    "size": 0.1,
    "datr": 115.19,
    "open_now": 1,
@@ -151,10 +151,17 @@
     ],
     [
      "4:10 am",
-     3760.6,
+     3760.1,
      3753.41,
      3760.76,
      3753.03
+    ],
+    [
+     "4:15 am",
+     3762.56,
+     3760.11,
+     3762.74,
+     3759.45
     ]
    ],
    "history": [
@@ -1763,8 +1770,8 @@
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 160.811,
-   "change_pips": 2.5,
+   "price": 160.836,
+   "change_pips": 5.0,
    "atr_pips": 82.0,
    "entries": [],
    "spark": [
@@ -1865,6 +1872,13 @@
      160.797,
      160.819,
      160.779
+    ],
+    [
+     "4:15 am",
+     160.836,
+     160.812,
+     160.836,
+     160.81
     ]
    ],
    "journal": {
@@ -4483,8 +4497,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 81.543,
-   "change": -0.04,
+   "price": 81.538,
+   "change": -0.05,
    "entries": [],
    "spark": [
     [
@@ -4591,6 +4605,13 @@
      81.52,
      81.54,
      81.5
+    ],
+    [
+     "4:15 am",
+     81.54,
+     81.55,
+     81.55,
+     81.52
     ]
    ],
    "journal": {
@@ -6073,8 +6094,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": 7230.4,
-   "change": -14.1,
+   "price": 7232.0,
+   "change": -12.5,
    "entries": [],
    "spark": [
     [
@@ -6258,6 +6279,13 @@
      7226.2,
      7232.9,
      7224.4
+    ],
+    [
+     "4:15 am",
+     7232.0,
+     7230.6,
+     7232.6,
+     7230.1
     ]
    ],
    "journal": {
@@ -9268,8 +9296,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 26578.1,
-   "change": -80.9,
+   "price": 26585.6,
+   "change": -73.4,
    "entries": [],
    "spark": [
     [
@@ -9453,6 +9481,13 @@
      26550.4,
      26592.1,
      26537.1
+    ],
+    [
+     "4:15 am",
+     26585.6,
+     26577.8,
+     26591.1,
+     26576.1
     ]
    ],
    "journal": {
@@ -11041,7 +11076,7 @@
     "stop": 26368.2,
     "target": 27004.6,
     "r": 318.15,
-    "live": -108.3,
+    "live": -100.8,
     "note": "FOMC overnight: long from 2026-12-08 22:59:00, stop 26368.2 / target 27004.6 (R=318.15), force-closes at the 2026-12-09 RTH open if neither hits first."
    },
    "cpi": {
@@ -11063,7 +11098,7 @@
     "stop": 26368.2,
     "target": 27004.6,
     "r": 318.15,
-    "live": -108.3,
+    "live": -100.8,
     "note": "Turnaround Tuesday: long from 2026-12-08 22:59:00, stop 26368.2 / target 27004.6 (R=318.15), force-closes at the next trading day's RTH close if neither hits first."
    },
    "bigup": null,
@@ -11141,8 +11176,8 @@
    "regime": 0.26,
    "gap": null,
    "message": "Today is a SELL day (small traders crowded). Two trades open at 12:00 pm Dubai (10:00 broker): the main trade + a SECOND trade (same side, small target 0.2 x stop). Side set by the v1.09 AUD rule (Australian-dollar hedge funds made a big 1-week move; on calm days we follow them). CALM market: at 10:00 the side can switch if GBP runs away from EUR overnight, or by the v1.12 price vote; no target; stop moves to entry + 5 pips once +0.25 x stop in profit. Fed decision day: an extra FULL-size BUY opens at 12:00 pm Dubai and closes before the statement.",
-   "price": 1.30133,
-   "change": -0.00014,
+   "price": 1.30123,
+   "change": -0.00024,
    "entries": [],
    "spark": [
     [
@@ -11326,6 +11361,13 @@
      1.30123,
      1.30133,
      1.30122
+    ],
+    [
+     "4:15 am",
+     1.30123,
+     1.30133,
+     1.30135,
+     1.30114
     ]
    ],
    "journal": {
@@ -13592,7 +13634,7 @@
     "source": "MT4 BRENT_WED_HOL_v118.mq4 (md5 133efd7d6bab7f1c8b835d3a46128c57), his run 4 Dec 2026. y1 = 2018-21, y2 = 2022-26. My Python replay of the desk port on his M1 file (not MT4): GF 102 closed trades +$10,785 (2018-21 +$2,566 / 2022-26 +$8,219), W5 103 closed +$4,483."
    },
    "state": "waiting",
-   "message": "Brent paper update failed at 4:15 am Dubai (FeedError: newest closed price bar (2:59 am Dubai) is 75 min old) \u2014 shows the last good update; retries every minute. (If this persists, the Capital.com epic 'OIL_BRENT' may be wrong - tell the Trading Dashboard chat.)",
+   "message": "Brent paper update failed at 4:16 am Dubai (FeedError: newest closed price bar (2:59 am Dubai) is 76 min old) \u2014 shows the last good update; retries every minute. (If this persists, the Capital.com epic 'OIL_BRENT' may be wrong - tell the Trading Dashboard chat.)",
    "price": 89.881,
    "change": -0.07,
    "entries": [],
