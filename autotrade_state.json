@@ -1,15 +1,15 @@
 {
- "balance": 1635.1,
+ "balance": 1637.08,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-09",
-  "pl": -154.42,
+  "pl": -150.46,
   "start_balance": 1712.31,
   "start_equity": 1712.31,
   "stopped": false
  },
- "open_positions": 2,
- "open_risk_aed": 185.63,
+ "open_positions": 3,
+ "open_risk_aed": 201.33,
  "risk_usd": 13.614703880190607,
  "trades": {
   "GBPUSD|2026-12-07|12:00 pm|SELL|Layer 2 \u00b7 small traders crowded": {
@@ -506,6 +506,26 @@
    "side": "BUY",
    "state": "closed",
    "stop": 159.909
+  },
+  "USDJPY|2026-12-09|8:00 am|SELL|Heikin-Ashi 7am": {
+   "desk_price": 160.862,
+   "market": "USDJPY",
+   "opened_at": "Wed 9 Dec 8:01 AM",
+   "overnight": false,
+   "part": {
+    "id": "00000000-79c1-0184-0495-7fc60004511e",
+    "level": 160.876,
+    "open": true,
+    "size": 1100.0,
+    "tp": 160.563
+   },
+   "part_x": 1.0,
+   "px_adj": 0.0,
+   "risk_aed": 15.7,
+   "risk_usd": 4.54,
+   "side": "SELL",
+   "state": "open",
+   "stop": 161.487
   }
  },
  "untracked_seen": {}
