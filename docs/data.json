@@ -1,5 +1,5 @@
 {
- "updated": "Wed 09 Dec \u00b7 1:13 pm",
+ "updated": "Wed 09 Dec \u00b7 1:14 pm",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -32,9 +32,9 @@
    "feed_error": false,
    "state": "sell",
    "message": "SELL day \u2014 up to 2 SELL trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3777.91,
+   "price": 3781.0,
    "close_at": "12:50 am",
-   "change": 18.0,
+   "change": 21.09,
    "size": 0.1,
    "datr": 115.19,
    "open_now": 2,
@@ -941,9 +941,9 @@
     ],
     [
      "1:10 pm",
-     3777.91,
+     3781.0,
      3777.97,
-     3779.28,
+     3781.0,
      3777.13
     ]
    ],
@@ -2553,8 +2553,8 @@
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "sell",
    "message": "PAPER SELL day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close.",
-   "price": 161.225,
-   "change_pips": 43.9,
+   "price": 161.217,
+   "change_pips": 43.1,
    "atr_pips": 82.0,
    "entries": [
     {
@@ -2582,7 +2582,7 @@
      "r": null,
      "r_sized": null,
      "usd_risk": null,
-     "r_now": -0.6062,
+     "r_now": -0.5932,
      "rwf": 0,
      "spread": 1.0
     }
@@ -3437,7 +3437,7 @@
     ],
     [
      "1:10 pm",
-     161.225,
+     161.217,
      161.201,
      161.239,
      161.194
@@ -3494,7 +3494,7 @@
        "r": null,
        "r_sized": null,
        "usd_risk": null,
-       "r_now": -0.6062,
+       "r_now": -0.5932,
        "rwf": 0,
        "spread": 1.0
       }
@@ -6089,8 +6089,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "buy",
    "message": "PAPER BUY day \u2014 v1.07: no more trades today (a buy only as the day's first trade). Close 35% at the part level, then move the stop to entry; everything closes at 11:00 pm Dubai. No new trades after 5:30 pm (one late first trade allowed).",
-   "price": 81.708,
-   "change": 0.12,
+   "price": 81.693,
+   "change": 0.11,
    "entries": [
     {
      "time": "11:31 am",
@@ -6972,9 +6972,9 @@
     ],
     [
      "1:10 pm",
-     81.71,
+     81.69,
      81.53,
-     81.71,
+     81.79,
      81.52
     ]
    ],
@@ -8448,7 +8448,7 @@
    ],
    "feed_error": false,
    "epic": "OIL_CRUDE",
-   "live_spread": 0.04,
+   "live_spread": 0.027,
    "history_note": "history to 2026-12-08 (60 days)"
   },
   "US500": {
@@ -9421,7 +9421,7 @@
      7219.4,
      7221.7,
      7223.5,
-     7219.1
+     7217.9
     ]
    ],
    "journal": {
@@ -12523,8 +12523,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 26444.4,
-   "change": -214.6,
+   "price": 26444.1,
+   "change": -214.9,
    "entries": [],
    "spark": [
     [
@@ -13460,10 +13460,10 @@
     ],
     [
      "1:10 pm",
-     26444.4,
+     26444.1,
      26458.9,
      26470.9,
-     26443.4
+     26436.3
     ]
    ],
    "journal": {
@@ -15152,8 +15152,8 @@
    "regime": 0.26,
    "gap": 0.125,
    "message": "PAPER SELL at 1.30234 (12:00 pm Dubai). Stop 1.30941, no target - it closes at 1:45 am Dubai. CALM day: when price reaches 1.30057, move the stop to 1.30184 (entry + 5 pips). (Side set by the v1.09 AUD rule: Australian-dollar hedge funds made a big 1-week move - on calm days we follow them.) + SECOND SELL (full size) at 1.30234 (12:00 pm Dubai), stop 1.30941, small target 1.30093, closes 1:45 am Dubai. + FOMC BUY (full size, Fed decision day) at 1.30234 (12:00 pm Dubai), stop 1.29527, no target, closes 10:55 pm Dubai before the statement.",
-   "price": 1.30236,
-   "change": 0.00089,
+   "price": 1.30257,
+   "change": 0.0011,
    "entries": [
     {
      "time": "12:00 pm",
@@ -15179,7 +15179,7 @@
      "res": null,
      "res_sized": null,
      "r": null,
-     "live": -1.7,
+     "live": -3.8,
      "spread": 1.5,
      "next": "Hold \u00b7 stop 1.30941 \u00b7 no target \u00b7 when price reaches 1.30057, MOVE THE STOP to 1.30184 (entry + 5 pips) \u00b7 no half-close \u00b7 closes at 1:45 am Dubai"
     },
@@ -15207,7 +15207,7 @@
      "res": null,
      "res_sized": null,
      "r": null,
-     "live": -1.7,
+     "live": -3.8,
      "spread": 1.5,
      "next": "Hold \u00b7 SECOND trade \u00b7 stop 1.30941 \u00b7 small target 1.30093 (close it there) \u00b7 no stop move \u00b7 closes at 1:45 am Dubai"
     },
@@ -15235,7 +15235,7 @@
      "res": null,
      "res_sized": null,
      "r": null,
-     "live": -1.3,
+     "live": 0.8,
      "spread": 1.5,
      "next": "Hold \u00b7 FULL-size FOMC buy \u00b7 stop 1.29527 \u00b7 no target \u00b7 closes at 10:55 pm Dubai (before the Fed statement)"
     }
@@ -16174,7 +16174,7 @@
     ],
     [
      "1:10 pm",
-     1.30236,
+     1.30257,
      1.30264,
      1.30272,
      1.30229
@@ -16226,7 +16226,7 @@
        "res": null,
        "res_sized": null,
        "r": null,
-       "live": -1.7,
+       "live": -3.8,
        "spread": 1.5,
        "next": "Hold \u00b7 stop 1.30941 \u00b7 no target \u00b7 when price reaches 1.30057, MOVE THE STOP to 1.30184 (entry + 5 pips) \u00b7 no half-close \u00b7 closes at 1:45 am Dubai"
       },
@@ -16254,7 +16254,7 @@
        "res": null,
        "res_sized": null,
        "r": null,
-       "live": -1.7,
+       "live": -3.8,
        "spread": 1.5,
        "next": "Hold \u00b7 SECOND trade \u00b7 stop 1.30941 \u00b7 small target 1.30093 (close it there) \u00b7 no stop move \u00b7 closes at 1:45 am Dubai"
       },
@@ -16282,7 +16282,7 @@
        "res": null,
        "res_sized": null,
        "r": null,
-       "live": -1.3,
+       "live": 0.8,
        "spread": 1.5,
        "next": "Hold \u00b7 FULL-size FOMC buy \u00b7 stop 1.29527 \u00b7 no target \u00b7 closes at 10:55 pm Dubai (before the Fed statement)"
       }
@@ -18541,8 +18541,8 @@
    },
    "state": "waiting",
    "message": "Wednesday - checking the 10:00\u219214:00 broker move against its 60-day spread (enters 14:00 broker if big enough). v1.15 mid-range skip: yesterday's close sits 57% of the way up its past-250-close range (middle third) - rule A, AW, A16 and A12K sit out today.",
-   "price": 89.801,
-   "change": -0.15,
+   "price": 89.771,
+   "change": -0.18,
    "entries": [],
    "spark": [
     [
@@ -19310,9 +19310,9 @@
     ],
     [
      "1:10 pm",
-     89.8,
+     89.77,
      89.62,
-     89.81,
+     89.88,
      89.61
     ]
    ],
