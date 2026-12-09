@@ -1,5 +1,5 @@
 {
- "updated": "Wed 09 Dec \u00b7 11:55 am",
+ "updated": "Wed 09 Dec \u00b7 11:56 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -32,9 +32,9 @@
    "feed_error": false,
    "state": "sell",
    "message": "SELL day \u2014 up to 2 SELL trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3773.23,
+   "price": 3771.72,
    "close_at": "12:50 am",
-   "change": 13.32,
+   "change": 11.81,
    "size": 0.1,
    "datr": 115.19,
    "open_now": 2,
@@ -829,10 +829,17 @@
     ],
     [
      "11:50 am",
-     3773.23,
+     3773.21,
      3770.21,
      3773.84,
      3770.11
+    ],
+    [
+     "11:55 am",
+     3771.72,
+     3773.19,
+     3774.26,
+     3771.62
     ]
    ],
    "history": [
@@ -2441,8 +2448,8 @@
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "sell",
    "message": "PAPER SELL day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close.",
-   "price": 161.209,
-   "change_pips": 42.3,
+   "price": 161.183,
+   "change_pips": 39.7,
    "atr_pips": 82.0,
    "entries": [
     {
@@ -2470,7 +2477,7 @@
      "r": null,
      "r_sized": null,
      "usd_risk": null,
-     "r_now": -0.5802,
+     "r_now": -0.538,
      "rwf": 0,
      "spread": 1.0
     }
@@ -3217,6 +3224,13 @@
      161.209,
      161.238,
      161.209
+    ],
+    [
+     "11:55 am",
+     161.183,
+     161.207,
+     161.207,
+     161.183
     ]
    ],
    "journal": {
@@ -3270,7 +3284,7 @@
        "r": null,
        "r_sized": null,
        "usd_risk": null,
-       "r_now": -0.5802,
+       "r_now": -0.538,
        "rwf": 0,
        "spread": 1.0
       }
@@ -5865,8 +5879,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "buy",
    "message": "PAPER BUY day \u2014 v1.07: no more trades today (a buy only as the day's first trade). Close 35% at the part level, then move the stop to entry; everything closes at 11:00 pm Dubai. No new trades after 5:30 pm (one late first trade allowed).",
-   "price": 81.983,
-   "change": 0.4,
+   "price": 81.978,
+   "change": 0.39,
    "entries": [
     {
      "time": "11:31 am",
@@ -6640,6 +6654,13 @@
      82.07,
      82.1,
      81.88
+    ],
+    [
+     "11:55 am",
+     81.98,
+     81.97,
+     82.01,
+     81.96
     ]
    ],
    "journal": {
@@ -8974,6 +8995,13 @@
      7219.0,
      7223.0,
      7219.0
+    ],
+    [
+     "11:55 am",
+     7221.6,
+     7221.9,
+     7223.4,
+     7221.6
     ]
    ],
    "journal": {
@@ -12075,8 +12103,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 26478.3,
-   "change": -180.7,
+   "price": 26475.4,
+   "change": -183.6,
    "entries": [],
    "spark": [
     [
@@ -12904,6 +12932,13 @@
      26450.3,
      26489.4,
      26448.7
+    ],
+    [
+     "11:55 am",
+     26475.4,
+     26478.7,
+     26485.2,
+     26475.4
     ]
    ],
    "journal": {
@@ -14592,8 +14627,8 @@
    "regime": 0.26,
    "gap": null,
    "message": "Today is a SELL day (small traders crowded). Two trades open at 12:00 pm Dubai (10:00 broker): the main trade + a SECOND trade (same side, small target 0.2 x stop). Side set by the v1.09 AUD rule (Australian-dollar hedge funds made a big 1-week move; on calm days we follow them). CALM market: at 10:00 the side can switch if GBP runs away from EUR overnight, or by the v1.12 price vote; no target; stop moves to entry + 5 pips once +0.25 x stop in profit. Fed decision day: an extra FULL-size BUY opens at 12:00 pm Dubai and closes before the statement.",
-   "price": 1.30261,
-   "change": 0.00114,
+   "price": 1.30257,
+   "change": 0.0011,
    "entries": [],
    "spark": [
     [
@@ -15421,6 +15456,13 @@
      1.30238,
      1.30268,
      1.30205
+    ],
+    [
+     "11:55 am",
+     1.30257,
+     1.3026,
+     1.3027,
+     1.30254
     ]
    ],
    "journal": {
@@ -17688,8 +17730,8 @@
    },
    "state": "waiting",
    "message": "Wednesday - checking the 10:00\u219214:00 broker move against its 60-day spread (enters 14:00 broker if big enough). v1.15 mid-range skip: yesterday's close sits 57% of the way up its past-250-close range (middle third) - rule A, AW, A16 and A12K sit out today.",
-   "price": 90.126,
-   "change": 0.17,
+   "price": 90.101,
+   "change": 0.15,
    "entries": [],
    "spark": [
     [
@@ -18349,6 +18391,13 @@
      90.24,
      90.25,
      90.0
+    ],
+    [
+     "11:55 am",
+     90.1,
+     90.12,
+     90.15,
+     90.1
     ]
    ],
    "journal": {
