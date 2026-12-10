@@ -1,33 +1,5 @@
 [
  {
-  "action": "close rest",
-  "detail": "GOLD|2026-11-26|2:17 pm|SELL|G14 sq2husd (left over from an earlier day) {\"errorCode\":\"Rejected. GOLD is currently closed. Timetable in place: UTC; Mon - 21:59, 23:00 -; Tue - 21:59, 23:00 -; Wed - 21:59, 23:00 -; Thu - 19:30, 23:00 ",
-  "market": "GOLD",
-  "ok": false,
-  "t": "Fri 27 Nov 2:30 AM"
- },
- {
-  "action": "close part",
-  "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (left over from an earlier day) {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 21:00, 23:00",
-  "market": "US100",
-  "ok": false,
-  "t": "Fri 27 Nov 2:30 AM"
- },
- {
-  "action": "close rest",
-  "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (left over from an earlier day) {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 21:00, 23:00",
-  "market": "US100",
-  "ok": false,
-  "t": "Fri 27 Nov 2:30 AM"
- },
- {
-  "action": "close rest",
-  "detail": "GOLD|2026-11-26|2:17 pm|SELL|G14 sq2husd (left over from an earlier day) {\"errorCode\":\"Rejected. GOLD is currently closed. Timetable in place: UTC; Mon - 21:59, 23:00 -; Tue - 21:59, 23:00 -; Wed - 21:59, 23:00 -; Thu - 19:30, 23:00 ",
-  "market": "GOLD",
-  "ok": false,
-  "t": "Fri 27 Nov 2:31 AM"
- },
- {
   "action": "close part",
   "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (left over from an earlier day) {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 21:00, 23:00",
   "market": "US100",
@@ -2798,5 +2770,33 @@
   "market": "USDJPY",
   "ok": true,
   "t": "Thu 10 Dec 6:03 PM"
+ },
+ {
+  "action": "OPEN BUY part",
+  "detail": "USDJPY|2026-12-10|6:33 pm|BUY|Last-week break size 1000.0 at 161.472 stop 160.842 target 161.527 | trade risk 48.72 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Thu 10 Dec 6:34 PM"
+ },
+ {
+  "action": "OPEN BUY rest",
+  "detail": "USDJPY|2026-12-10|6:33 pm|BUY|Last-week break size 2400.0 at 161.471 stop 160.842 | trade risk 48.72 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Thu 10 Dec 6:34 PM"
+ },
+ {
+  "action": "OPEN BUY part",
+  "detail": "US100|2026-12-10|6:33 pm|BUY|REV US+10 H2 round $400 touch then close back -> reverse, from 7am size 0.01 at 26745.2 stop 26417.4 target 26919.7 | trade risk 48.93 AED",
+  "market": "US100",
+  "ok": true,
+  "t": "Thu 10 Dec 6:34 PM"
+ },
+ {
+  "action": "OPEN BUY rest",
+  "detail": "US100|2026-12-10|6:33 pm|BUY|REV US+10 H2 round $400 touch then close back -> reverse, from 7am size 0.03 at 26744.5 stop 26417.4 | trade risk 48.93 AED",
+  "market": "US100",
+  "ok": true,
+  "t": "Thu 10 Dec 6:34 PM"
  }
 ]
