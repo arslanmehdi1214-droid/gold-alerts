@@ -3306,6 +3306,15 @@
      "leg": 1,
      "entry": 7228.8,
      "sd": 109.17321428571431
+    },
+    {
+     "t": "2026-12-10 16:40:00",
+     "dir": 1,
+     "src": 1,
+     "name": "S&P 9:40 am New York opening move",
+     "leg": 2,
+     "entry": 7245.8,
+     "sd": 109.17321428571431
     }
    ],
    "stress": false,
@@ -3436,7 +3445,32 @@
      "res_sized": null,
      "r": null,
      "r_sized": null,
-     "live": 15.7,
+     "live": 30.2,
+     "spread": 0.8
+    },
+    {
+     "time": "6:40 pm",
+     "side": "BUY",
+     "name": "S&P 9:40 am New York opening move",
+     "src": "S&P",
+     "leg": 2,
+     "night": false,
+     "price": 7245.8,
+     "entry": 7245.8,
+     "stop": 7136.6,
+     "stop0": 7136.6,
+     "stop_pts": 109.2,
+     "half_px": null,
+     "half": false,
+     "size": "full",
+     "status": "open",
+     "exit": null,
+     "exit_time": null,
+     "res": null,
+     "res_sized": null,
+     "r": null,
+     "r_sized": null,
+     "live": 13.2,
      "spread": 0.8
     }
    ],
@@ -3446,9 +3480,9 @@
  "summary": {
   "since": "26 Nov 2026",
   "weekdays": 11,
-  "trades": 9,
+  "trades": 10,
   "days": 81.8,
-  "perday": 0.82,
+  "perday": 0.91,
   "closed": 8,
   "win": 37.5,
   "pf": 0.28,
