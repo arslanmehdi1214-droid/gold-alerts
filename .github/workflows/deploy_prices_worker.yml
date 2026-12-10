@@ -19,7 +19,9 @@ jobs:
             CAPITAL_API_KEY
             CAPITAL_IDENTIFIER
             CAPITAL_API_PASSWORD
+            GH_DISPATCH_TOKEN
         env:
           CAPITAL_API_KEY: ${{ secrets.CAPITAL_API_KEY }}
           CAPITAL_IDENTIFIER: ${{ secrets.CAPITAL_IDENTIFIER }}
           CAPITAL_API_PASSWORD: ${{ secrets.CAPITAL_API_PASSWORD }}
+          GH_DISPATCH_TOKEN: ${{ secrets.GH_DISPATCH_TOKEN }}
