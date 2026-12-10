@@ -1,5 +1,5 @@
 {
- "updated": "Fri 11 Dec \u00b7 2:00 am",
+ "updated": "Fri 11 Dec \u00b7 2:11 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -1627,7 +1627,7 @@
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": null,
+   "price": 161.578,
    "change_pips": null,
    "atr_pips": 80.9,
    "entries": [],
@@ -4331,8 +4331,8 @@
     }
    ],
    "feed_error": false,
-   "live_spread_pips": null,
-   "history_note": "history to 2026-12-10 (300 days) \u00b7 added 2026-12-10"
+   "live_spread_pips": 9.0,
+   "history_note": "history to 2026-12-10 (300 days)"
   },
   "OIL": {
    "code": "OIL",
@@ -5838,7 +5838,7 @@
    "feed_error": false,
    "epic": "OIL_CRUDE",
    "live_spread": null,
-   "history_note": "history to 2026-12-10 (60 days) \u00b7 added 2026-12-10"
+   "history_note": "history to 2026-12-10 (60 days)"
   },
   "US500": {
    "code": "US500",
@@ -5870,10 +5870,25 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": null,
-   "change": null,
+   "price": 7032.0,
+   "change": -6.4,
    "entries": [],
-   "spark": [],
+   "spark": [
+    [
+     "2:05 am",
+     7033.5,
+     7038.4,
+     7038.4,
+     7033.5
+    ],
+    [
+     "2:10 am",
+     7032.0,
+     7033.9,
+     7033.9,
+     7032.0
+    ]
+   ],
    "journal": {
     "since": "26 Nov 2026",
     "weekdays": 12,
@@ -9076,7 +9091,7 @@
    "picks_stale": false,
    "epic": "US500",
    "close_at": "12:30 am",
-   "history_note": "history to 2026-12-10 (56 days) \u00b7 added 2026-12-10"
+   "history_note": "history to 2026-12-10 (56 days)"
   },
   "US100": {
    "code": "US100",
@@ -9108,10 +9123,25 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": null,
-   "change": null,
+   "price": 25898.8,
+   "change": -21.9,
    "entries": [],
-   "spark": [],
+   "spark": [
+    [
+     "2:05 am",
+     25908.4,
+     25920.7,
+     25921.7,
+     25908.2
+    ],
+    [
+     "2:10 am",
+     25898.8,
+     25908.5,
+     25908.5,
+     25898.4
+    ]
+   ],
    "journal": {
     "since": "19 Oct 2026",
     "weekdays": 40,
@@ -10718,7 +10748,7 @@
    "feed_error": false,
    "epic": "US100",
    "close_at": "12:50 am",
-   "history_note": "history to 2026-12-10 (396 days) \u00b7 added 2026-12-10",
+   "history_note": "history to 2026-12-10 (396 days)",
    "fomc": {
     "state": "closed",
     "decision_date": "2026-12-09",
@@ -10827,10 +10857,25 @@
    "regime": 0.488,
    "gap": null,
    "message": "Today is a SELL day (small traders crowded). Two trades open at 12:00 pm Dubai (10:00 broker): the main trade + a SECOND trade (same side, small target 0.2 x stop). Side set by the v1.09 AUD rule (Australian-dollar hedge funds made a big 1-week move; on calm days we follow them). CALM market: at 10:00 the side can switch if GBP runs away from EUR overnight, or by the v1.12 price vote; no target; stop moves to entry + 5 pips once +0.25 x stop in profit.",
-   "price": null,
-   "change": null,
+   "price": 1.29083,
+   "change": 0.00022,
    "entries": [],
-   "spark": [],
+   "spark": [
+    [
+     "2:05 am",
+     1.29079,
+     1.29061,
+     1.29146,
+     1.29061
+    ],
+    [
+     "2:10 am",
+     1.29083,
+     1.29089,
+     1.29096,
+     1.29063
+    ]
+   ],
    "journal": {
     "since": "04 Dec 2026",
     "weekdays": 6,
@@ -13206,10 +13251,25 @@
    },
    "state": "none",
    "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break).",
-   "price": null,
-   "change": null,
+   "price": 88.769,
+   "change": -0.03,
    "entries": [],
-   "spark": [],
+   "spark": [
+    [
+     "2:00 am",
+     88.8,
+     88.8,
+     88.8,
+     88.8
+    ],
+    [
+     "2:05 am",
+     88.77,
+     88.76,
+     88.77,
+     88.76
+    ]
+   ],
    "journal": {
     "since": "30 Nov 2026",
     "weekdays": 10,
