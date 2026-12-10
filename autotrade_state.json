@@ -8,8 +8,8 @@
   "start_equity": 1471.79,
   "stopped": false
  },
- "open_positions": 0,
- "open_risk_aed": 0,
+ "open_positions": 1,
+ "open_risk_aed": 15.8,
  "risk_usd": 13.614703880190607,
  "trades": {
   "GBPUSD|2026-12-07|12:00 pm|SELL|Layer 2 \u00b7 small traders crowded": {
@@ -677,6 +677,26 @@
    "market": "USDJPY",
    "state": "not entered",
    "why": "desk trade seen 27 min after entry, status open"
+  },
+  "USDJPY|2026-12-10|9:00 am|BUY|HAM (Heikin-Ashi, 2nd hour)": {
+   "desk_price": 161.085,
+   "market": "USDJPY",
+   "opened_at": "Thu 10 Dec 9:01 AM",
+   "overnight": false,
+   "part": {
+    "id": "00000000-79ef-3d07-0495-7fc60004511e",
+    "level": 161.045,
+    "open": true,
+    "size": 1100.0,
+    "tp": 161.375
+   },
+   "part_x": 1.0,
+   "px_adj": 0.0,
+   "risk_aed": 15.8,
+   "risk_usd": 4.54,
+   "side": "BUY",
+   "state": "open",
+   "stop": 160.455
   }
  },
  "untracked_seen": {}
