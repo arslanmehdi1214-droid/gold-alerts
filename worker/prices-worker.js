@@ -6,6 +6,11 @@
 // Secrets to add in Cloudflare (Settings > Variables and Secrets), same values as the GitHub secrets:
 //   CAPITAL_API_KEY, CAPITAL_IDENTIFIER, CAPITAL_API_PASSWORD
 // Plain variable:  CAPITAL_DEMO = 1  (1 = demo server, like the desk now; 0 = live server)
+//
+// 10 Dec WATCHDOG (outside GitHub's own schedule, which can be dropped for hours): every 5 minutes (cron in wrangler.toml) this Worker checks that the
+// gold-alerts auto-trader is alive and, if not, starts it again. Needs ONE more secret: GH_DISPATCH_TOKEN = a fine-grained GitHub token for the
+// gold-alerts repo only, with "Actions: Read and write" (added as the GitHub repo secret GH_DISPATCH_TOKEN; deploy-prices-worker copies it here).
+// GET /watchdog = read-only status (it never starts anything).
 
 const EPICS = ['GOLD', 'USDJPY', 'OIL_CRUDE', 'OIL_BRENT', 'US100', 'US500', 'GBPUSD'];
 const ALLOWED = ['https://arslanmehdi1214-droid.github.io', 'null']; // 'null' = opening the page from a file on your computer
@@ -158,12 +163,58 @@ function cors(req) {
            'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
 }
 
+
+// ---------- WATCHDOG: keeps the gold-alerts auto-trader chain alive ----------
+const GH_REPO = 'arslanmehdi1214-droid/gold-alerts', GH_WF = 'gold_alerts.yml';
+const STALE_MIN = 15;             // newest "alerts state" save older than this = the auto-trader is not really running
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+function gh(env, path, opt) {
+  return fetch('https://api.github.com/repos/' + GH_REPO + path, Object.assign({ headers: { Authorization: 'Bearer ' + env.GH_DISPATCH_TOKEN,
+    Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'desk-prices-watchdog' } }, opt || {}));
+}
+async function ghJson(env, path) { const r = await gh(env, path); if (!r.ok) throw new Error('GitHub ' + r.status + ' ' + path.split('?')[0]); return r.json(); }
+async function wdState(env) {
+  const wf = '/actions/workflows/' + GH_WF + '/runs?per_page=10&status=';
+  const [a, b, c] = await Promise.all([ghJson(env, wf + 'in_progress'), ghJson(env, wf + 'queued'), ghJson(env, '/commits?path=docs/demo.json&per_page=1')]);
+  const run = (a.workflow_runs || []), queued = (b.workflow_runs || []);
+  const lastSave = c && c[0] && c[0].commit ? (c[0].commit.committer || c[0].commit.author).date : null;
+  const ageMin = lastSave ? (Date.now() - Date.parse(lastSave)) / 60000 : null;
+  return { running: run.map(x => ({ id: x.id, started: x.run_started_at, event: x.event })), queued: queued.length, lastSave, ageMin: ageMin === null ? null : Math.round(ageMin * 10) / 10 };
+}
+async function watchdog(env, act) {
+  const out = { at: new Date().toISOString(), act: !!act };
+  if (!env.GH_DISPATCH_TOKEN) { out.status = 'NO_TOKEN'; return out; }
+  const day = new Date().getUTCDay();                    // same window as the backup cron: Sunday-Friday UTC
+  out.inWindow = day >= 0 && day <= 5;
+  let s = await wdState(env); Object.assign(out, s);
+  const alive = (st) => st.queued > 0 || st.running.some(r => Date.now() - Date.parse(r.started) < 10 * 60000) || (st.running.length > 0 && st.ageMin !== null && st.ageMin <= STALE_MIN);   // a run younger than 10 min has not saved yet
+  if (alive(s)) { out.status = 'OK'; return out; }
+  out.status = s.running.length ? 'STALE_RUN' : 'NOT_RUNNING';
+  if (!act || !out.inWindow) return out;
+  await sleep(45000);                                    // re-check once: a hand-over between two jobs must not trigger a duplicate
+  s = await wdState(env); out.recheck = s;
+  if (alive(s)) { out.status = 'OK_ON_RECHECK'; return out; }
+  if (s.running.length) {                                // a frozen run still holds the lock: cancel it (only runs older than 20 minutes), then start a fresh one
+    out.cancelled = [];
+    for (const r of s.running) if (Date.now() - Date.parse(r.started) > 20 * 60000) { const c = await gh(env, '/actions/runs/' + r.id + '/cancel', { method: 'POST' }); out.cancelled.push(r.id + ':' + c.status); }
+    await sleep(15000);
+  }
+  const d = await gh(env, '/actions/workflows/' + GH_WF + '/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { test: 'no' } }) });
+  out.dispatch = d.status;                               // 204 = started
+  out.status = d.status === 204 ? 'RESTARTED' : 'RESTART_FAILED';
+  return out;
+}
+
 export default {
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(watchdog(env, true).then(o => { if (o.status !== 'OK') console.log('watchdog', JSON.stringify(o)); }).catch(e => console.log('watchdog error', String(e.message || e))));
+  },
   async fetch(req, env, ctx) {
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors(req) });
     if (new URL(req.url).pathname === '/calendar') return calendar(req);
     if (new URL(req.url).pathname === '/news') return newsRoute(req);
     if (new URL(req.url).pathname === '/demo') return demoRoute(req, env);
+    if (new URL(req.url).pathname === '/watchdog') { try { return new Response(JSON.stringify(await watchdog(env, false)), { headers: cors(req) }); } catch (e) { return new Response(JSON.stringify({ status: 'ERROR', error: String(e.message || e) }), { status: 502, headers: cors(req) }); } }
     if (last && Date.now() - last.at < CACHE_SECONDS * 1000) return new Response(last.body, { headers: cors(req) });
     try {
       const body = JSON.stringify({ at: new Date().toISOString(), source: 'Capital.com', prices: await markets(env) });
