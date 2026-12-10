@@ -57,8 +57,10 @@ def build(api, now=None):
                 errors=errors, snapshot=True)
 
 HIST = os.path.join(A.HERE, 'docs', 'demo_hist.json')
-HIST_KEEP_DAYS = 120          # closed deals older than this are dropped from the saved history
-HIST_BACKFILL_DAYS = 30       # one-time look-back (done a few days per pass, read-only)
+HIST_KEEP_DAYS = 400          # closed deals older than this are dropped from the saved history (10 Dec: was 120)
+HIST_BACKFILL_DAYS = 90       # look-back (done a few days per pass, read-only); 10 Dec: was 30 - the account's first trades are from 22 Oct
+HIST_SYNC_VER = 2             # 10 Dec: bump = re-run the whole look-back once (dedupes, so nothing is doubled) to fill any hole
+HEAL_DAYS = 3                 # 10 Dec: every 15th minute re-read the last 3 broker days so a stopped auto-trader can never leave a hole again
 
 def _hist_load():
     try:
@@ -77,6 +79,8 @@ def update_hist(api, body, now=None):
     HIST_BACKFILL_DAYS days done a few days per pass. Read-only on the demo server; any failure only goes into 'errors'."""
     now = now or dt.datetime.now(dt.timezone.utc)
     h = _hist_load(); tx = h['tx']; seen = {(r.get('ref'), r.get('t'), r.get('amount')) for r in tx}; added = 0
+    if h.get('sync_ver') != HIST_SYNC_VER: h['bf_done'] = False; h['bf_from'] = None; h['bf_fail'] = 0; h['sync_ver'] = HIST_SYNC_VER; added += 1      # forces one write
+    bf0, done0 = h.get('bf_from'), bool(h.get('bf_done'))
     for x in body.get('closed_today') or []:
         r = _tx_row(x); k = (r['ref'], r['t'], r['amount'])
         if k not in seen and r['t'] and r['amount'] is not None: tx.append(r); seen.add(k); added += 1
@@ -96,11 +100,23 @@ def update_hist(api, body, now=None):
                 end = beg; h['bf_from'] = iso(end); h['bf_fail'] = 0
             except Exception as e:
                 h['bf_fail'] = h.get('bf_fail', 0) + 1; errs.append('backfill %s: %s' % (iso(beg)[:10], str(e)[:100])); break
+    if now.minute % 15 == 0 and h.get('bf_done'):                              # HEAL: re-read the last HEAL_DAYS broker days (one window per day)
+        iso = lambda d: d.strftime('%Y-%m-%dT%H:%M:%S'); end = broker_day_start_utc(now) + dt.timedelta(days=1)
+        for _ in range(HEAL_DAYS + 1):
+            beg = end - dt.timedelta(days=1)
+            try:
+                t = _get(api, '/api/v1/history/transactions?type=TRADE&from=%s&to=%s' % (iso(beg), iso(min(end, now) - dt.timedelta(seconds=1))))
+                for x in t.get('transactions', []):
+                    r = _tx_row(x); k = (r['ref'], r['t'], r['amount'])
+                    if k not in seen and r['t'] and r['amount'] is not None: tx.append(r); seen.add(k); added += 1
+            except Exception as e:
+                errs.append('heal %s: %s' % (iso(beg)[:10], str(e)[:100])); break
+            end = beg
     cut = (now - dt.timedelta(days=HIST_KEEP_DAYS)).strftime('%Y-%m-%dT%H:%M:%S')
     tx = [r for r in tx if str(r.get('t') or '') >= cut]; tx.sort(key=lambda r: str(r.get('t') or ''))
     out = dict(at=now.strftime('%Y-%m-%dT%H:%M:%S.000Z'), currency=(body.get('account') or {}).get('currency'), tx=tx,
-               bf_from=h.get('bf_from'), bf_done=bool(h.get('bf_done')), bf_fail=h.get('bf_fail', 0), errors=errs[-3:])
-    if added or errs or not os.path.exists(HIST):
+               bf_from=h.get('bf_from'), bf_done=bool(h.get('bf_done')), bf_fail=h.get('bf_fail', 0), sync_ver=h.get('sync_ver'), errors=errs[-3:])
+    if added or errs or not os.path.exists(HIST) or h.get('bf_from') != bf0 or bool(h.get('bf_done')) != done0:
         tmp = HIST + '.tmp'
         with open(tmp, 'w') as f: json.dump(out, f, separators=(',', ':'))
         os.replace(tmp, HIST)
