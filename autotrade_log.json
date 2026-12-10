@@ -1,12 +1,5 @@
 [
  {
-  "action": "close part",
-  "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (left over from an earlier day) {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 21:00, 23:00",
-  "market": "US100",
-  "ok": false,
-  "t": "Fri 27 Nov 2:26 AM"
- },
- {
   "action": "close rest",
   "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (left over from an earlier day) {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 21:00, 23:00",
   "market": "US100",
@@ -2798,5 +2791,12 @@
   "market": "ALL",
   "ok": false,
   "t": "Thu 10 Dec 12:55 PM"
+ },
+ {
+  "action": "OPEN SELL rest",
+  "detail": "GOLD|2026-12-10|2:54 pm|SELL|FILL range fade size 0.35 at 3779.04 stop 3833.16 | trade risk 73.93 AED",
+  "market": "GOLD",
+  "ok": true,
+  "t": "Thu 10 Dec 2:55 PM"
  }
 ]
