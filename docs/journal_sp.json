@@ -3156,7 +3156,17 @@
    "picks_seen": {
     "2026-12-09 12:13:00|1": "2026-12-09 12:14:09.667794"
    },
-   "legs_frozen": [],
+   "legs_frozen": [
+    {
+     "t": "2026-12-09 16:40:00",
+     "dir": 1,
+     "src": 1,
+     "name": "S&P 9:40 am New York opening move",
+     "leg": 1,
+     "entry": 7260.0,
+     "sd": 115.3339285714286
+    }
+   ],
    "stress": false,
    "v3": false,
    "v3_detail": {
@@ -3251,6 +3261,144 @@
    "date": "2026-12-09",
    "rules": "v1.27",
    "label": "Wed 09 Dec",
+   "side": "BUY",
+   "trades": [
+    {
+     "time": "6:40 pm",
+     "side": "BUY",
+     "name": "S&P 9:40 am New York opening move",
+     "src": "S&P",
+     "leg": 1,
+     "night": false,
+     "price": 7260.0,
+     "entry": 7260.0,
+     "stop": 7144.7,
+     "stop0": 7144.7,
+     "stop_pts": 115.3,
+     "half_px": null,
+     "half": false,
+     "size": "full",
+     "status": "eod",
+     "exit": 7174.2,
+     "exit_time": "12:30 am",
+     "res": -86.6,
+     "res_sized": -86.6,
+     "r": -0.751,
+     "r_sized": -0.751,
+     "live": null,
+     "spread": 0.8
+    }
+   ],
+   "final": true,
+   "finished_late": true
+  },
+  {
+   "picks_seen": {},
+   "legs_frozen": [],
+   "stress": false,
+   "v3": false,
+   "v3_detail": {
+    "date": "2026-12-08",
+    "gc_pct": 0.1865079365079365,
+    "cl_pct": 0.23809523809523808,
+    "combo_min": 0.1865079365079365
+   },
+   "v4": false,
+   "v4_detail": {
+    "date": "2026-12-09",
+    "lh_pct": 0.9722222222222222,
+    "lhvol_z": 1.2301872843246004
+   },
+   "v5": false,
+   "v5_detail": {
+    "date": "2026-12-09",
+    "dxy_chg5_pct": 0.3412698412698413,
+    "rs_chg10_pct": 0.6468253968253969,
+    "rs_chg20_pct": 0.7222222222222222
+   },
+   "v6": false,
+   "v7": false,
+   "v7_detail": {
+    "date": "2026-12-09",
+    "mt_lvl_pct": 0.7142857142857143,
+    "cm_chg10_pct": 0.9722222222222222
+   },
+   "v8": false,
+   "v8_detail": {
+    "date": "2026-12-09",
+    "cq_chg10_pct": 0.4444444444444444,
+    "in_chg10_pct": 0.8809523809523809
+   },
+   "v9": false,
+   "v9_detail": {
+    "date": "2026-12-09",
+    "du_chg10_pct": 0.5396825396825397,
+    "tk_chg10_pct": 0.6706349206349206
+   },
+   "v10": false,
+   "v10_detail": {
+    "date": "2026-12-09",
+    "bk_chg10_pct": 0.6825396825396826,
+    "es_cot_pct": 0.9423076923076923
+   },
+   "v12": false,
+   "v13": false,
+   "v13_detail": {
+    "date": "2026-12-09",
+    "msciem_cot_pct": 0.057692307692307696,
+    "cm_chg10_pct": 0.9722222222222222
+   },
+   "v14": false,
+   "v14_detail": {
+    "date": "2026-12-09",
+    "brlfx_cot_chg4_pct": 0.4423076923076923,
+    "ust2y_cot_chg4_pct": 0.75
+   },
+   "v16": false,
+   "v16_detail": {
+    "date": "2026-12-09",
+    "ust5y_cot_chg4_pct": 0.4423076923076923,
+    "cq_chg10_pct": 0.4444444444444444
+   },
+   "v18": false,
+   "v18_detail": {
+    "date": "2026-12-09",
+    "mbtc_cot_chg4_pct": 0.6538461538461539,
+    "ng_lvl_pct": 0.7579365079365079
+   },
+   "v19": false,
+   "v19_detail": {
+    "date": "2026-12-09",
+    "ultbond_cot_pct": 0.4230769230769231,
+    "msciem_cot_pct": 0.057692307692307696
+   },
+   "v20": false,
+   "v20_detail": {
+    "date": "2026-12-09",
+    "es_am_chg4_pct": 0.3269230769230769,
+    "cp_chg10_pct": 0.3611111111111111
+   },
+   "v21": false,
+   "v21_detail": {
+    "date": "2026-12-09",
+    "vixf_oth_chg4_pct": 0.15384615384615385,
+    "chffx_cot_chg4_pct": 0.9038461538461539
+   },
+   "v22": false,
+   "v22_detail": {
+    "date": "2026-12-09",
+    "ust2y_nr_chg4_pct": 0.6153846153846154,
+    "msciem_cot_chg4_pct": 0.09615384615384616
+   },
+   "v23": false,
+   "v23_detail": {
+    "date": "2026-12-09",
+    "uti2_nr_chg4_pct": 0.019230769230769232,
+    "tr_chg10_pct": 0.6111111111111112
+   },
+   "date": "2026-12-10",
+   "rules": "v1.27",
+   "label": "Thu 10 Dec",
    "side": null,
    "trades": [],
    "final": false
@@ -3258,16 +3406,16 @@
  ],
  "summary": {
   "since": "26 Nov 2026",
-  "weekdays": 10,
-  "trades": 7,
-  "days": 70.0,
-  "perday": 0.7,
-  "closed": 7,
-  "win": 42.9,
-  "pf": 0.43,
-  "net": -96.1,
+  "weekdays": 11,
+  "trades": 8,
+  "days": 72.7,
+  "perday": 0.73,
+  "closed": 8,
+  "win": 37.5,
+  "pf": 0.28,
+  "net": -182.7,
   "rules": "v1.27",
   "direction": null,
-  "green": 30.0
+  "green": 27.3
  }
 }
