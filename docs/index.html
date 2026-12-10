@@ -2,7 +2,7 @@
 <html lang="en" data-theme="graphite">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="v77">
+<meta name="build" content="v78">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trading Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -873,7 +873,7 @@ html .panel.flat::before{display:none!important}
 
   <section class="pane" id="pane-ac">
     <div class="panel rise">
-      <div class="ph"><h2>Today's activity</h2><span>Dubai time</span></div>
+      <div class="ph"><h2>Today's activity</h2><span>Pakistan time</span></div>
       <div id="feedday"></div><div class="feedbox" id="feed"></div>
     </div>
   </section>
@@ -890,7 +890,7 @@ const root=document.documentElement;
 const PALS=[['graphite','Graphite','#c9cfdc'],['night','Night Navy','#d4af5f'],['blackgold','Black & Gold','#cfa84a'],['emerald','Emerald Club','#2be3a0'],['ivory','Ivory','#98720f'],['porcelain','Porcelain','#3552d6']];
 const FONTS=[['plex','IBM Plex',"'IBM Plex Sans'","'IBM Plex Mono'","'IBM Plex Sans'"],['inter','Inter (clean)',"'Inter'","'Inter'","'Inter'"],['manrope','Manrope',"'Manrope'","'Manrope'","'Manrope'"],['sora','Sora',"'Sora'","'Sora'","'Sora'"],['jakarta','Jakarta',"'Plus Jakarta Sans'","'Plus Jakarta Sans'","'Plus Jakarta Sans'"]];
 const CKS=[['analog','Classic dial'],['digital','Big digital'],['ring','Day ring'],['daybar','24-hour bar'],['compact','Compact']];
-const Z={dxb:{c:'Dubai',tz:'Asia/Dubai',home:1},khi:{c:'Pakistan',tz:'Asia/Karachi'},lon:{c:'London',tz:'Europe/London',s:[8,17]},nyc:{c:'New York',tz:'America/New_York',s:[8,17]},tyo:{c:'Tokyo',tz:'Asia/Tokyo',s:[9,18]},syd:{c:'Sydney',tz:'Australia/Sydney',s:[7,16]},fra:{c:'Frankfurt',tz:'Europe/Berlin',s:[8,17]},chi:{c:'Chicago',tz:'America/Chicago',s:[8,17]},lax:{c:'Los Angeles',tz:'America/Los_Angeles',s:[8,17]},bom:{c:'Mumbai',tz:'Asia/Kolkata',s:[9,17]},sin:{c:'Singapore',tz:'Asia/Singapore',s:[9,18]},hkg:{c:'Hong Kong',tz:'Asia/Hong_Kong',s:[9,18]}};
+const Z={dxb:{c:'Dubai',tz:'Asia/Dubai'},khi:{c:'Pakistan',tz:'Asia/Karachi',home:1},lon:{c:'London',tz:'Europe/London',s:[8,17]},nyc:{c:'New York',tz:'America/New_York',s:[8,17]},tyo:{c:'Tokyo',tz:'Asia/Tokyo',s:[9,18]},syd:{c:'Sydney',tz:'Australia/Sydney',s:[7,16]},fra:{c:'Frankfurt',tz:'Europe/Berlin',s:[8,17]},chi:{c:'Chicago',tz:'America/Chicago',s:[8,17]},lax:{c:'Los Angeles',tz:'America/Los_Angeles',s:[8,17]},bom:{c:'Mumbai',tz:'Asia/Kolkata',s:[9,17]},sin:{c:'Singapore',tz:'Asia/Singapore',s:[9,18]},hkg:{c:'Hong Kong',tz:'Asia/Hong_Kong',s:[9,18]}};
 const ZSETS=[['desk','Desk · 6',['dxb','khi','lon','nyc','tyo','syd']],['sess','Sessions · 4',['syd','tyo','lon','nyc']],['short','Short · 4',['dxb','khi','lon','nyc']],['asia','Gulf & Asia · 6',['dxb','khi','bom','sin','hkg','tyo']],['west','West · 6',['dxb','lon','fra','nyc','chi','lax']]];
 const ACTS=[['list','Hour list'],['bars','Hour bars'],['timeline','Hour timeline'],['cards','Hour cards'],['chart','Chart + list']];
 const PSS=[['terminal','Terminal'],['soft','Soft'],['glass','Glass'],['outline','Outline'],['sharp','Sharp gold']];
@@ -928,7 +928,7 @@ function dial(i){let t='';for(let k=0;k<12;k++){const a=k*30*Math.PI/180,r1=k%3=
 function buildClocks(){
   const c=document.getElementById('clocks');c.className='panel clocks ck-'+CFG.ck;c.style.setProperty('--cols',ZONES.length);
   c.innerHTML=ZONES.map((z,i)=>{
-    const h=z.home?' home':'',head=`<div class="city">${z.c}${z.home?' · desk':''}</div>`,st=`<div class="s" id="s${i}"><i></i><span></span></div>`;
+    const h=z.home?' home':'',head=`<div class="city">${z.c}${z.home?' · you':''}</div>`,st=`<div class="s" id="s${i}"><i></i><span></span></div>`;
     if(CFG.ck==='digital')return `<div class="clk${h}" id="z${i}"><div class="ct">${head}<div class="t big num" id="t${i}"></div>${st}</div></div>`;
     if(CFG.ck==='daybar'){const se=z.s?`<div class="sess" style="left:${z.s[0]/24*100}%;width:${(z.s[1]-z.s[0])/24*100}%"></div>`:'';return `<div class="clk${h}" id="z${i}"><div class="ct">${head}<div class="t num" id="t${i}"></div><div class="dbar">${se}<div class="now" id="now${i}"></div></div><div class="dlab"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span></div>${st}</div></div>`}
     if(CFG.ck==='ring')return `<div class="clk${h}" id="z${i}"><svg viewBox="0 0 64 64"><circle class="rbg" cx="32" cy="32" r="28"/>${z.s?`<circle class="rss" cx="32" cy="32" r="28" stroke-dasharray="${((z.s[1]-z.s[0])/24*175.9).toFixed(1)} 200" stroke-dashoffset="${(-z.s[0]/24*175.9).toFixed(1)}"/>`:''}<circle class="rfg" id="rg${i}" cx="32" cy="32" r="28" stroke-dasharray="0 200"/><circle class="rdot" id="rd${i}" cx="32" cy="4" r="4.2"/><text class="rtx" id="rh${i}" x="32" y="37"></text></svg><div class="ct">${head}<div class="t num" id="t${i}"></div>${st}</div></div>`;
@@ -941,7 +941,8 @@ function sessInfo(z,p){const now=p.h*60+p.m,o=z.s[0]*60,c=z.s[1]*60,wi=WDN.index
   if(wk&&now>=o&&now<c)return {open:1,m:c-now};
   for(let d=(wk&&now<o)?0:1;d<9;d++){if((wi+d)%7<5)return {open:0,m:d*1440+o-now}}
   return {open:0,m:0}}
-const atD=m=>new Date(Math.round((Date.now()+m*60000)/60000)*60000).toLocaleTimeString('en-US',{timeZone:'Asia/Dubai',hour:'numeric',minute:'2-digit'}).toLowerCase();
+const updPk=u=>{const t=String(u).split('·').pop().trim(),m=t.match(/^(\d{1,2}):(\d{2})\s*(am|pm)$/i);if(!m)return t;let h=(+m[1])%12+(/pm/i.test(m[3])?12:0);h=(h+1)%24;return (h%12||12)+':'+m[2]+' '+(h>=12?'pm':'am')};
+const atD=m=>new Date(Math.round((Date.now()+m*60000)/60000)*60000).toLocaleTimeString('en-US',{timeZone:'Asia/Karachi',hour:'numeric',minute:'2-digit'}).toLowerCase();
 /* v55: real countdown with seconds, ticking every second */
 function fmtCD(sec){sec=Math.max(0,Math.round(sec));const d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600),m=Math.floor(sec%3600/60),s=sec%60,p2=n=>String(n).padStart(2,'0');return d?d+'d '+h+'h '+p2(m)+'m':h?h+'h '+p2(m)+'m '+p2(s)+'s':m?m+'m '+p2(s)+'s':s+'s'}
 function tickClocks(){
@@ -954,7 +955,7 @@ function tickClocks(){
     if(g('now'))g('now').style.left=day*100+'%';
     const te=g('t');if(te)te.innerHTML=`${p.h%12||12}:${String(p.m).padStart(2,'0')}${CFG.ck==='digital'?`<span class="ss">:${String(p.s).padStart(2,'0')}</span>`:''}<small>${p.h<12?'am':'pm'}</small>`;
     const el=g('z'),st=document.querySelector('#s'+i+' span');if(!el||!st)return;
-    if(z.s){const r=sessInfo(z,p);el.classList.toggle('open',!!r.open);const cs=r.m*60-p.s;st.textContent=r.open?'Open · '+fmtCD(cs)+' left · closes '+atD(cs/60):'Closed · opens '+atD(cs/60)+' · in '+fmtCD(cs)}else st.textContent=(z.home?'Your desk · ':'')+p.wd;
+    if(z.s){const r=sessInfo(z,p);el.classList.toggle('open',!!r.open);const cs=r.m*60-p.s;st.textContent=r.open?'Open · '+fmtCD(cs)+' left · closes '+atD(cs/60):'Closed · opens '+atD(cs/60)+' · in '+fmtCD(cs)}else st.textContent=(z.home?'Your time · ':'')+p.wd;
   });
   requestAnimationFrame(tickClocks);
 }
@@ -967,7 +968,7 @@ function spark(vals,up,W=120,H=34){
   return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><path class="draw" pathLength="400" d="${L}" fill="none" stroke="${col}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${e[0]}" cy="${e[1]}" r="2.6" fill="${col}"/></svg>`}
 const NAME={GOLD:'Gold',USDJPY:'USD/JPY',OIL_CRUDE:'Oil (WTI)',OIL:'Oil (WTI)',OIL_BRENT:'Brent',BRENT:'Brent',GBPUSD:'GBP/USD',US100:'Nasdaq',US500:'S&P 500'};
 const nm=e=>NAME[e]||e;
-const dub=iso=>new Date(iso.endsWith('Z')?iso:iso+'Z').toLocaleTimeString('en-US',{timeZone:'Asia/Dubai',hour:'numeric',minute:'2-digit'}).toLowerCase();
+const dub=iso=>new Date(iso.endsWith('Z')?iso:iso+'Z').toLocaleTimeString('en-US',{timeZone:'Asia/Karachi',hour:'numeric',minute:'2-digit'}).toLowerCase();
 function renderLast(pos,cl){
   pos=pos||(window.__S&&window.__S.positions)||[];cl=cl||(window.__S&&window.__S.closed)||[];
   const tm=document.getElementById('ltTime');if(!tm)return;
@@ -1022,7 +1023,7 @@ function render(S,q){window.__S=S;
    const d=pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('');
    document.getElementById('dcv').innerHTML=`<div class="dc"><span>How today built up</span><span>closed trades, then open P&amp;L</span></div><svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" preserveAspectRatio="none"><defs><linearGradient id="dcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--buy)" stop-opacity=".3"/><stop offset="1" stop-color="var(--buy)" stop-opacity="0"/></linearGradient></defs><line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--dim)" stroke-dasharray="3 5" opacity=".6"/><path d="${d}L${W} ${H}L0 ${H}Z" fill="url(#dcg)"/><path class="draw" pathLength="400" d="${d}" fill="none" stroke="var(--buy)" stroke-width="2.2" vector-effect="non-scaling-stroke"/></svg>`}
   renderLast(pos,cl);
-  document.getElementById('upd').textContent='Updated '+S.updated.split('·').pop().trim();
+  document.getElementById('upd').textContent='Updated '+updPk(S.updated);
   document.getElementById('mcount').textContent=S.markets.filter(m=>m.state!=='waiting').length+' trading · '+S.markets.filter(m=>m.state==='waiting').length+' waiting';
   rMarkets(S,pos,cl);rTrades(pos);rFeed(pos,cl);
 }
@@ -1180,7 +1181,7 @@ function closedEntries(pos,cl,ds0){const Z=t=>Date.parse(/Z$/.test(t)?t:t+'Z'),o
   {const Zt=t=>Date.parse(/Z$/.test(t)?t:t+'Z'),M=[];ev.filter(e=>e.sz!=null).sort((x,y)=>Zt(x.t)-Zt(y.t)).forEach(e=>{const g=M.find(o=>o.mk===e.mk&&o.side===e.side&&Math.abs(Zt(o.t)-Zt(e.t))<=180000);if(g){g.szs.push(e.sz);g.sub=g.szs.length+' positions · size '+g.szs.join(' + ')+' at '+g.pxs;g.gone=(g.gone||[]).concat(e)}else M.push(Object.assign(e,{szs:[e.sz]}))});
     for(let i=ev.length-1;i>=0;i--){const e=ev[i];if(e.sz!=null&&!M.includes(e))ev.splice(i,1)}}
   ev.sort((a,b)=>new Date(b.t+'Z')-new Date(a.t+'Z'));
-  const hk=e=>{const d=new Date(e.t.endsWith('Z')?e.t:e.t+'Z');return {h:+d.toLocaleTimeString('en-GB',{timeZone:'Asia/Dubai',hour:'2-digit',hour12:false})%24,lab:d.toLocaleTimeString('en-US',{timeZone:'Asia/Dubai',hour:'numeric'}).toLowerCase().replace(' ','')}};
+  const hk=e=>{const d=new Date(e.t.endsWith('Z')?e.t:e.t+'Z');return {h:+d.toLocaleTimeString('en-GB',{timeZone:'Asia/Karachi',hour:'2-digit',hour12:false})%24,lab:d.toLocaleTimeString('en-US',{timeZone:'Asia/Karachi',hour:'numeric'}).toLowerCase().replace(' ','')}};
   const G=[];ev.forEach(e=>{const k=hk(e);let g=G.find(x=>x.h===k.h);if(!g)G.push(g={h:k.h,lab:k.lab,ev:[]});g.ev.push(e)});
   G.forEach(g=>{g.net=g.ev.reduce((s,e)=>s+(e.amt||0),0);g.n=g.ev.length;g.opens=g.ev.filter(e=>e.amt==null).length});
   const am=e=>e.amt!=null?`<span class="am num ${e.amt>=0?'pos':'neg'}">${e.amt>=0?'+':''}${fmt(e.amt)}</span>`:'<span></span>';
@@ -1275,7 +1276,7 @@ async function live(){
       return mkLive({code:c,name:m.name,sym:m.symbol,state:m.state,price:m.price,change:m.change,spark:cl,ver:m.version,msg:m.message},L)});
     SNAP.account=w.account;SNAP.positions=w.positions;SNAP.closed=w.closed_today;SNAP.updated=d.updated;if(w.day_start_utc)SNAP.day_start=w.day_start_utc;render(SNAP,true);try{renderAn()}catch(e){}deskSound(d);
     SNAP.markets.forEach(m=>{const el=document.getElementById('p_'+m.code);if(!el)return;const old=prev[m.code];if(old!=null&&old!==m.price){el.textContent=fmt(m.price,dp(m.code));el.classList.remove('flash-up','flash-dn');void el.offsetWidth;el.classList.add(m.price>old?'flash-up':'flash-dn')}prev[m.code]=m.price});
-    document.getElementById('upd').textContent='Updated '+d.updated.split('·').pop().trim()+(DEMO_SRC==='saved'?' · trades from saved copy':'');document.body.classList.remove('loading');
+    document.getElementById('upd').textContent='Updated '+updPk(d.updated)+(DEMO_SRC==='saved'?' · trades from saved copy':'');document.body.classList.remove('loading');
   }catch(e){document.getElementById('upd').textContent='Offline · saved copy from '+(SNAP.updated||'an earlier day')+' · not live';document.body.classList.remove('loading')}
 }
 SNAP.markets.forEach(m=>prev[m.code]=m.price);
@@ -1319,7 +1320,7 @@ const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','De
 const sgn=v=>v>0?'+':v<0?'−':'';
 const aed=v=>`${sgn(v)}${fmt(Math.abs(v))}`;
 const dlab=k=>{const d=new Date(k+'T00:00:00Z');return d.getUTCDate()+' '+MON[d.getUTCMonth()]};
-const tdub=d=>d.toLocaleTimeString('en-US',{timeZone:'Asia/Dubai',hour:'numeric',minute:'2-digit'}).toLowerCase();
+const tdub=d=>d.toLocaleTimeString('en-US',{timeZone:'Asia/Karachi',hour:'numeric',minute:'2-digit'}).toLowerCase();
 let ACTD={deals:{}};const dec=v=>(String(v).split('.')[1]||'').length,fp=v=>v==null?'none':(+v).toFixed(dec(v));
 async function loadActs(){try{const j=await fetch('https://arslanmehdi1214-droid.github.io/gold-alerts/demo_acts.json?b='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(j&&j.deals){ACTD=j;if(typeof renderAn==='function'&&document.getElementById('an'))renderAn()}}catch(e){}}
 function dxPair(rows){const D=ACTD.deals||{},cl=[];let n=0;for(const id in D){const d=D[id];for(const c of d.closes||[]){if(c.level==null)continue;cl.push({d,c,i:n++,ct:new Date(/Z$/.test(c.t)?c.t:c.t+'Z').getTime(),sz:+c.size||0,ep:String(d.epic).toUpperCase()})}}
@@ -1445,7 +1446,7 @@ function renderSc(){
   const when=`<div class="sc-box sc-sec" style="--d:.3s"><div class="sec">When money is made <span>${SC.wm==='ALL'?'all markets':SC.wm}</span></div>
     <div class="chs"><button data-wm="ALL" class="${SC.wm==='ALL'?'on':''}">All</button>${act.map(m=>`<button data-wm="${m.k}" class="${SC.wm===m.k?'on':''}">${m.k}</button>`).join('')}</div>
     <div class="sc-st"><b>By weekday</b> · ${best(wv,wnn,'day')||'not enough deals yet'}</div>${bars(wv,wnn,dlist.map(d=>DN[d]),dlist.map(d=>DN[d]))}
-    <div class="sc-st" style="margin-top:12px"><b>By hour the deal closed (Dubai time)</b> · ${best(hours,hn,'hour')||'not enough deals yet'}</div>${bars(hours,hn,hours.map((_,h)=>h12(h)),hours.map((_,h)=>h%6===0?h12(h):''))}
+    <div class="sc-st" style="margin-top:12px"><b>By hour the deal closed (Pakistan time)</b> · ${best(hours,hn,'hour')||'not enough deals yet'}</div>${bars(hours,hn,hours.map((_,h)=>h12(h)),hours.map((_,h)=>h%6===0?h12(h):''))}
     <div class="sc-st" style="margin-top:8px">Needs 3+ deals in a slot to call best or worst.</div></div>`;
   const card=(m,i)=>{const d=(.15+i*.09).toFixed(2)+'s';
     if(!m.a.n)return `<div class="sc-card off" style="--d:${d}"><div class="sc-th"><b>${m.k}</b><span class="st">No deals yet</span></div><div class="sc-q">No closed deals on the demo account yet.</div></div>`;
@@ -1540,7 +1541,7 @@ setTimeout(loadCJ,1200);setInterval(loadCJ,1800000);
 function renderAn(){
   try{renderSc()}catch(e){}
   anCtl();const box=document.getElementById('an'),R=anFilter();
-  const src=`<div class="note">Source: real Capital.com demo account deals, in AED (${DH.tx.length} deals saved since ${DH.tx.length?dlab(new Date(new Date(DH.tx[0].t+'Z').getTime()+4*36e5).toISOString().slice(0,10)):'—'}). A trade closed in two parts counts as two deals, like Capital.com's own list. Trading day starts 2:00 am Dubai time. Times are Dubai time.</div>`;
+  const src=`<div class="note">Source: real Capital.com demo account deals, in AED (${DH.tx.length} deals saved since ${DH.tx.length?dlab(new Date(new Date(DH.tx[0].t+'Z').getTime()+4*36e5).toISOString().slice(0,10)):'—'}). A trade closed in two parts counts as two deals, like Capital.com's own list. Trading day starts 3:00 am Pakistan time. Times are Pakistan time.</div>`;
   if(!R.length){box.innerHTML='<div class="empty">No closed deals'+(AN.m!=='ALL'?' for '+AN.m:'')+' in this period.'+(AN.m!=='ALL'?' <a href="#" id="anall" style="color:var(--buy)">Show all markets</a>':'')+'</div>'+src;const al=document.getElementById('anall');if(al)al.onclick=e=>{e.preventDefault();AN.m='ALL';SC.sel='__ALL';renderAn();renderSc()};return}
   if(AN.tab==='tx'){
     let bal=0;const rows=R.map(r=>({...r,bal:(bal+=r.aed)})).reverse(),show=AN.all?rows:rows.slice(0,40);let last='';
