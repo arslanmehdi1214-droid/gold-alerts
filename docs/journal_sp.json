@@ -3481,7 +3481,17 @@
     "2026-12-11 12:21:00|-1": "2026-12-11 12:22:09.706991",
     "2026-12-11 19:04:00|1": "2026-12-11 19:05:15.174224"
    },
-   "legs_frozen": [],
+   "legs_frozen": [
+    {
+     "t": "2026-12-11 19:05:00",
+     "dir": 1,
+     "src": 0,
+     "name": "Nasdaq signal copied",
+     "leg": 1,
+     "entry": 7107.0,
+     "sd": 106.55357142857147
+    }
+   ],
    "stress": false,
    "stress_note": "high-fear night, but the check ran after 6:06 pm New York - no night trade",
    "v3": false,
@@ -3521,17 +3531,43 @@
    "date": "2026-12-11",
    "rules": "v1.27",
    "label": "Fri 11 Dec",
-   "side": null,
-   "trades": [],
+   "side": "BUY",
+   "trades": [
+    {
+     "time": "9:05 pm",
+     "side": "BUY",
+     "name": "Nasdaq signal copied",
+     "src": "Nasdaq",
+     "leg": 1,
+     "night": false,
+     "price": 7107.0,
+     "entry": 7107.0,
+     "stop": 7000.4,
+     "stop0": 7000.4,
+     "stop_pts": 106.6,
+     "half_px": null,
+     "half": false,
+     "size": "full",
+     "status": "open",
+     "exit": null,
+     "exit_time": null,
+     "res": null,
+     "res_sized": null,
+     "r": null,
+     "r_sized": null,
+     "live": -6.4,
+     "spread": 0.8
+    }
+   ],
    "final": false
   }
  ],
  "summary": {
   "since": "26 Nov 2026",
   "weekdays": 12,
-  "trades": 10,
-  "days": 75.0,
-  "perday": 0.83,
+  "trades": 11,
+  "days": 83.3,
+  "perday": 0.92,
   "closed": 10,
   "win": 30.0,
   "pf": 0.15,

@@ -1,5 +1,5 @@
 {
- "updated": "Fri 11 Dec \u00b7 9:05 pm",
+ "updated": "Fri 11 Dec \u00b7 9:06 pm",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -20,9 +20,9 @@
    "feed_error": false,
    "state": "buy",
    "message": "BUY day \u2014 up to 2 BUY trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3721.17,
+   "price": 3714.91,
    "close_at": "12:50 am",
-   "change": 37.88,
+   "change": 31.62,
    "size": 0.1,
    "datr": 116.87,
    "open_now": 1,
@@ -1569,6 +1569,13 @@
      3720.68,
      3721.47,
      3715.24
+    ],
+    [
+     "9:05 pm",
+     3714.91,
+     3721.07,
+     3722.07,
+     3714.91
     ]
    ],
    "history": [
@@ -3177,8 +3184,8 @@
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "buy",
    "message": "PAPER BUY day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 4:00 pm Dubai close.",
-   "price": 161.329,
-   "change_pips": -30.0,
+   "price": 161.356,
+   "change_pips": -27.3,
    "atr_pips": 80.9,
    "entries": [
     {
@@ -4752,6 +4759,13 @@
      161.324,
      161.367,
      161.324
+    ],
+    [
+     "9:05 pm",
+     161.356,
+     161.328,
+     161.356,
+     161.323
     ]
    ],
    "journal": {
@@ -7545,8 +7559,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "sell",
    "message": "PAPER SELL day \u2014 later signals today are SELL only. Supply day: hold the whole sell (no part-close), the stop stays where it is; everything closes at 11:00 pm Dubai. No new trades after 5:30 pm (one late first trade allowed).",
-   "price": 76.62,
-   "change": -4.22,
+   "price": 76.795,
+   "change": -4.05,
    "entries": [
     {
      "time": "6:14 am",
@@ -9090,6 +9104,13 @@
      76.85,
      76.91,
      76.6
+    ],
+    [
+     "9:05 pm",
+     76.8,
+     76.64,
+     76.83,
+     76.57
     ]
    ],
    "journal": {
@@ -10615,11 +10636,37 @@
    "what_note": "Tracks whether live S&P signals do as well as the v1.12 MT4 test (500109 + Night V3 + Night V4 + Night V5 + Night V6 + Night V7). Decision after about 3 months.",
    "cost_note": "Results are index points per trade after 0.8 points of cost (Capital.com spread + slippage).",
    "net_label": "Net points (v1.12 rules)",
-   "state": "waiting",
-   "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (high-fear night, but the check ran after 6:06 pm New York - no night trade.)",
-   "price": 7106.3,
-   "change": 67.9,
-   "entries": [],
+   "state": "buy",
+   "message": "PAPER BUY day: 1 trade today (1 running). Only BUY signals count today (max 3; no 2nd/3rd trade from 11:00 am New York or once the day is up half a stop). Each trade keeps its stop, no half-close; everything closes at 12:30 am Dubai (3:30 pm New York). (high-fear night, but the check ran after 6:06 pm New York - no night trade.)",
+   "price": 7101.4,
+   "change": 63.0,
+   "entries": [
+    {
+     "time": "9:05 pm",
+     "side": "BUY",
+     "name": "Nasdaq signal copied",
+     "src": "Nasdaq",
+     "leg": 1,
+     "night": false,
+     "price": 7107.0,
+     "entry": 7107.0,
+     "stop": 7000.4,
+     "stop0": 7000.4,
+     "stop_pts": 106.6,
+     "half_px": null,
+     "half": false,
+     "size": "full",
+     "status": "open",
+     "exit": null,
+     "exit_time": null,
+     "res": null,
+     "res_sized": null,
+     "r": null,
+     "r_sized": null,
+     "live": -6.4,
+     "spread": 0.8
+    }
+   ],
    "spark": [
     [
      "2:05 am",
@@ -12216,14 +12263,21 @@
      7103.8,
      7106.8,
      7095.0
+    ],
+    [
+     "9:05 pm",
+     7101.4,
+     7107.0,
+     7107.3,
+     7100.3
     ]
    ],
    "journal": {
     "since": "26 Nov 2026",
     "weekdays": 12,
-    "trades": 10,
-    "days": 75.0,
-    "perday": 0.83,
+    "trades": 11,
+    "days": 83.3,
+    "perday": 0.92,
     "closed": 10,
     "win": 30.0,
     "pf": 0.15,
@@ -12238,7 +12292,17 @@
       "2026-12-11 12:21:00|-1": "2026-12-11 12:22:09.706991",
       "2026-12-11 19:04:00|1": "2026-12-11 19:05:15.174224"
      },
-     "legs_frozen": [],
+     "legs_frozen": [
+      {
+       "t": "2026-12-11 19:05:00",
+       "dir": 1,
+       "src": 0,
+       "name": "Nasdaq signal copied",
+       "leg": 1,
+       "entry": 7107.0,
+       "sd": 106.55357142857147
+      }
+     ],
      "stress": false,
      "stress_note": "high-fear night, but the check ran after 6:06 pm New York - no night trade",
      "v3": false,
@@ -12278,8 +12342,34 @@
      "date": "2026-12-11",
      "rules": "v1.27",
      "label": "Fri 11 Dec",
-     "side": null,
-     "trades": [],
+     "side": "BUY",
+     "trades": [
+      {
+       "time": "9:05 pm",
+       "side": "BUY",
+       "name": "Nasdaq signal copied",
+       "src": "Nasdaq",
+       "leg": 1,
+       "night": false,
+       "price": 7107.0,
+       "entry": 7107.0,
+       "stop": 7000.4,
+       "stop0": 7000.4,
+       "stop_pts": 106.6,
+       "half_px": null,
+       "half": false,
+       "size": "full",
+       "status": "open",
+       "exit": null,
+       "exit_time": null,
+       "res": null,
+       "res_sized": null,
+       "r": null,
+       "r_sized": null,
+       "live": -6.4,
+       "spread": 0.8
+      }
+     ],
      "final": false
     },
     {
@@ -15491,8 +15581,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "buy",
    "message": "2 paper trades today (1 running). Each closes 25% (buys) / 15% (sells) at its part level, then the stop goes to the entry and trails 0.45 x range behind the best price; everything closes at the 12:50 am Dubai close. At most 2 trades a day.",
-   "price": 26411.3,
-   "change": 490.6,
+   "price": 26378.5,
+   "change": 457.8,
    "entries": [
     {
      "time": "2:21 pm",
@@ -15545,7 +15635,7 @@
      "res_sized": null,
      "r": null,
      "r_sized": null,
-     "live": -1.8,
+     "live": -34.6,
      "rwf": null,
      "spread": 1.8,
      "spread_live": 1.8
@@ -17147,6 +17237,13 @@
      26389.1,
      26411.3,
      26346.9
+    ],
+    [
+     "9:05 pm",
+     26378.5,
+     26418.1,
+     26418.8,
+     26376.4
     ]
    ],
    "journal": {
@@ -17222,7 +17319,7 @@
        "res_sized": null,
        "r": null,
        "r_sized": null,
-       "live": -1.8,
+       "live": -34.6,
        "rwf": null,
        "spread": 1.8,
        "spread_live": 1.8
@@ -18921,8 +19018,8 @@
    "regime": 0.488,
    "gap": -0.19,
    "message": "PAPER SELL at 1.29438 (12:00 pm Dubai). Stop 1.29388, no target - it closes at 1:45 am Dubai. Stop now locked at 1.29388 (entry + 5 pips) since 6:55 pm Dubai. (Side set by the v1.09 AUD rule: Australian-dollar hedge funds made a big 1-week move - on calm days we follow them.) + Second trade closed (6:46 pm Dubai): +14.1 pips (target hit).",
-   "price": 1.29173,
-   "change": 0.00112,
+   "price": 1.29151,
+   "change": 0.0009,
    "entries": [
     {
      "time": "12:00 pm",
@@ -18948,7 +19045,7 @@
      "res": null,
      "res_sized": null,
      "r": null,
-     "live": 25.0,
+     "live": 27.2,
      "spread": 1.5,
      "next": "Hold \u00b7 stop MOVED to 1.29388 (entry + 5 pips, locked) \u00b7 no target \u00b7 closes at 1:45 am Dubai"
     },
@@ -20577,6 +20674,13 @@
      1.29169,
      1.29177,
      1.29129
+    ],
+    [
+     "9:05 pm",
+     1.29151,
+     1.29173,
+     1.29177,
+     1.29146
     ]
    ],
    "journal": {
@@ -20625,7 +20729,7 @@
        "res": null,
        "res_sized": null,
        "r": null,
-       "live": 25.0,
+       "live": 27.2,
        "spread": 1.5,
        "next": "Hold \u00b7 stop MOVED to 1.29388 (entry + 5 pips, locked) \u00b7 no target \u00b7 closes at 1:45 am Dubai"
       },
@@ -23022,8 +23126,8 @@
    },
    "state": "sell",
    "message": "Today's signals: SELL (C), SELL (C14). Stop 1.0x the 20-day range (rule C, MGAP and GF: 2.0x), no target; closes 11:30 pm Dubai if not stopped first.",
-   "price": 84.119,
-   "change": -4.68,
+   "price": 84.284,
+   "change": -4.51,
    "entries": [
     {
      "time": "11:48 am",
@@ -24479,6 +24583,13 @@
      84.12,
      84.34,
      84.39,
+     84.05
+    ],
+    [
+     "9:05 pm",
+     84.28,
+     84.11,
+     84.33,
      84.05
     ]
    ],
