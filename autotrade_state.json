@@ -1,15 +1,15 @@
 {
- "balance": 1499.89,
+ "balance": 1501.71,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-11",
-  "pl": 34.68,
+  "pl": 38.32,
   "start_balance": 1501.7,
   "start_equity": 1501.7,
   "stopped": false
  },
- "open_positions": 7,
- "open_risk_aed": 242.89,
+ "open_positions": 5,
+ "open_risk_aed": 146.13,
  "risk_usd": 13.614703880190607,
  "trades": {
   "BRENT|2026-12-11|11:48 am|SELL|Rule C \u00b7 20-day range break": {
@@ -20,16 +20,17 @@
    "part_x": 0.0,
    "px_adj": 0.04,
    "rest": {
+    "closed_by": "desk: exit",
     "id": "00000000-7a4c-8047-0495-7fc60004511e",
     "level": 85.719,
-    "open": true,
+    "open": false,
     "size": 2.0,
     "tp": null
    },
    "risk_aed": 47.82,
    "risk_usd": 13.61,
    "side": "SELL",
-   "state": "open",
+   "state": "closed",
    "stop": 92.21
   },
   "BRENT|2026-12-11|4:00 pm|SELL|C14": {
@@ -40,16 +41,17 @@
    "part_x": 0.0,
    "px_adj": 0.04,
    "rest": {
+    "closed_by": "desk: exit",
     "id": "00000000-7a7d-0bc8-0495-7fc60004511e",
     "level": 84.084,
-    "open": true,
+    "open": false,
     "size": 4.1,
     "tp": null
    },
    "risk_aed": 48.94,
    "risk_usd": 13.61,
    "side": "SELL",
-   "state": "open",
+   "state": "closed",
    "stop": 87.35
   },
   "GBPUSD|2026-12-07|12:00 pm|SELL|Layer 2 \u00b7 small traders crowded": {
