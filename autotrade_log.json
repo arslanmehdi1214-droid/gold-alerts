@@ -1,20 +1,6 @@
 [
  {
   "action": "close rest",
-  "detail": "GOLD|2026-11-26|2:17 pm|SELL|G14 sq2husd (left over from an earlier day) {\"errorCode\":\"Rejected. GOLD is currently closed. Timetable in place: UTC; Mon - 21:59, 23:00 -; Tue - 21:59, 23:00 -; Wed - 21:59, 23:00 -; Thu - 19:30, 23:00 ",
-  "market": "GOLD",
-  "ok": false,
-  "t": "Fri 27 Nov 2:44 AM"
- },
- {
-  "action": "close part",
-  "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (left over from an earlier day) {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 21:00, 23:00",
-  "market": "US100",
-  "ok": false,
-  "t": "Fri 27 Nov 2:44 AM"
- },
- {
-  "action": "close rest",
   "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (left over from an earlier day) {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 21:00, 23:00",
   "market": "US100",
   "ok": false,
@@ -2798,5 +2784,19 @@
   "market": "US100",
   "ok": true,
   "t": "Fri 11 Dec 7:31 PM"
+ },
+ {
+  "action": "OPEN BUY part",
+  "detail": "US100|2026-12-11|9:04 pm|BUY|US+10 H1 U2 only when vol high (>1.1) size 0.01 at 26393.8 stop 26091.3 target 26574.0 | trade risk 49.36 AED",
+  "market": "US100",
+  "ok": true,
+  "t": "Fri 11 Dec 9:05 PM"
+ },
+ {
+  "action": "OPEN BUY rest",
+  "detail": "US100|2026-12-11|9:04 pm|BUY|US+10 H1 U2 only when vol high (>1.1) size 0.032 at 26393.8 stop 26091.3 | trade risk 49.36 AED",
+  "market": "US100",
+  "ok": true,
+  "t": "Fri 11 Dec 9:05 PM"
  }
 ]
