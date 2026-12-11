@@ -1,5 +1,5 @@
 {
- "updated": "Sat 12 Dec \u00b7 12:49 am",
+ "updated": "Sat 12 Dec \u00b7 12:50 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -14,15 +14,21 @@
      "kind": "OPEN",
      "side": "BUY",
      "text": "OPEN BUY now ~3700.44 | stop 3641.50 (58.9 away) | no half-close: hold to the stop or the day-end close | signal U2 round"
+    },
+    {
+     "time": "12:50 am",
+     "kind": "CLOSE_ALL",
+     "side": "BUY",
+     "text": "END OF DAY - CLOSE ALL your gold trades now (1 open)"
     }
    ],
    "actions_day": "2026-12-11",
    "feed_error": false,
    "state": "buy",
    "message": "BUY day \u2014 up to 2 BUY trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3721.54,
+   "price": 3721.23,
    "close_at": "12:50 am",
-   "change": 38.25,
+   "change": 37.94,
    "size": 0.1,
    "datr": 116.87,
    "open_now": 1,
@@ -38,15 +44,15 @@
      "half": false,
      "half_time": null,
      "size": 0.1,
-     "status": "open",
+     "status": "close_now",
      "first": true,
-     "exit": null,
-     "exit_time": null,
-     "pnl": null,
-     "pnl_oz": null,
+     "exit": 3721.23,
+     "exit_time": "12:50 am",
+     "pnl": 20.79,
+     "pnl_oz": 20.79,
      "size_x": 1.0,
      "rwf": null,
-     "next": "Hold to the stop 3641.50 or the day-end close \u00b7 no half-close",
+     "next": null,
      "late": false
     }
    ],
@@ -1880,9 +1886,9 @@
     ],
     [
      "12:45 am",
-     3721.54,
+     3721.23,
      3720.3,
-     3721.79,
+     3721.94,
      3719.84
     ]
    ],
@@ -1893,11 +1899,11 @@
      "state": "buy",
      "entries": 1,
      "stopped": 0,
-     "eod": 0,
-     "running": 1,
+     "eod": 1,
+     "running": 0,
      "rw": 0,
      "rd": 0,
-     "pnl": null
+     "pnl": 20.79
     },
     {
      "date": "2026-12-10",
@@ -2094,9 +2100,9 @@
     "decided": 16,
     "days": 98.0,
     "perday": 1.58,
-    "avg_pnl": 4.15,
-    "closed": 78,
-    "total_pnl_01": 32.4
+    "avg_pnl": 4.37,
+    "closed": 79,
+    "total_pnl_01": 34.48
    }
   },
   "SILVER": {
@@ -3492,8 +3498,8 @@
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "buy",
    "message": "PAPER BUY day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 4:00 pm Dubai close.",
-   "price": 161.379,
-   "change_pips": -25.0,
+   "price": 161.373,
+   "change_pips": -25.6,
    "atr_pips": 80.9,
    "entries": [
     {
@@ -5378,7 +5384,7 @@
     ],
     [
      "12:45 am",
-     161.379,
+     161.373,
      161.384,
      161.387,
      161.371
@@ -8142,7 +8148,7 @@
     }
    ],
    "feed_error": false,
-   "live_spread_pips": 1.2,
+   "live_spread_pips": 1.1,
    "history_note": "history to 2026-12-10 (300 days)"
   },
   "OIL": {
@@ -8175,7 +8181,7 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "sell",
    "message": "PAPER SELL day \u2014 later signals today are SELL only. Supply day: hold the whole sell (no part-close), the stop stays where it is; everything closes at 11:00 pm Dubai. No new trades after 5:30 pm (one late first trade allowed).",
-   "price": 76.54,
+   "price": 76.55,
    "change": -4.3,
    "entries": [
     {
@@ -10031,10 +10037,10 @@
     ],
     [
      "12:45 am",
-     76.54,
+     76.55,
      76.61,
      76.64,
-     76.53
+     76.52
     ]
    ],
    "journal": {
@@ -11529,7 +11535,7 @@
    ],
    "feed_error": false,
    "epic": "OIL_CRUDE",
-   "live_spread": 0.04,
+   "live_spread": 0.03,
    "history_note": "history to 2026-12-10 (60 days)"
   },
   "US500": {
@@ -11562,8 +11568,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "buy",
    "message": "PAPER BUY day: 1 trade today (0 running). Only BUY signals count today (max 3; no 2nd/3rd trade from 11:00 am New York or once the day is up half a stop). Each trade keeps its stop, no half-close; everything closes at 12:30 am Dubai (3:30 pm New York). (high-fear night, but the check ran after 6:06 pm New York - no night trade.)",
-   "price": 7078.4,
-   "change": 40.0,
+   "price": 7075.4,
+   "change": 37.0,
    "entries": [
     {
      "time": "9:05 pm",
@@ -13498,10 +13504,10 @@
     ],
     [
      "12:45 am",
-     7078.4,
+     7075.4,
      7079.4,
      7081.2,
-     7075.4
+     7075.2
     ]
    ],
    "journal": {
@@ -13602,7 +13608,7 @@
        "spread": 0.8
       }
      ],
-     "final": false
+     "final": true
     },
     {
      "picks_seen": {
@@ -16812,9 +16818,9 @@
    "cost_note": "Results are index points for the whole trade at its v1.02 size (sells \u2153, the 25% / 15% part included), after a fixed 1.8-point spread (as in the MT4 test; entry, stop and part levels use it too). Capital.com's live spread is shown for reference only.",
    "net_label": "Net points (v1.02 rules)",
    "state": "buy",
-   "message": "2 paper trades today (1 running). Each closes 25% (buys) / 15% (sells) at its part level, then the stop goes to the entry and trails 0.45 x range behind the best price; everything closes at the 12:50 am Dubai close. At most 2 trades a day.",
-   "price": 26317.2,
-   "change": 396.5,
+   "message": "2 paper trades today (0 running). Each closes 25% (buys) / 15% (sells) at its part level, then the stop goes to the entry and trails 0.45 x range behind the best price; everything closes at the 12:50 am Dubai close. At most 2 trades a day.",
+   "price": 26300.6,
+   "change": 379.9,
    "entries": [
     {
      "time": "2:21 pm",
@@ -16858,16 +16864,16 @@
      "half": false,
      "half_time": null,
      "size": "full",
-     "status": "open",
+     "status": "eod",
      "part": 0.25,
      "trail_pts": 360.0,
-     "exit": null,
-     "exit_time": null,
-     "res": null,
-     "res_sized": null,
+     "exit": 26300.6,
+     "exit_time": "12:49 am",
+     "res": -112.5,
+     "res_sized": -112.5,
      "r": null,
      "r_sized": null,
-     "live": -95.9,
+     "live": null,
      "rwf": null,
      "spread": 1.8,
      "spread_live": 1.8
@@ -18780,7 +18786,7 @@
     ],
     [
      "12:45 am",
-     26317.2,
+     26300.6,
      26319.7,
      26325.1,
      26299.6
@@ -18794,10 +18800,10 @@
     "direction": 56.2,
     "days": 100.0,
     "perday": 1.5,
-    "closed": 59,
-    "win": 66.1,
-    "pf": 0.9,
-    "net": -330.3,
+    "closed": 60,
+    "win": 65.0,
+    "pf": 0.88,
+    "net": -442.8,
     "rules": "v1.02",
     "green": 57.5
    },
@@ -18850,22 +18856,22 @@
        "half": false,
        "half_time": null,
        "size": "full",
-       "status": "open",
+       "status": "eod",
        "part": 0.25,
        "trail_pts": 360.0,
-       "exit": null,
-       "exit_time": null,
-       "res": null,
-       "res_sized": null,
+       "exit": 26300.6,
+       "exit_time": "12:49 am",
+       "res": -112.5,
+       "res_sized": -112.5,
        "r": null,
        "r_sized": null,
-       "live": -95.9,
+       "live": null,
        "rwf": null,
        "spread": 1.8,
        "spread_live": 1.8
       }
      ],
-     "final": false
+     "final": true
     },
     {
      "date": "2026-12-10",
@@ -20509,21 +20515,21 @@
     "rel_day": "2026-12-10",
     "threshold": 0.0453,
     "last_check": {
-     "day": "2026-12-10",
-     "rel": -0.03057,
+     "day": "2026-12-11",
+     "rel": 0.0495,
      "thr": 0.0453,
-     "fired": false,
-     "wti": 81.304
+     "fired": true,
+     "wti": 76.74
     },
-    "state": "closed",
-    "entry_day": "2026-12-03",
-    "entry_time": "2026-12-03 22:59:00",
-    "entry": 27610.2,
-    "exit": 27277.7,
-    "exit_time": "2026-12-04 04:35:00",
-    "pts": -332.5,
-    "r": 332.55,
-    "note": "NDX-vs-WTI Continuation, LIVE (2026-12-03): hit stop, -332.5 pts. Waits for NDX to beat WTI over 5 days (rel > 0.0453)."
+    "state": "open",
+    "entry_day": "2026-12-11",
+    "entry_time": "2026-12-11 22:49:00",
+    "entry": 26302.4,
+    "stop": 26011.0,
+    "target": 26593.8,
+    "r": 291.43,
+    "live_pts": 0.0,
+    "note": "NDX-vs-WTI Continuation (LIVE): long from 2026-12-11 22:49:00, stop 26011.0 / target 26593.8 (R=291.43), force-closes at the next trading day's RTH close if neither hits first."
    }
   },
   "GBPUSD": {
@@ -20558,8 +20564,8 @@
    "regime": 0.488,
    "gap": -0.19,
    "message": "PAPER SELL at 1.29438 (12:00 pm Dubai). Stop 1.29388, no target - it closes at 1:45 am Dubai. Stop now locked at 1.29388 (entry + 5 pips) since 6:55 pm Dubai. (Side set by the v1.09 AUD rule: Australian-dollar hedge funds made a big 1-week move - on calm days we follow them.) + Second trade closed (6:46 pm Dubai): +14.1 pips (target hit).",
-   "price": 1.29154,
-   "change": 0.00093,
+   "price": 1.2916,
+   "change": 0.00099,
    "entries": [
     {
      "time": "12:00 pm",
@@ -20585,7 +20591,7 @@
      "res": null,
      "res_sized": null,
      "r": null,
-     "live": 26.9,
+     "live": 26.3,
      "spread": 1.5,
      "next": "Hold \u00b7 stop MOVED to 1.29388 (entry + 5 pips, locked) \u00b7 no target \u00b7 closes at 1:45 am Dubai"
     },
@@ -22525,7 +22531,7 @@
     ],
     [
      "12:45 am",
-     1.29154,
+     1.2916,
      1.29157,
      1.29164,
      1.2915
@@ -22577,7 +22583,7 @@
        "res": null,
        "res_sized": null,
        "r": null,
-       "live": 26.9,
+       "live": 26.3,
        "spread": 1.5,
        "next": "Hold \u00b7 stop MOVED to 1.29388 (entry + 5 pips, locked) \u00b7 no target \u00b7 closes at 1:45 am Dubai"
       },
@@ -24974,8 +24980,8 @@
    },
    "state": "sell",
    "message": "Today's signals: SELL (C), SELL (C14). Stop 1.0x the 20-day range (rule C, MGAP and GF: 2.0x), no target; closes 11:30 pm Dubai if not stopped first.",
-   "price": 83.729,
-   "change": -5.07,
+   "price": 83.754,
+   "change": -5.04,
    "entries": [
     {
      "time": "11:48 am",
@@ -26743,10 +26749,10 @@
     ],
     [
      "12:45 am",
-     83.73,
+     83.75,
      83.77,
      83.82,
-     83.72
+     83.71
     ]
    ],
    "journal": {
