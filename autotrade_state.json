@@ -1,15 +1,15 @@
 {
- "balance": 1477.54,
+ "balance": 1477.79,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-11",
-  "pl": -48.65,
+  "pl": -48.15,
   "start_balance": 1501.7,
   "start_equity": 1501.7,
   "stopped": false
  },
- "open_positions": 3,
- "open_risk_aed": 80.92,
+ "open_positions": 6,
+ "open_risk_aed": 227.85,
  "risk_usd": 13.614703880190607,
  "trades": {
   "BRENT|2026-12-11|11:48 am|SELL|Rule C \u00b7 20-day range break": {
@@ -221,6 +221,46 @@
    "state": "closed",
    "stop": 1.30956
   },
+  "GBPUSD|2026-12-11|12:00 pm|SELL|Layer 2 \u00b7 small traders crowded": {
+   "desk_price": 1.29438,
+   "market": "GBPUSD",
+   "opened_at": "Fri 11 Dec 12:01 PM",
+   "overnight": false,
+   "part_x": 0.0,
+   "px_adj": 0.0,
+   "rest": {
+    "id": "00000000-7a4c-a3cd-0495-7fc60004511e",
+    "level": 1.29462,
+    "open": true,
+    "size": 1700.0,
+    "tp": null
+   },
+   "risk_aed": 48.57,
+   "risk_usd": 13.61,
+   "side": "SELL",
+   "state": "open",
+   "stop": 1.30216
+  },
+  "GBPUSD|2026-12-11|12:00 pm|SELL|Second trade \u00b7 small target, same side": {
+   "desk_price": 1.29438,
+   "market": "GBPUSD",
+   "opened_at": "Fri 11 Dec 12:01 PM",
+   "overnight": false,
+   "part": {
+    "id": "00000000-7a4c-a3ea-0495-7fc60004511e",
+    "level": 1.29464,
+    "open": true,
+    "size": 1700.0,
+    "tp": 1.29308
+   },
+   "part_x": 1.0,
+   "px_adj": 0.0,
+   "risk_aed": 48.57,
+   "risk_usd": 13.61,
+   "side": "SELL",
+   "state": "open",
+   "stop": 1.30216
+  },
   "GOLD|2026-12-07|2:35 pm|BUY|FILL range fade": {
    "desk_price": 3767.8,
    "market": "GOLD",
@@ -346,6 +386,26 @@
    "side": "SELL",
    "state": "closed",
    "stop": 3811.99
+  },
+  "GOLD|2026-12-11|12:00 pm|BUY|U2 round": {
+   "desk_price": 3700.44,
+   "market": "GOLD",
+   "opened_at": "Fri 11 Dec 12:01 PM",
+   "overnight": false,
+   "part_x": 0.0,
+   "px_adj": 0.0,
+   "rest": {
+    "id": "00000000-7a4c-a3bb-0495-7fc60004511e",
+    "level": 3706.83,
+    "open": true,
+    "size": 0.23,
+    "tp": null
+   },
+   "risk_aed": 49.79,
+   "risk_usd": 13.61,
+   "side": "BUY",
+   "state": "open",
+   "stop": 3641.5
   },
   "OIL|2026-12-07|12:17 pm|BUY|Morning high (buy)": {
    "desk_price": 83.92,

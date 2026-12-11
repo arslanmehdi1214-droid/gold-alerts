@@ -1,5 +1,5 @@
 {
- "updated": "Fri 11 Dec \u00b7 12:00 pm",
+ "updated": "Fri 11 Dec \u00b7 12:01 pm",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -8,18 +8,48 @@
    "symbol": "XAU/USD",
    "live": true,
    "version": "v2.24",
-   "actions": [],
+   "actions": [
+    {
+     "time": "12:00 pm",
+     "kind": "OPEN",
+     "side": "BUY",
+     "text": "OPEN BUY now ~3700.44 | stop 3641.50 (58.9 away) | no half-close: hold to the stop or the day-end close | signal U2 round"
+    }
+   ],
    "actions_day": "2026-12-11",
    "feed_error": false,
-   "state": "waiting",
-   "message": "Waiting for the first signal (signals can come until 9:00 pm Dubai).",
-   "price": 3699.24,
+   "state": "buy",
+   "message": "BUY day \u2014 up to 2 BUY trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
+   "price": 3702.41,
    "close_at": "12:50 am",
-   "change": 15.95,
+   "change": 19.12,
    "size": 0.1,
    "datr": 116.87,
-   "open_now": 0,
-   "entries": [],
+   "open_now": 1,
+   "entries": [
+    {
+     "time": "12:00 pm",
+     "side": "BUY",
+     "tag": "U2 round",
+     "price": 3700.44,
+     "stop": 3641.5,
+     "stop0": 3641.5,
+     "half_px": null,
+     "half": false,
+     "half_time": null,
+     "size": 0.1,
+     "status": "open",
+     "first": true,
+     "exit": null,
+     "exit_time": null,
+     "pnl": null,
+     "pnl_oz": null,
+     "size_x": 1.0,
+     "rwf": null,
+     "next": "Hold to the stop 3641.50 or the day-end close \u00b7 no half-close",
+     "late": false
+    }
+   ],
    "spark": [
     [
      "3:00 am",
@@ -772,21 +802,28 @@
     ],
     [
      "11:55 am",
-     3699.24,
+     3700.01,
      3697.28,
      3702.45,
      3693.37
+    ],
+    [
+     "12:00 pm",
+     3702.41,
+     3699.94,
+     3705.21,
+     3699.19
     ]
    ],
    "history": [
     {
      "date": "2026-12-11",
      "label": "Fri 11 Dec",
-     "state": "none",
-     "entries": 0,
+     "state": "buy",
+     "entries": 1,
      "stopped": 0,
      "eod": 0,
-     "running": 0,
+     "running": 1,
      "rw": 0,
      "rd": 0,
      "pnl": null
@@ -981,11 +1018,11 @@
    },
    "journal": {
     "since": "03 Oct 2026",
-    "trades": 78,
+    "trades": 79,
     "direction": 37.5,
     "decided": 16,
-    "days": 96.0,
-    "perday": 1.56,
+    "days": 98.0,
+    "perday": 1.58,
     "avg_pnl": 4.15,
     "closed": 78,
     "total_pnl_01": 32.4
@@ -2384,8 +2421,8 @@
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "buy",
    "message": "PAPER BUY day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 4:00 pm Dubai close.",
-   "price": 161.229,
-   "change_pips": -40.0,
+   "price": 161.189,
+   "change_pips": -44.0,
    "atr_pips": 80.9,
    "entries": [
     {
@@ -2413,7 +2450,7 @@
      "r": null,
      "r_sized": null,
      "usd_risk": null,
-     "r_now": -0.6408,
+     "r_now": -0.7067,
      "rwf": 0,
      "spread": 1.0
     },
@@ -2442,7 +2479,7 @@
      "r": null,
      "r_sized": null,
      "usd_risk": null,
-     "r_now": -0.7067,
+     "r_now": -0.7726,
      "rwf": 0,
      "spread": 1.0
     }
@@ -3196,6 +3233,13 @@
      161.232,
      161.284,
      161.217
+    ],
+    [
+     "12:00 pm",
+     161.189,
+     161.23,
+     161.231,
+     161.161
     ]
    ],
    "journal": {
@@ -3249,7 +3293,7 @@
        "r": null,
        "r_sized": null,
        "usd_risk": null,
-       "r_now": -0.6408,
+       "r_now": -0.7067,
        "rwf": 0,
        "spread": 1.0
       },
@@ -3278,7 +3322,7 @@
        "r": null,
        "r_sized": null,
        "usd_risk": null,
-       "r_now": -0.7067,
+       "r_now": -0.7726,
        "rwf": 0,
        "spread": 1.0
       }
@@ -5956,7 +6000,7 @@
     }
    ],
    "feed_error": false,
-   "live_spread_pips": 1.2,
+   "live_spread_pips": 0.8,
    "history_note": "history to 2026-12-10 (300 days)"
   },
   "OIL": {
@@ -5989,8 +6033,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "sell",
    "message": "PAPER SELL day \u2014 later signals today are SELL only. Supply day: hold the whole sell (no part-close), the stop stays where it is; everything closes at 11:00 pm Dubai. No new trades after 5:30 pm (one late first trade allowed).",
-   "price": 77.98,
-   "change": -2.86,
+   "price": 77.955,
+   "change": -2.89,
    "entries": [
     {
      "time": "6:14 am",
@@ -6771,6 +6815,13 @@
      78.0,
      78.07,
      77.94
+    ],
+    [
+     "12:00 pm",
+     77.95,
+     77.99,
+     78.01,
+     77.89
     ]
    ],
    "journal": {
@@ -8265,7 +8316,7 @@
    ],
    "feed_error": false,
    "epic": "OIL_CRUDE",
-   "live_spread": 0.048,
+   "live_spread": 0.04,
    "history_note": "history to 2026-12-10 (60 days)"
   },
   "US500": {
@@ -8298,8 +8349,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (high-fear night, but the check ran after 6:06 pm New York - no night trade.)",
-   "price": 7005.3,
-   "change": -33.1,
+   "price": 7004.1,
+   "change": -34.3,
    "entries": [],
    "spark": [
     [
@@ -9134,6 +9185,13 @@
      7005.8,
      7008.8,
      7004.1
+    ],
+    [
+     "12:00 pm",
+     7004.1,
+     7005.6,
+     7006.3,
+     7003.7
     ]
    ],
    "journal": {
@@ -12406,8 +12464,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 25734.0,
-   "change": -186.7,
+   "price": 25722.2,
+   "change": -198.5,
    "entries": [],
    "spark": [
     [
@@ -13242,6 +13300,13 @@
      25744.8,
      25762.3,
      25730.3
+    ],
+    [
+     "12:00 pm",
+     25722.2,
+     25734.7,
+     25737.1,
+     25716.8
     ]
    ],
    "journal": {
@@ -14954,14 +15019,71 @@
    "what_note": "Tracks whether live GBP/USD signals do as well as the v1.14 MT4 test (his run 16). The auto-trader places each trade on the Capital.com demo (from 27 Oct). Decision after about 3 months.",
    "cost_note": "Results are pips per trade after the spread (at least 1.5 pips). 0.01 lot = 1,000 units = $0.10 per pip.",
    "net_label": "Net pips (v1.14 rules: main + second trade; holiday sell half size, FOMC buy full size)",
-   "state": "none",
+   "state": "sell",
    "mode": "calm",
    "regime": 0.488,
    "gap": null,
-   "message": "No trade today: no price bar between 12:00 pm and 12:05 pm Dubai.",
-   "price": 1.29439,
-   "change": 0.00378,
-   "entries": [],
+   "message": "PAPER SELL at 1.29438 (12:00 pm Dubai). Stop 1.30216, no target - it closes at 1:45 am Dubai. CALM day: when price reaches 1.29244, move the stop to 1.29388 (entry + 5 pips). (Side set by the v1.09 AUD rule: Australian-dollar hedge funds made a big 1-week move - on calm days we follow them.) + SECOND SELL (full size) at 1.29438 (12:00 pm Dubai), stop 1.30216, small target 1.29282, closes 1:45 am Dubai.",
+   "price": 1.29454,
+   "change": 0.00393,
+   "entries": [
+    {
+     "time": "12:00 pm",
+     "side": "SELL",
+     "name": "Layer 2 \u00b7 small traders crowded",
+     "layer": 2,
+     "price": 1.29438,
+     "entry": 1.29438,
+     "stop": 1.30216,
+     "stop0": 1.30216,
+     "stop_pips": 77.8,
+     "mode": "calm",
+     "lock_px": 1.29244,
+     "locked": false,
+     "half_px": null,
+     "half": false,
+     "part": 1.0,
+     "size": "full",
+     "status": "open",
+     "exit": null,
+     "exit_time": null,
+     "pips": null,
+     "res": null,
+     "res_sized": null,
+     "r": null,
+     "live": -3.1,
+     "spread": 1.5,
+     "next": "Hold \u00b7 stop 1.30216 \u00b7 no target \u00b7 when price reaches 1.29244, MOVE THE STOP to 1.29388 (entry + 5 pips) \u00b7 no half-close \u00b7 closes at 1:45 am Dubai"
+    },
+    {
+     "time": "12:00 pm",
+     "side": "SELL",
+     "name": "Second trade \u00b7 small target, same side",
+     "layer": 10,
+     "price": 1.29438,
+     "entry": 1.29438,
+     "stop": 1.30216,
+     "stop0": 1.30216,
+     "stop_pips": 77.8,
+     "mode": "second",
+     "lock_px": null,
+     "locked": false,
+     "half_px": 1.29282,
+     "half": false,
+     "part": 1.0,
+     "size": "full",
+     "status": "open",
+     "exit": null,
+     "exit_time": null,
+     "pips": null,
+     "res": null,
+     "res_sized": null,
+     "r": null,
+     "live": -3.1,
+     "spread": 1.5,
+     "next": "Hold \u00b7 SECOND trade \u00b7 stop 1.30216 \u00b7 small target 1.29282 (close it there) \u00b7 no stop move \u00b7 closes at 1:45 am Dubai"
+    }
+   ],
    "spark": [
     [
      "2:05 am",
@@ -15795,14 +15917,21 @@
      1.29438,
      1.2945,
      1.29401
+    ],
+    [
+     "12:00 pm",
+     1.29454,
+     1.29438,
+     1.29465,
+     1.29435
     ]
    ],
    "journal": {
     "since": "04 Dec 2026",
     "weekdays": 6,
-    "trades": 11,
-    "days": 83.3,
-    "perday": 1.83,
+    "trades": 13,
+    "days": 100.0,
+    "perday": 2.17,
     "closed": 8,
     "win": 50.0,
     "inprofit": 87.5,
@@ -15817,8 +15946,65 @@
      "date": "2026-12-11",
      "rules": "v1.14",
      "label": "Fri 11 Dec",
-     "side": null,
-     "trades": [],
+     "side": "SELL",
+     "trades": [
+      {
+       "time": "12:00 pm",
+       "side": "SELL",
+       "name": "Layer 2 \u00b7 small traders crowded",
+       "layer": 2,
+       "price": 1.29438,
+       "entry": 1.29438,
+       "stop": 1.30216,
+       "stop0": 1.30216,
+       "stop_pips": 77.8,
+       "mode": "calm",
+       "lock_px": 1.29244,
+       "locked": false,
+       "half_px": null,
+       "half": false,
+       "part": 1.0,
+       "size": "full",
+       "status": "open",
+       "exit": null,
+       "exit_time": null,
+       "pips": null,
+       "res": null,
+       "res_sized": null,
+       "r": null,
+       "live": -3.1,
+       "spread": 1.5,
+       "next": "Hold \u00b7 stop 1.30216 \u00b7 no target \u00b7 when price reaches 1.29244, MOVE THE STOP to 1.29388 (entry + 5 pips) \u00b7 no half-close \u00b7 closes at 1:45 am Dubai"
+      },
+      {
+       "time": "12:00 pm",
+       "side": "SELL",
+       "name": "Second trade \u00b7 small target, same side",
+       "layer": 10,
+       "price": 1.29438,
+       "entry": 1.29438,
+       "stop": 1.30216,
+       "stop0": 1.30216,
+       "stop_pips": 77.8,
+       "mode": "second",
+       "lock_px": null,
+       "locked": false,
+       "half_px": 1.29282,
+       "half": false,
+       "part": 1.0,
+       "size": "full",
+       "status": "open",
+       "exit": null,
+       "exit_time": null,
+       "pips": null,
+       "res": null,
+       "res_sized": null,
+       "r": null,
+       "live": -3.1,
+       "spread": 1.5,
+       "next": "Hold \u00b7 SECOND trade \u00b7 stop 1.30216 \u00b7 small target 1.29282 (close it there) \u00b7 no stop move \u00b7 closes at 1:45 am Dubai"
+      }
+     ],
      "final": false,
      "code": -2,
      "report": "2026-12-01",
@@ -15835,7 +16021,18 @@
       0
      ],
      "vote_flip": false,
-     "nonews": null
+     "nonews": null,
+     "frozen": {
+      "code": -2,
+      "A": 0.0077771428571428635,
+      "k": 1.0,
+      "t": 0.0,
+      "lock": true,
+      "mode": "calm",
+      "la": 0.25,
+      "aud_flip": true,
+      "vote_flip": false
+     }
     },
     {
      "date": "2026-12-10",
@@ -18172,8 +18369,8 @@
    },
    "state": "sell",
    "message": "Today's signals: SELL (C). Stop 1.0x the 20-day range (rule C, MGAP and GF: 2.0x), no target; closes 11:30 pm Dubai if not stopped first.",
-   "price": 85.654,
-   "change": -3.14,
+   "price": 85.634,
+   "change": -3.16,
    "entries": [
     {
      "time": "11:48 am",
@@ -18847,6 +19044,13 @@
      85.65,
      85.74,
      85.61
+    ],
+    [
+     "12:00 pm",
+     85.63,
+     85.66,
+     85.67,
+     85.54
     ]
    ],
    "journal": {
