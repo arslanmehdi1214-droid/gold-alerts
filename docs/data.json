@@ -1,5 +1,5 @@
 {
- "updated": "Fri 11 Dec \u00b7 6:31 am",
+ "updated": "Fri 11 Dec \u00b7 6:32 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -13,9 +13,9 @@
    "feed_error": false,
    "state": "waiting",
    "message": "Waiting for the first signal (signals can come until 9:00 pm Dubai).",
-   "price": 3648.59,
+   "price": 3650.88,
    "close_at": "12:50 am",
-   "change": -34.7,
+   "change": -32.41,
    "size": 0.1,
    "datr": 116.87,
    "open_now": 0,
@@ -317,10 +317,10 @@
     ],
     [
      "6:30 am",
-     3648.59,
+     3650.88,
      3653.24,
      3653.81,
-     3647.9
+     3647.76
     ]
    ],
    "history": [
@@ -1929,8 +1929,8 @@
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 161.621,
-   "change_pips": -0.8,
+   "price": 161.613,
+   "change_pips": -1.6,
    "atr_pips": 80.9,
    "entries": [],
    "spark": [
@@ -2223,10 +2223,10 @@
     ],
     [
      "6:30 am",
-     161.621,
+     161.613,
      161.634,
      161.636,
-     161.62
+     161.608
     ]
    ],
    "journal": {
@@ -4928,7 +4928,7 @@
     }
    ],
    "feed_error": false,
-   "live_spread_pips": 1.2,
+   "live_spread_pips": 1.1,
    "history_note": "history to 2026-12-10 (300 days)"
   },
   "OIL": {
@@ -6814,9 +6814,9 @@
    "cost_note": "Results are index points per trade after 0.8 points of cost (Capital.com spread + slippage).",
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
-   "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": 7018.9,
-   "change": -19.5,
+   "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (high-fear night, but the check ran after 6:06 pm New York - no night trade.)",
+   "price": 7020.4,
+   "change": -18.0,
    "entries": [],
    "spark": [
     [
@@ -7192,10 +7192,10 @@
     ],
     [
      "6:30 am",
-     7018.9,
+     7020.4,
      7022.5,
      7023.4,
-     7018.7
+     7018.1
     ]
    ],
    "journal": {
@@ -7216,6 +7216,42 @@
     {
      "picks_seen": {},
      "legs_frozen": [],
+     "stress": false,
+     "stress_note": "high-fear night, but the check ran after 6:06 pm New York - no night trade",
+     "v3": false,
+     "v3_detail": {
+      "date": "2026-12-09",
+      "gc_pct": 0.07936507936507936,
+      "cl_pct": 0.13095238095238096,
+      "combo_min": 0.07936507936507936
+     },
+     "v4": false,
+     "v4_detail": {
+      "date": "2026-12-10",
+      "lh_pct": 0.06349206349206349,
+      "lhvol_z": 0.27294960629435044
+     },
+     "v5": false,
+     "v6": false,
+     "v7": false,
+     "v8": false,
+     "v9": false,
+     "v10": false,
+     "v12": false,
+     "v13": false,
+     "v14": false,
+     "v16": false,
+     "v18": false,
+     "v18_detail": {
+      "date": "2026-12-10",
+      "mbtc_cot_chg4_pct": 0.6538461538461539,
+      "ng_lvl_pct": 0.8333333333333334
+     },
+     "v19": false,
+     "v20": false,
+     "v21": false,
+     "v22": false,
+     "v23": false,
      "date": "2026-12-11",
      "rules": "v1.27",
      "label": "Fri 11 Dec",
@@ -10432,8 +10468,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 25742.1,
-   "change": -178.6,
+   "price": 25746.6,
+   "change": -174.1,
    "entries": [],
    "spark": [
     [
@@ -10809,10 +10845,10 @@
     ],
     [
      "6:30 am",
-     25742.1,
+     25746.6,
      25763.2,
      25769.4,
-     25740.9
+     25736.4
     ]
    ],
    "journal": {
@@ -12530,8 +12566,8 @@
    "regime": 0.488,
    "gap": null,
    "message": "Today is a SELL day (small traders crowded). Two trades open at 12:00 pm Dubai (10:00 broker): the main trade + a SECOND trade (same side, small target 0.2 x stop). Side set by the v1.09 AUD rule (Australian-dollar hedge funds made a big 1-week move; on calm days we follow them). CALM market: at 10:00 the side can switch if GBP runs away from EUR overnight, or by the v1.12 price vote; no target; stop moves to entry + 5 pips once +0.25 x stop in profit.",
-   "price": 1.29072,
-   "change": 0.00011,
+   "price": 1.29068,
+   "change": 7e-05,
    "entries": [],
    "spark": [
     [
@@ -12907,10 +12943,10 @@
     ],
     [
      "6:30 am",
-     1.29072,
+     1.29068,
      1.29098,
      1.29101,
-     1.2907
+     1.29058
     ]
    ],
    "journal": {
@@ -15288,8 +15324,8 @@
    },
    "state": "none",
    "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break).",
-   "price": 87.664,
-   "change": -1.13,
+   "price": 87.674,
+   "change": -1.12,
    "entries": [],
    "spark": [
     [
@@ -15483,10 +15519,10 @@
     ],
     [
      "6:30 am",
-     87.66,
+     87.67,
      87.77,
      87.77,
-     87.65
+     87.62
     ]
    ],
    "journal": {
