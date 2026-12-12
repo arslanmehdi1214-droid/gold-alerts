@@ -166,6 +166,10 @@ GROUPS = ({'US100', 'US500'},)                                           # moves
 # opened once (age <= MAX_AGE_MIN, with the stop and the 1R take-profit at Capital.com so it holds without the desk), closed when the card closes, and
 # exempt from the "earlier day" / day-end watchdog - their own watchdog closes them at the next trading day's RTH close + 2 min. v1.02's rows are untouched.
 OVERNIGHT = {'down3': 'N741', 'wtirel': 'N754'}
+# 12 Dec 2026 (his yes, voice 12:15 pm PKT: "when we are closing the day, we are not holding any more trades"): NEW overnight add-ons are switched
+# off with "overnight_addons": false in autotrade_config.json (re-read every minute). A trade already open keeps being tracked and is closed by its
+# own watchdog / the card / its stop or target as before - only new entries stop. Set it back to true to switch them on again.
+def overnight_on(): return bool(_cfg().get('overnight_addons', True))
 def dubai_clock(btxt):
     """Desk broker timestamp '2026-11-25 22:59:00' -> Dubai clock text '12:59 am' (broker = New York + 7 h)."""
     from zoneinfo import ZoneInfo
@@ -349,6 +353,8 @@ def run_once(api=None, portal=PORTAL, now=None):
                 if tr is None:
                     if k in open_keys: continue                        # 22 Oct: same key twice in one pass -> open once
                     age = (now - entry_time(e['time'], now)).total_seconds() / 60
+                    if e.get('_overnight') and status == 'open' and not overnight_on():   # 12 Dec: overnight add-ons off - no new entry
+                        skip(code, k, 'overnight add-ons switched off (no trades held overnight)'); continue
                     if status == 'open' and age <= MAX_AGE_MIN:
                         if on: opens.append((code, cfg, e, k)); open_keys.add(k)
                     else: T[k] = dict(market=code, state='not entered', why=f'desk trade seen {age:.0f} min after entry, status {status}', at=stamp)
