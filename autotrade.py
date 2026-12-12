@@ -24,6 +24,7 @@ import os, json, time, datetime as dt, requests
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATE_FILE = os.path.join(HERE, 'autotrade_state.json')
 LOG_FILE = os.path.join(HERE, 'autotrade_log.json')
+CLOSE_FILE = os.path.join(HERE, 'docs', 'close_log.json')   # 12 Dec: why each demo position closed (deal id -> reason), for the Activity tab; recording only
 PORTAL = os.path.join(HERE, 'docs', 'data.json')
 DEMO_BASE = 'https://demo-api-capital.backend-capital.com'
 CONFIG_FILE = os.path.join(HERE, 'autotrade_config.json')   # {"on": true, "risk_aed": 20, "max_age_min": 5, "split": true} - edit this file to switch off / resize
@@ -262,7 +263,7 @@ _API = [None]
 def run_once(api=None, portal=PORTAL, now=None):
     if os.environ.get('CAPITAL_DEMO', '1') != '1': return 'off'          # never anything but the demo
     on = enabled()
-    st = load(STATE_FILE, {'trades': {}}); st.setdefault('trades', {}); log = load(LOG_FILE, [])
+    st = load(STATE_FILE, {'trades': {}}); st.setdefault('trades', {}); log = load(LOG_FILE, []); CL = load(CLOSE_FILE, {})
     T = st['trades']
     has_open = any(tr.get('state') == 'open' for tr in T.values())
     if not on and not has_open: return 'off'                           # 22 Oct: switched off = no NEW trades; open ones are still managed / closed
@@ -272,6 +273,12 @@ def run_once(api=None, portal=PORTAL, now=None):
     now = now or now_dubai(); stamp = now.strftime('%a %d %b %I:%M %p').replace(' 0', ' ')
     def note(market, what, detail, ok=True):
         log.append(dict(t=stamp, market=market, action=what, detail=detail, ok=ok)); print('AUTOTRADE', market, what, detail, 'ok' if ok else 'FAILED')
+    def closed(k, tr, role, d, why):                                   # 12 Dec: remember the reason by deal id (no effect on trading)
+        try: CL[d['id']] = dict(k=k, role=role, why=why, market=tr.get('market'), side=tr.get('side'), opened=tr.get('opened_at'), at=dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ'))
+        except Exception: pass
+    def save_cl():
+        try: save(CLOSE_FILE, dict(sorted(CL.items(), key=lambda kv: kv[1].get('at', ''))[-4000:]))
+        except Exception: pass
     def skip(code, k, why):
         T[k] = dict(market=code, state='not entered', why=why, at=stamp); note(code, 'skip', f'{k}: {why}', False)
     def open_ids(): return {d['id'] for tr in T.values() for r in ('part', 'rest') for d in [tr.get(r)] if d and d.get('open')}
@@ -300,7 +307,7 @@ def run_once(api=None, portal=PORTAL, now=None):
             for role in ('part', 'rest'):
                 d = tr.get(role)
                 if d and d.get('open') and d['id'] not in live:
-                    d['open'] = False; d['closed_by'] = 'Capital.com stop/target'; note(tr['market'], f'{role} closed on demo', k)
+                    d['open'] = False; d['closed_by'] = 'Capital.com stop/target'; closed(k, tr, role, d, 'Capital.com stop/target'); note(tr['market'], f'{role} closed on demo', k)
             if tr.get('state') == 'open' and not any((tr.get(r) or {}).get('open') for r in ('part', 'rest')) and any(tr.get(r) for r in ('part', 'rest')):
                 tr['state'] = 'closed'
         # 1b) ADOPT: an untracked demo position that matches an open desk row (state lost / order answer lost) becomes ours again
@@ -400,7 +407,7 @@ def run_once(api=None, portal=PORTAL, now=None):
                 d = tr.get(role)
                 if d and d.get('open') and (k, role) not in done_c:
                     ok, msg = api.close(d['id']) if d['id'] in live else (True, 'already gone')
-                    if ok: T[k][role]['open'] = False; T[k][role]['closed_by'] = why; done_c.add((k, role))
+                    if ok: T[k][role]['open'] = False; T[k][role]['closed_by'] = why; done_c.add((k, role)); closed(k, tr, role, d, why)
                     note(tr['market'], f'close {role}', f'{k} ({why}) {"" if ok else msg}', ok)
             if not any((T[k].get(r) or {}).get('open') for r in ('part', 'rest')): T[k]['state'] = 'closed'
         # 3) stop moves
@@ -486,10 +493,10 @@ def run_once(api=None, portal=PORTAL, now=None):
         cut = (now - dt.timedelta(days=4)).strftime('%Y-%m-%d')
         st['trades'] = {k: v for k, v in T.items() if v.get('state') == 'open' or k.split('|')[1] >= cut}
         st['risk_usd'] = RISK_USD; st['open_positions'] = len(open_ids()); st['open_risk_aed'] = round(open_risk(), 2)
-        save(STATE_FILE, st); save(LOG_FILE, log[-400:])
+        save(STATE_FILE, st); save(LOG_FILE, log[-400:]); save_cl()
         return 'ok' if on else 'off (managing open trades)'
     except Exception as ex:
         note('ALL', 'error', f'{type(ex).__name__}: {str(ex)[:200]}', False); _API[0] = None
-        try: save(STATE_FILE, st); save(LOG_FILE, log[-400:])
+        try: save(STATE_FILE, st); save(LOG_FILE, log[-400:]); save_cl()
         except Exception: pass
         return 'error'
