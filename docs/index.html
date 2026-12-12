@@ -2,7 +2,7 @@
 <html lang="en" data-theme="graphite">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="v81">
+<meta name="build" content="v85">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trading Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -157,6 +157,10 @@ body{min-height:100vh;transition:background .5s,color .5s}
 .fe .tm{color:var(--dim);font-weight:600;font-size:11.5px}
 .fe b{font-weight:600}
 .fe small{display:block;color:var(--dim);font-size:11px;margin-top:2px}
+.fe small .why{color:var(--txt,inherit);font-weight:600}.fe small .why.tp{color:var(--buy)}.fe small .why.sl{color:var(--sell)}
+.hbw{color:var(--dim);font-size:10.5px;margin-left:6px}.hbw .why.tp{color:var(--buy)}.hbw .why.sl{color:var(--sell)}
+.sa-h{padding:12px 16px;font-size:14px;border-bottom:1px solid var(--line);background:var(--panel2)}.sa{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:11px 16px 11px 13px;border-bottom:1px solid var(--line);border-left:4px solid var(--dim)}.sa-w{font-size:17px;font-weight:700}.sa-p{font-size:17px;font-weight:700;text-align:right}.sa-d{grid-column:1/-1;font-size:12.5px;color:var(--mute)}.sa-d b{color:var(--ink)}.sa.tp{border-left-color:var(--buy)}.sa.tp .sa-w{color:var(--buy)}.sa.sl{border-left-color:var(--sell)}.sa.sl .sa-w{color:var(--sell)}.sa.de{border-left-color:var(--gold)}.sa.de .sa-w{color:var(--gold)}.sa.op{border-left-color:var(--gold2)}.sa.op .sa-w{color:var(--gold2)}.sa.be .sa-w,.sa.dx .sa-w,.sa.cl .sa-w{color:var(--ink)}
+.fsum{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:10px 18px;border-bottom:1px solid var(--line);font-size:12.5px}.fsum b{font-size:15px}.fsum small{color:var(--dim);font-size:11px;flex-basis:100%}
 .fe .am{font-weight:600;font-variant-numeric:tabular-nums}
 .fi{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:7px;vertical-align:middle}
 .feedbox{max-height:760px;overflow:auto}
@@ -779,6 +783,8 @@ html .panel.flat::before{display:none!important}
 .sc-tr{grid-template-columns:minmax(0,1.4fr) 1fr 1fr 52px 48px minmax(130px,1.3fr)}
 .sc-tr .sq14{display:grid;grid-template-columns:repeat(14,1fr);gap:2px}.sc-tr .sq14 i{height:14px;border-radius:2px;background:color-mix(in srgb,var(--ink) 8%,transparent)}.sc-tr .sq14 i.g{background:var(--buy)}.sc-tr .sq14 i.r{background:var(--sell)}
 .sc-tr .sq14h{text-align:right}
+.sc-tr.mk5{grid-template-columns:minmax(0,1.3fr) 1fr 56px 78px 64px minmax(130px,1.3fr)}
+@media(max-width:700px){.sc-tr.mk5{grid-template-columns:minmax(0,1.3fr) 1fr 44px 64px 52px;gap:6px;font-size:13px}.sc-tr.mk5.hd{font-size:9.5px}}
 .hm .sq{grid-template-columns:repeat(14,1fr);gap:3px}.hm .sq i{aspect-ratio:auto;height:22px;border-radius:4px}
 .hm.ax .sq{display:grid!important}.hm.ax .sq span{text-align:center}.hm.ax .sq span.td{color:var(--ink);font-weight:700}
 @media(max-width:700px){.sc-tr{grid-template-columns:minmax(0,1.4fr) 1fr 1fr 44px}.sc-tr .sq14,.sc-tr .sq14h{display:none}.hm .sq i{height:20px}.hm .sq{gap:2px}}
@@ -1179,16 +1185,43 @@ function closedEntries(pos,cl,ds0){const Z=t=>Date.parse(/Z$/.test(t)?t:t+'Z'),o
   const col=d=>d==='BUY'?'var(--buy)':'var(--sell)';
   [...cl].sort((a,b)=>Z(a.t)-Z(b.t)).forEach(c=>{const ct=Z(c.t);let hit=null;
     for(const id in D){if(used.has(id)||PT.some(x=>x.id===id))continue;const d=D[id];if(String(d.epic).toUpperCase()!==String(c.name).toUpperCase()||!d.open_t)continue;if((d.closes||[]).some(x=>Math.abs(Z(x.t)-ct)<=120000)){hit=[id,d];break}}
-    if(hit){used.add(hit[0]);const d=hit[1];if(Z(d.open_t)>=ds)out.push({t:d.open_t,mk:nm(d.epic),verb:d.dir==='BUY'?'Bought':'Sold',sub:`size ${d.size} at ${fmt(d.entry,dp(d.epic))}`,sz:d.size,pxs:fmt(d.entry,dp(d.epic)),col:col(d.dir),side:d.dir});return}
+    if(hit){used.add(hit[0]);const d=hit[1];if(Z(d.open_t)>=ds)out.push({t:d.open_t,mk:nm(d.epic),verb:d.dir==='BUY'?'Bought':'Sold',sub:'',sz:d.size,pxs:fmt(d.entry,dp(d.epic)),col:col(d.dir),side:d.dir});return}
     const m=nm(c.name);let best=null;(window.__LT||[]).forEach(x=>{if(x.name!==m||used.has('L'+x.t)||x.t>ct||ct-x.t>864e5||x.t<ds)return;if(PT.some(p=>p.m===m&&p.d===x.dir&&Math.abs(p.t-x.t)<=6*6e4))return;if(!best||x.t>best.t)best=x});
-    if(best){used.add('L'+best.t);out.push({t:new Date(best.t).toISOString().slice(0,19),mk:m,verb:best.dir==='BUY'?'Bought':'Sold',sub:`desk signal at ${fmt(best.px,dp(c.name))}`,col:col(best.dir),side:best.dir})}});
+    if(best){used.add('L'+best.t);out.push({t:new Date(best.t).toISOString().slice(0,19),mk:m,verb:best.dir==='BUY'?'Bought':'Sold',sub:'',col:col(best.dir),side:best.dir})}});
   return out}
+/* 12 Dec: why each trade closed + how long it was held (Capital.com demo history + auto-trader close log) */
+function closeWhy(d,c,w){w=(w||'').toLowerCase();const s=c&&c.src,tol=Math.abs((d.entry||0)-(d.sl0!=null?d.sl0:d.entry||0))*0.05;
+  if(s==='TP')return['Target hit','tp'];
+  if(s==='SL'||(!s&&/stop\/target/.test(w))){let tp=false;if(!s&&d.tp!=null&&d.sl!=null&&c.level!=null)tp=Math.abs(c.level-d.tp)<Math.abs(c.level-d.sl);if(tp)return['Target hit','tp'];
+    if(d.sl0!=null&&d.sl!=null&&Math.abs(d.sl-d.sl0)>1e-9){if(Math.abs(d.sl-d.entry)<=tol)return['Break-even stop hit',''];const pr=d.dir==='BUY'?d.sl>d.entry:d.sl<d.entry;return[pr?'Locked-profit stop hit':'Moved stop hit',pr?'tp':'sl']}
+    return['Stop loss hit','sl']}
+  if(/eod|day-end|watchdog/.test(w))return['Day-end close',''];
+  if(/desk: stopped/.test(w))return['Desk stop reached (closed at market)','sl'];
+  if(/target/.test(w))return['Desk target reached (closed at market)','tp'];
+  if(/desk: be/.test(w))return['Break-even exit',''];
+  if(/lock/.test(w))return['Profit lock exit','tp'];
+  if(/revers/.test(w))return['Closed by opposite signal',''];
+  if(/trail/.test(w))return['Trailing exit',''];
+  if(/close_now|exit|closed/.test(w))return['Desk exit signal',''];
+  if(/left over/.test(w))return['Left over from an earlier day',''];
+  if(/row gone/.test(w))return['Desk trade removed',''];
+  if(s==='SYSTEM')return['Closed by Capital.com',''];
+  if(s==='USER')return['Closed by the auto-trader',''];
+  return['Reason not recorded','']}
+function heldFor(ms){const m=Math.max(0,Math.round(ms/6e4)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d?d+'d '+h+'h':h?h+'h '+String(m%60).padStart(2,'0')+'m':m+'m'}
+function closeInfo(c,used){const Z=t=>Date.parse(/Z$/.test(t)?t:t+'Z'),D=(ACTD&&ACTD.deals)||{},ct=Z(c.t);let best=null;
+  for(const id in D){const d=D[id];if(String(d.epic).toUpperCase()!==String(c.name).toUpperCase())continue;(d.closes||[]).forEach((x,i)=>{const key=id+'#'+i,dt=Math.abs(Z(x.t)-ct);if(dt<=120000&&!used.has(key)&&(!best||dt<best.dt))best={id,d,x,key,dt}})}
+  if(!best)return null;used.add(best.key);const w=(CLOG[best.id]||{}).why,r=closeWhy(best.d,best.x,w);
+  return {why:r[0],cls:r[1],d:best.d,held:best.d.open_t?heldFor(ct-Z(best.d.open_t)):''}}
+ function rCat(lab){if(/Target|Locked-profit|Profit lock/.test(lab))return'tp';if(/Stop loss|Desk stop|Moved stop/.test(lab))return'sl';if(/Break-even/.test(lab))return'be';if(/Day-end|Left over/.test(lab))return'de';if(/not recorded/.test(lab))return'cl';return'dx'}
+ const RW={tp:'TP hit',sl:'SL hit',be:'Break-even',de:'Day end',dx:'Desk exit',cl:'Closed'};
  function rFeed0(pos,cl,W){
   const ev=[];
-  pos.forEach(p=>ev.push({t:p.opened,mk:nm(p.epic),verb:p.direction==='BUY'?'Bought':'Sold',sub:`size ${p.size} at ${fmt(p.level,dp(p.epic))}`,sz:p.size,pxs:fmt(p.level,dp(p.epic)),col:p.direction==='BUY'?'var(--buy)':'var(--sell)',side:p.direction}));
+  pos.forEach(p=>ev.push({t:p.opened,mk:nm(p.epic),verb:p.direction==='BUY'?'Bought':'Sold',sub:'',sz:p.size,pxs:fmt(p.level,dp(p.epic)),col:p.direction==='BUY'?'var(--buy)':'var(--sell)',side:p.direction}));
   try{closedEntries(pos,cl,W&&W.s).forEach(e=>ev.push(e))}catch(e){}
-  cl.forEach(c=>ev.push({t:c.t,mk:nm(c.name),verb:'Closed',sub:c.note||'Trade closed',amt:c.amount,col:c.amount>=0?'var(--buy)':'var(--sell)',side:'CLOSE'}));
-  {const Zt=t=>Date.parse(/Z$/.test(t)?t:t+'Z'),M=[];ev.filter(e=>e.sz!=null).sort((x,y)=>Zt(x.t)-Zt(y.t)).forEach(e=>{const g=M.find(o=>o.mk===e.mk&&o.side===e.side&&Math.abs(Zt(o.t)-Zt(e.t))<=180000);if(g){g.szs.push(e.sz);g.sub=g.szs.length+' positions · size '+g.szs.join(' + ')+' at '+g.pxs;g.gone=(g.gone||[]).concat(e)}else M.push(Object.assign(e,{szs:[e.sz]}))});
+  {const U=new Set();[...cl].sort((a,b)=>Date.parse(a.t)-Date.parse(b.t)).forEach(c=>{let ci=null;try{ci=closeInfo(c,U)}catch(e){}
+    ev.push({t:c.t,mk:nm(c.name),verb:'Closed',sub:ci?(k=>`<span class="why ${k==='tp'?'tp':k==='sl'?'sl':''}">${RW[k]}</span>${ci.held?' · '+ci.held:''}`)(rCat(ci.why)):'',k:ci?rCat(ci.why):'cl',amt:c.amount,col:c.amount>=0?'var(--buy)':'var(--sell)',side:'CLOSE'})})}
+  {const Zt=t=>Date.parse(/Z$/.test(t)?t:t+'Z'),M=[];ev.filter(e=>e.sz!=null).sort((x,y)=>Zt(x.t)-Zt(y.t)).forEach(e=>{const g=M.find(o=>o.mk===e.mk&&o.side===e.side&&Math.abs(Zt(o.t)-Zt(e.t))<=180000);if(g){g.szs.push(e.sz);g.sub='';g.gone=(g.gone||[]).concat(e)}else M.push(Object.assign(e,{szs:[e.sz]}))});
     for(let i=ev.length-1;i>=0;i--){const e=ev[i];if(e.sz!=null&&!M.includes(e))ev.splice(i,1)}}
   ev.sort((a,b)=>new Date(b.t+'Z')-new Date(a.t+'Z'));
   const hk=e=>{const d=new Date(e.t.endsWith('Z')?e.t:e.t+'Z');return {h:+d.toLocaleTimeString('en-GB',{timeZone:'Asia/Karachi',hour:'2-digit',hour12:false})%24,lab:d.toLocaleTimeString('en-US',{timeZone:'Asia/Karachi',hour:'numeric'}).toLowerCase().replace(' ','')}};
@@ -1196,18 +1229,20 @@ function closedEntries(pos,cl,ds0){const Z=t=>Date.parse(/Z$/.test(t)?t:t+'Z'),o
   G.forEach(g=>{g.net=g.ev.reduce((s,e)=>s+(e.amt||0),0);g.n=g.ev.length;g.opens=g.ev.filter(e=>e.amt==null).length});
   const am=e=>e.amt!=null?`<span class="am num ${e.amt>=0?'pos':'neg'}">${e.amt>=0?'+':''}${fmt(e.amt)}</span>`:'<span></span>';
   const nt=g=>g.net?`<b class="num ${g.net>=0?'pos':'neg'}">${g.net>=0?'+':''}${fmt(g.net)}</b>`:`<b class="num" style="color:var(--dim)">${g.opens} in</b>`;
-  const line=e=>`<div class="fe"><span class="tm num">${dub(e.t)}</span><div><span class="fi" style="background:${e.col}"></span>${e.verb} <b>${e.mk}</b><small>${e.sub}</small></div>${am(e)}</div>`;
+  const line=e=>`<div class="fe"><span class="tm num">${dub(e.t)}</span><div><span class="fi" style="background:${e.col}"></span>${e.verb==='Closed'?'':e.verb+' '}<b>${e.mk}</b>${e.sub?'<small>'+e.sub+'</small>':''}</div>${am(e)}</div>`;
   const f=document.getElementById('feed'),mode=CFG.act;let h='';
+  const sum=(()=>{const op=ev.filter(e=>e.verb==='Bought'||e.verb==='Sold'),cs=ev.filter(e=>e.verb==='Closed');if(!op.length&&!cs.length)return'';const n=k=>cs.filter(e=>e.k===k).length;
+    return `<div class="fsum"><span><b class="num">${op.length||cs.length}</b> ${(op.length||cs.length)===1?'trade':'trades'}</span><span class="pos"><b class="num">${n('tp')}</b> TP hit</span><span class="neg"><b class="num">${n('sl')}</b> SL hit</span>${n('de')?`<span><b class="num">${n('de')}</b> day end</span>`:''}</div>`})();
   if(mode==='bars'){const mx=Math.max(...G.map(g=>Math.abs(g.net)),1);
-    h=G.map(g=>`<div class="hb"><div class="hbh"><span class="hl2">${g.lab}</span><div class="hbar"><i style="width:${g.net?Math.max(6,Math.abs(g.net)/mx*100):0}%;background:${g.net>=0?'var(--buy)':'var(--sell)'}"></i></div>${nt(g)}</div>${g.ev.map(e=>`<div class="hbe"><span class="num">${dub(e.t)}</span><span class="sd ${e.side==='BUY'?'buy':e.side==='SELL'?'sell':'waiting'}">${e.side}</span><b>${e.mk}</b>${am(e)}</div>`).join('')}</div>`).join('')}
-  else if(mode==='timeline'){h=`<div class="tlv2">`+G.map(g=>`<div class="tg"><div class="tgh"><i class="tgd"></i><span>${g.lab}</span>${nt(g)}</div>${g.ev.map(e=>`<div class="tge"><span class="num dim">${dub(e.t)}</span><span><i class="fi" style="background:${e.col}"></i>${e.verb} <b>${e.mk}</b><small>${e.sub}</small></span>${am(e)}</div>`).join('')}</div>`).join('')+`</div>`}
-  else if(mode==='cards'){h=`<div class="hcs">`+G.map(g=>`<div class="hc"><div class="hch"><span class="hl2">${g.lab}</span><span class="dim">${g.n} ${g.n>1?'events':'event'}</span>${nt(g)}</div>${g.ev.map(e=>`<div class="hce"><span class="num dim">${dub(e.t)}</span><span class="sd ${e.side==='BUY'?'buy':e.side==='SELL'?'sell':'waiting'}">${e.side}</span><b>${e.mk}</b>${am(e)}</div>`).join('')}</div>`).join('')+`</div>`}
+    h=G.map(g=>`<div class="hb"><div class="hbh"><span class="hl2">${g.lab}</span><div class="hbar"><i style="width:${g.net?Math.max(6,Math.abs(g.net)/mx*100):0}%;background:${g.net>=0?'var(--buy)':'var(--sell)'}"></i></div>${nt(g)}</div>${g.ev.map(e=>`<div class="hbe"><span class="num">${dub(e.t)}</span><span class="sd ${e.side==='BUY'?'buy':e.side==='SELL'?'sell':'waiting'}">${e.side}</span><b>${e.mk}</b>${e.side==='CLOSE'&&e.sub?'<small class="hbw">'+e.sub+'</small>':''}${am(e)}</div>`).join('')}</div>`).join('')}
+  else if(mode==='timeline'){h=`<div class="tlv2">`+G.map(g=>`<div class="tg"><div class="tgh"><i class="tgd"></i><span>${g.lab}</span>${nt(g)}</div>${g.ev.map(e=>`<div class="tge"><span class="num dim">${dub(e.t)}</span><span><i class="fi" style="background:${e.col}"></i>${e.verb==='Closed'?'':e.verb+' '}<b>${e.mk}</b>${e.sub?'<small>'+e.sub+'</small>':''}</span>${am(e)}</div>`).join('')}</div>`).join('')+`</div>`}
+  else if(mode==='cards'){h=`<div class="hcs">`+G.map(g=>`<div class="hc"><div class="hch"><span class="hl2">${g.lab}</span><span class="dim">${g.n} ${g.n>1?'events':'event'}</span>${nt(g)}</div>${g.ev.map(e=>`<div class="hce"><span class="num dim">${dub(e.t)}</span><span class="sd ${e.side==='BUY'?'buy':e.side==='SELL'?'sell':'waiting'}">${e.side}</span><b>${e.mk}</b>${e.side==='CLOSE'&&e.sub?'<small class="hbw">'+e.sub+'</small>':''}${am(e)}</div>`).join('')}</div>`).join('')+`</div>`}
   else if(mode==='chart'){const hrs=G.map(g=>g.h),lo=Math.min(...hrs,9),hi=Math.max(...hrs,13),span=[];for(let x=lo;x<=hi;x++)span.push(x);
     const mx=Math.max(...G.map(g=>g.n),1),nm2=x=>{const r=x%12||12;return r+(x<12?'a':'p')};
     h=`<div class="hch2"><div class="sec">Events per hour · green = net up, red = net down</div><div class="hcol">${span.map(x=>{const g=G.find(z=>z.h===x),n=g?g.n:0,c=!g?'transparent':g.net>0?'var(--buy)':g.net<0?'var(--sell)':'var(--dim)';return `<div class="hcc"><div class="hcb" style="height:${n/mx*100}%;background:${c}" title="${g?g.lab+' · '+n+' events':''}"></div><small>${nm2(x)}</small></div>`}).join('')}</div></div>`+G.map(g=>`<div class="fh"><span>${g.lab}</span>${nt(g)}</div>`+g.ev.map(line).join('')).join('')}
   else h=G.map(g=>`<div class="fh"><span>${g.lab}</span>${nt(g)}</div>`+g.ev.map(line).join('')).join('');
   if(!ev.length)h='<div class="fempty">No trades on this day</div>';
-  f.innerHTML=h;
+  f.innerHTML=sum+h;
 }
 function dayWin(d){const s=Date.UTC(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10))-2*36e5;return {s,e:s+864e5}}
 function dayStr(ms){return new Date(ms+4*36e5).toISOString().slice(0,10)}
@@ -1332,7 +1367,9 @@ const aed=v=>`${sgn(v)}${fmt(Math.abs(v))}`;
 const dlab=k=>{const d=new Date(k+'T00:00:00Z');return d.getUTCDate()+' '+MON[d.getUTCMonth()]};
 const tdub=d=>d.toLocaleTimeString('en-US',{timeZone:'Asia/Karachi',hour:'numeric',minute:'2-digit'}).toLowerCase();
 let ACTD={deals:{}};const dec=v=>(String(v).split('.')[1]||'').length,fp=v=>v==null?'none':(+v).toFixed(dec(v));
-async function loadActs(){try{const j=await fetch('https://arslanmehdi1214-droid.github.io/gold-alerts/demo_acts.json?b='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(j&&j.deals){ACTD=j;if(typeof renderAn==='function'&&document.getElementById('an'))renderAn()}}catch(e){}}
+async function loadActs(){try{const j=await fetch('https://arslanmehdi1214-droid.github.io/gold-alerts/demo_acts.json?b='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(j&&j.deals){ACTD=j;if(typeof renderAn==='function'&&document.getElementById('an'))renderAn();try{feedDraw()}catch(e){}}}catch(e){}
+ try{const c=await fetch('https://arslanmehdi1214-droid.github.io/gold-alerts/close_log.json?b='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(c&&typeof c==='object'){CLOG=c;try{feedDraw()}catch(e){}}}catch(e){}}
+let CLOG={};
 function dxPair(rows){const D=ACTD.deals||{},cl=[];let n=0;for(const id in D){const d=D[id];for(const c of d.closes||[]){if(c.level==null)continue;cl.push({d,c,i:n++,ct:new Date(/Z$/.test(c.t)?c.t:c.t+'Z').getTime(),sz:+c.size||0,ep:String(d.epic).toUpperCase()})}}
  rows.forEach(r=>{r.dx=null;r.cands=cl.length?cl.filter(k=>k.ep===String(r.raw).toUpperCase()&&Math.abs(k.ct-r.t.getTime())<=15000):[]});
  const G={};rows.forEach(r=>{if(r.cands.length){const s=r.cands.map(k=>k.i).join(',');(G[s]=G[s]||[]).push(r)}});
@@ -1411,6 +1448,12 @@ function renderSc(){
     let c=0;const pts=[0].concat(rs.map(r=>(c+=r.aed)));
     return {k,rs,a,w,t,s,dots,pts,dm,streak}}).sort((x,y)=>y.a.net-x.a.net);
   const act=M.filter(m=>m.a.n);window.__scLosers=act.filter(m=>m.a.net<0).map(m=>m.k);const tot=st(R),w7=st(R.filter(r=>r.k>=-6)),tod=st(R.filter(r=>r.k===0));
+  // 12 Dec v85: per-market desk stats (desk journals since 1 Nov): trades, hit target, closed in profit, where it loses
+  const DS={},l7=dayStr(Date.now()-2*36e5-6*864e5);(window.__JR||[]).forEach(x=>{const o=DS[x.k]=DS[x.k]||{n:0,t:0,p:0,st:0,stw:0,stc:0,eod:0,eodw:0,eodc:0,be:0,bew:0},w=x.d>=l7;o.n++;if(scCls(x.st)==='t')o.t++;if(x.r>0.02)o.p++;
+    if(x.r<-.3&&x.st==='stopped'){o.st++;o.stc+=x.r;if(w)o.stw++}else if(x.r<-.3&&x.st==='eod'){o.eod++;o.eodc+=x.r;if(w)o.eodw++}else if(['be','lock','day lock'].includes(x.st)&&x.r<=.15){o.be++;if(w)o.bew++}});
+  const dsT=k=>{const o=DS[k];return !o||!o.n?'—':o.t?pc(o.t/o.n):'no target'},dsP=k=>{const o=DS[k];return o&&o.n?pc(o.p/o.n):'—'};
+  const lossLine=k=>{const o=DS[k];if(!o||o.n<10)return 'Too few trades to tell yet.';const c=[[o.st,o.stw,'hit the first stop',o.stc],[o.eod,o.eodw,'closed at day end in a loss',o.eodc],[o.be,o.bew,'gave the profit back and closed at entry',o.be>=.4*o.n?-.3*o.be:0]].filter(x=>x[0]>=3&&x[3]<0).sort((x,y)=>x[3]-y[3]);
+    return c.length?`${c[0][0]} of ${o.n} ${c[0][2]}${c[0][1]?` · ${c[0][1]} this week`:''}`:'No repeated loss pattern.'};
   const ring=(f,cls,inner)=>`<div class="rg"><svg viewBox="0 0 50 50"><circle class="bg" cx="25" cy="25" r="21"/><circle class="fg ${cls||''}" cx="25" cy="25" r="21" style="--a:${Math.max(0,Math.min(1,f))*131.9}"/></svg><div class="t">${inner}</div></div>`;
   const mx=Math.max(...act.map(m=>Math.abs(m.a.net)),1);
   // account, cap, open trades
@@ -1468,19 +1511,19 @@ function renderSc(){
     const mix=et?`<div class="sc-nd" style="margin-top:10px">How trades ended · desk since 1 Nov · ${et} trades<div class="xm">${['t','m','s','e','o'].map((q,j)=>ex[q]?`<i class="${q}" style="width:${(ex[q]/et*100).toFixed(1)}%;--d:${(.4+j*.08).toFixed(2)}s" title="${ex[q]}"></i>`:'').join('')}</div><div class="xl"><span class="t">Hit target ${Math.round(ex.t/et*100)}%</span><span class="m">Moved to entry ${Math.round(ex.m/et*100)}%</span><span class="s">Stopped ${Math.round(ex.s/et*100)}%</span><span class="e">Day end ${Math.round(ex.e/et*100)}%</span></div></div>`:'';
     return `<div class="sc-card" style="--d:${d}">
      <div class="sc-th"><b>${m.k}</b><span class="st ${m.s[1]}">${m.s[0]}</span></div>
-     <div class="sc-mid"><div><div class="sc-n num ${cl(a.net)}"><span data-cu="${a.net.toFixed(2)}">0</span><small>AED</small></div><div class="sc-d">all time · ${a.n} deals · ${a.g} of ${a.d} days green</div></div>
+     <div class="sc-mid"><div><div class="sc-n num ${cl(a.net)}"><span data-cu="${a.net.toFixed(2)}">0</span><small>AED</small></div><div class="sc-d">demo account, all time</div></div>
       <svg class="sc-sp" viewBox="0 0 110 40" preserveAspectRatio="none"><line class="z" x1="0" x2="110" y1="${Y(0).toFixed(1)}" y2="${Y(0).toFixed(1)}"/><path class="ar" d="${AR}" fill="${col}"/><path class="ln" pathLength="400" d="${L}" stroke="${col}"/></svg></div>
-     <div class="sc-tri"><div>${ring(has||0,okn?'':'neg',`${pc(has)}`)}<div class="l">In profit</div></div><div><div class="x num ${a.pf!=null&&a.pf<1?'neg':''}">${pfv}</div><div class="l">Profit factor</div></div><div><div class="x num">${a.g}<small style="font-size:12px;color:var(--dim);font-weight:600">/${a.d}</small></div><div class="l">Green days</div></div></div>
-     <div class="sc-wl">Average deal size<div class="r"><span>Win</span><i style="width:${(a.aw/wm*100).toFixed(0)}%;background:var(--buy)"></i><b class="num">+${fmt(a.aw,1)}</b></div><div class="r"><span>Loss</span><i style="width:${(a.al/wm*100).toFixed(0)}%;background:var(--sell)"></i><b class="num">−${fmt(a.al,1)}</b></div></div>
-     <div class="sc-nd">${okn?'Clears':'Misses'} break-even: needs <b class="${okn?'pos':'neg'}">${pc(need)}</b> in profit, has <b>${pc(has)}</b><div class="tk"><div class="fl" style="width:${(has*100).toFixed(0)}%;background:${okn?'var(--buy)':'var(--sell)'}"></div><div class="mk" style="left:${(need*100).toFixed(0)}%"></div></div></div>
-     ${mix}${cmp}
+     <div class="sc-tri"><div><div class="x num">${DS[m.k]&&DS[m.k].n?DS[m.k].n:'—'}</div><div class="l">Trades</div></div><div><div class="x num">${dsT(m.k)}</div><div class="l">Hit target</div></div><div><div class="x num">${dsP(m.k)}</div><div class="l">In profit</div></div></div>
+     ${mix}<div class="sc-nd" style="margin-top:10px">Where it loses · ${lossLine(m.k)}</div>
      <div class="sc-dots">${m.dots.map((x,j)=>`<i class="${x}" style="--d:${(.4+i*.09+j*.03).toFixed(2)}s"></i>`).join('')}</div><div class="sc-dl"><span>14 days ago</span><span>today</span></div>
      <div class="sc-chp"><span>Today<b class="num ${cl(m.t.net)}">${m.t.n?aed(m.t.net):'—'}</b></span><span>7 days<b class="num ${cl(m.w.net)}">${m.w.n?aed(m.w.net):'—'}</b></span></div></div>`};
   const cr=[['Bitcoin','Research: 3 ideas tested, none held up after costs. Nothing trades on the demo.'],['Ethereum','Research: first real edge found (prior-day breakout beats random in both eras). Not a passed engine yet, so nothing trades.']];
   const rs=cr.map((c,q)=>`<div class="sc-card off" style="--d:${(.15+(M.length+q)*.09).toFixed(2)}s"><div class="sc-th"><b>${c[0]}</b><span class="st">Research only</span></div><div class="sc-q"><span class="sc-pu"></span>${c[1]}</div></div>`).join('');
   SC.open=SC.open||{};
-  const rowsH=M.filter(m=>m.a.n).map(m=>{const a=m.a,o=!!SC.open[m.k];return `<div><div class="sc-tr" data-open="${m.k}"><b class="nm"><i class="dt ${m.s[1]}"></i>${m.k}</b><span class="r num ${cl(a.net)}">${aed(a.net)}</span><span class="r num ${m.t.n?cl(m.t.net):''}">${m.t.n?aed(m.t.net):'—'}</span><span class="r num">${pc(a.win)}</span><span class="r num pfc ${a.pf!=null&&a.pf<1?'neg':''}">${a.pf==null?'—':fmt(a.pf)}</span><span class="sq14">${sq14(m.dm)}</span></div></div>`}).join('');
-  const tbl=`<div class="sc-tb sc-sec" style="--d:.1s"><div class="sc-tr hd"><span>Market</span><span class="r">Net AED</span><span class="r">Today</span><span class="r">In profit</span><span class="r pfc">PF</span><span class="sq14h">Last 14 days</span></div>${rowsH}</div>`;
+  const rowsH=M.filter(m=>m.a.n).map(m=>{const a=m.a,o=DS[m.k];return `<div><div class="sc-tr mk5" data-open="${m.k}"><b class="nm"><i class="dt ${m.s[1]}"></i>${m.k}</b><span class="r num ${cl(a.net)}">${aed(a.net)}</span><span class="r num">${o&&o.n?o.n:'—'}</span><span class="r num">${dsT(m.k)}</span><span class="r num">${dsP(m.k)}</span><span class="sq14">${sq14(m.dm)}</span></div></div>`}).join('');
+  const tbl=`<div class="sc-tb sc-sec" style="--d:.1s"><div class="sc-tr mk5 hd"><span>Market</span><span class="r">Net AED</span><span class="r">Trades</span><span class="r">Hit target</span><span class="r">In profit</span><span class="sq14h">Last 14 days</span></div>${rowsH}</div>`;
+  const whereH=`<div class="sc-box sc-sec mkw" style="--d:.15s"><div class="sec">Where each market loses</div>${M.filter(m=>m.a.n).map(m=>`<div class="cpl tap" data-open="${m.k}"><b>${m.k}</b> · ${lossLine(m.k)}</div>`).join('')}</div>`;
+  const mkNote=`<div class="note" style="border-top:0;padding:10px 4px 0">Net AED = real Capital.com demo deals. Trades, hit target and in profit = desk trades since 1 Nov (${(window.__JR||[]).length} closed). Hit target = the trade reached its final target. In profit = closed above entry (a sell: below). Trading day starts 3:00 am Pakistan time.</div>`;
   const more=`<button class="sc-more" data-more="1">${SC.more?'Hide extra detail ▲':'More detail ▼  what-if · heatmap · best hours · research'}</button>`+(SC.more?whatif+heat+when+`<div class="sc-g">${rs}</div>`:'');
   const noteFull=`<div class="note" style="border-top:0;padding:10px 4px 0">Source: ${R.length} real Capital.com demo deals in AED. MT4 numbers are each market's own test, so compare direction, not exact values. Dot next to a market: green = up overall and this week · amber = few trades or cooling · red = losing. Trading day starts 2:00 am Dubai.</div>`;
   const ovHero=hero+tbl;
@@ -1519,7 +1562,7 @@ function renderSc(){
   const moreBtn=`<button class="sc-more" data-more="1">${SC.more?'Hide detail ▲':'More detail ▼'}</button>`;
   const notesBtnS=`<button class="sc-more" data-notes="1">${SC.notes?'Hide notes ▲':'What to improve ▼'}</button>`;
   const notesBtn=`<button class="sc-more" data-notes="1">${SC.notes?'Hide learning ▲':'Learning ▼'}</button>`;
-  const allBody=ovHero+`<div class="sc-btns">${notesBtn}${moreBtn}</div>`+(SC.more?whatif+heat+when+noteFull:'');
+  const allBody=ovHero+whereH+mkNote;
   const mkb=document.getElementById('mkr');
   if(mkb){const list=M.map(m=>m.k).concat(['Bitcoin','Ethereum']);if(!SC.sel||(SC.sel!=='__ALL'&&!list.includes(SC.sel)))SC.sel='__ALL';
     const cur=M.find(m=>m.k===SC.sel);
@@ -1531,13 +1574,13 @@ function renderSc(){
       let pxb='';if(sm&&sm.spark&&sm.spark.length>3){const sp=sm.spark,l=sp[sp.length-1],f=sp[0],pct=sm.change!=null?sm.change/(sm.price-sm.change)*100:(l-f)/f*100,up=pct>=0,d=dp(sm.code);
         pxb=`<div class="sc-box" style="margin-bottom:12px"><div class="sec">${cur.k} price <span>${sm.state==='closed'?'market closed':'live'}</span></div><div class="sc-big2 num"><span id="p_${sm.code}">${fmt(sm.price,d)}</span><small class="${up?'pos':'neg'}">${up?'+':''}${pct.toFixed(2)}%</small></div>${chartBox(sp,up,110,{grid:1,hl:1,d,fill:.3,sw:2})}</div>`}
       const cc=coach(cur),adv=`<div class="sc-box" style="margin-bottom:12px"><div class="sec">What to improve <span class="${cc.lv}">${cc.head}</span></div>${(window.__CJ&&window.__CJ.markets&&window.__CJ.markets[cur.k])?`<div class="cpl"><span class="lv">Claude</span>${esc(window.__CJ.markets[cur.k])}</div>`:''}${cc.I.slice(0,3).map(x=>`<div class="cpl"><span class="lv">${x[0]}</span>${x[1]}</div>`).join('')}</div>`;
-      body=pxb+`${mp.length?`<div class="sc-box" style="margin-bottom:12px"><div class="sec">${cur.k} · open trade</div>${op}</div>`:''}<div class="sc-g" style="grid-template-columns:1fr">${card(cur,0)}</div>${notesBtnS}${SC.notes?adv:''}`}
+      body=pxb+`${mp.length?`<div class="sc-box" style="margin-bottom:12px"><div class="sec">${cur.k} · open trade</div>${op}</div>`:''}<div class="sc-g" style="grid-template-columns:1fr">${card(cur,0)}</div>${mkNote}`}
     else{const c=cr.find(x=>x[0]===SC.sel);body=c?`<div class="sc-card off"><div class="sc-th"><b>${c[0]}</b><span class="st">Research only</span></div><div class="sc-q"><span class="sc-pu"></span>${c[1]}</div></div>`:''}
     const mh=chips+body;if(mkb.__h!==mh){mkb.__h=mh;mkb.innerHTML=mh;scFinal()}
     const want=SC.sel==='__ALL'?'ALL':(cur?SC.sel:null),pn=document.getElementById('analytics');if(pn)pn.style.display=(want||window.__tab==='an')?'':'none';
     if(want&&window.__tab!=='an'&&AN.m!==want){AN.m=want;AN.all=false;if(typeof renderAn==='function')setTimeout(renderAn,0)}}
   try{renderLearn()}catch(e){}
-  {const lp=document.getElementById('lrnp');if(lp)lp.style.display=SC.notes?'':'none';const pm=document.getElementById('pane-mk');if(pm)pm.classList.toggle('more',!!SC.more)}
+  {const lp=document.getElementById('lrnp');if(lp)lp.style.display='none';const pm=document.getElementById('pane-mk');if(pm)pm.classList.toggle('more',!!SC.more)}
   const scl=document.getElementById('scl');if(scl&&scl.__h!==live){scl.__h=live;scl.innerHTML=live;scFinal()}
 
   if(box.__h===html)return;box.__h=html;box.innerHTML=html;
