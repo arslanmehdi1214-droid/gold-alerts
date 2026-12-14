@@ -1,15 +1,15 @@
 {
- "balance": 1509.89,
+ "balance": 1513.15,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-14",
-  "pl": 55.38,
+  "pl": 61.9,
   "start_balance": 1482.2,
   "start_equity": 1483.7,
   "stopped": false
  },
- "open_positions": 5,
- "open_risk_aed": 237.33,
+ "open_positions": 6,
+ "open_risk_aed": 311.33,
  "risk_usd": 13.614703880190607,
  "trades": {
   "BRENT|2026-12-11|11:48 am|SELL|Rule C \u00b7 20-day range break": {
@@ -252,6 +252,26 @@
    "market": "GOLD",
    "state": "not entered",
    "why": "desk trade seen 840 min after entry, status close_now"
+  },
+  "GOLD|2026-12-14|12:02 pm|SELL|U2 round": {
+   "desk_price": 3698.34,
+   "market": "GOLD",
+   "opened_at": "Mon 14 Dec 12:03 PM",
+   "overnight": false,
+   "part_x": 0.0,
+   "px_adj": 0.0,
+   "rest": {
+    "id": "00000000-7acd-e43b-0495-7fc60004511e",
+    "level": 3700.17,
+    "open": true,
+    "size": 0.35,
+    "tp": null
+   },
+   "risk_aed": 74.0,
+   "risk_usd": 20.42,
+   "side": "SELL",
+   "state": "open",
+   "stop": 3755.91
   },
   "GOLD|2026-12-14|8:00 am|SELL|N2 near100": {
    "desk_price": 3703.61,
