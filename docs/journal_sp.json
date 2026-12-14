@@ -3565,7 +3565,17 @@
    "picks_seen": {
     "2026-12-14 16:31:00|1": "2026-12-14 16:32:13.589545"
    },
-   "legs_frozen": [],
+   "legs_frozen": [
+    {
+     "t": "2026-12-14 16:32:00",
+     "dir": 1,
+     "src": 0,
+     "name": "Nasdaq signal copied",
+     "leg": 1,
+     "entry": 7093.9,
+     "sd": 96.7714285714286
+    }
+   ],
    "stress": false,
    "v3": false,
    "v4": false,
@@ -3593,17 +3603,43 @@
    "date": "2026-12-14",
    "rules": "v1.27",
    "label": "Mon 14 Dec",
-   "side": null,
-   "trades": [],
+   "side": "BUY",
+   "trades": [
+    {
+     "time": "6:32 pm",
+     "side": "BUY",
+     "name": "Nasdaq signal copied",
+     "src": "Nasdaq",
+     "leg": 1,
+     "night": false,
+     "price": 7093.9,
+     "entry": 7093.9,
+     "stop": 6997.1,
+     "stop0": 6997.1,
+     "stop_pts": 96.8,
+     "half_px": null,
+     "half": false,
+     "size": "full",
+     "status": "open",
+     "exit": null,
+     "exit_time": null,
+     "res": null,
+     "res_sized": null,
+     "r": null,
+     "r_sized": null,
+     "live": -5.4,
+     "spread": 0.8
+    }
+   ],
    "final": false
   }
  ],
  "summary": {
   "since": "26 Nov 2026",
   "weekdays": 13,
-  "trades": 11,
-  "days": 76.9,
-  "perday": 0.85,
+  "trades": 12,
+  "days": 84.6,
+  "perday": 0.92,
   "closed": 11,
   "win": 27.3,
   "pf": 0.14,
