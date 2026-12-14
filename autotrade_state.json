@@ -1,15 +1,15 @@
 {
- "balance": 1496.37,
+ "balance": 1498.15,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-14",
-  "pl": 28.34,
+  "pl": 31.9,
   "start_balance": 1482.2,
   "start_equity": 1483.7,
   "stopped": false
  },
- "open_positions": 1,
- "open_risk_aed": 49.23,
+ "open_positions": 3,
+ "open_risk_aed": 139.89,
  "risk_usd": 13.614703880190607,
  "trades": {
   "BRENT|2026-12-11|11:48 am|SELL|Rule C \u00b7 20-day range break": {
@@ -212,6 +212,26 @@
    "market": "GOLD",
    "state": "not entered",
    "why": "desk trade seen 840 min after entry, status close_now"
+  },
+  "GOLD|2026-12-14|8:00 am|SELL|N2 near100": {
+   "desk_price": 3703.61,
+   "market": "GOLD",
+   "opened_at": "Mon 14 Dec 8:01 AM",
+   "overnight": false,
+   "part_x": 0.0,
+   "px_adj": 0.0,
+   "rest": {
+    "id": "00000000-7acc-0734-0495-7fc60004511e",
+    "level": 3703.72,
+    "open": true,
+    "size": 0.35,
+    "tp": null
+   },
+   "risk_aed": 74.0,
+   "risk_usd": 20.42,
+   "side": "SELL",
+   "state": "open",
+   "stop": 3761.18
   },
   "OIL|2026-12-10|5:16 am|SELL|Last week's high/low": {
    "at": "Thu 10 Dec 8:27 AM",
@@ -600,6 +620,26 @@
    "side": "BUY",
    "state": "closed",
    "stop": 161.041
+  },
+  "USDJPY|2026-12-14|8:00 am|SELL|Heikin-Ashi 7am": {
+   "desk_price": 161.403,
+   "market": "USDJPY",
+   "opened_at": "Mon 14 Dec 8:01 AM",
+   "overnight": false,
+   "part": {
+    "id": "00000000-7acc-074e-0495-7fc60004511e",
+    "level": 161.415,
+    "open": true,
+    "size": 1200.0,
+    "tp": 161.11
+   },
+   "part_x": 1.0,
+   "px_adj": 0.0,
+   "risk_aed": 16.66,
+   "risk_usd": 4.54,
+   "side": "SELL",
+   "state": "open",
+   "stop": 162.013
   }
  },
  "untracked_seen": {}
