@@ -4,27 +4,6 @@
   "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (left over from an earlier day) {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 21:00, 23:00",
   "market": "US100",
   "ok": false,
-  "t": "Fri 27 Nov 2:49 AM"
- },
- {
-  "action": "close rest",
-  "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (left over from an earlier day) {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 21:00, 23:00",
-  "market": "US100",
-  "ok": false,
-  "t": "Fri 27 Nov 2:49 AM"
- },
- {
-  "action": "close rest",
-  "detail": "GOLD|2026-11-26|2:17 pm|SELL|G14 sq2husd (left over from an earlier day) {\"errorCode\":\"Rejected. GOLD is currently closed. Timetable in place: UTC; Mon - 21:59, 23:00 -; Tue - 21:59, 23:00 -; Wed - 21:59, 23:00 -; Thu - 19:30, 23:00 ",
-  "market": "GOLD",
-  "ok": false,
-  "t": "Fri 27 Nov 2:50 AM"
- },
- {
-  "action": "close part",
-  "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (left over from an earlier day) {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 21:00, 23:00",
-  "market": "US100",
-  "ok": false,
   "t": "Fri 27 Nov 2:50 AM"
  },
  {
@@ -2798,5 +2777,26 @@
   "market": "USDJPY",
   "ok": true,
   "t": "Mon 14 Dec 8:01 AM"
+ },
+ {
+  "action": "OPEN BUY rest",
+  "detail": "GBPUSD|2026-12-14|12:00 pm|BUY|Layer 1 \u00b7 hedge funds crowded size 1800.0 at 1.28946 stop 1.28169 | trade risk 48.72 AED",
+  "market": "GBPUSD",
+  "ok": true,
+  "t": "Mon 14 Dec 12:01 PM"
+ },
+ {
+  "action": "OPEN BUY part",
+  "detail": "GBPUSD|2026-12-14|12:00 pm|BUY|Second trade \u00b7 small target, same side size 1800.0 at 1.28945 stop 1.28169 target 1.29053 | trade risk 48.72 AED",
+  "market": "GBPUSD",
+  "ok": true,
+  "t": "Mon 14 Dec 12:01 PM"
+ },
+ {
+  "action": "target moved to fill + desk distance",
+  "detail": "GBPUSD|2026-12-14|12:00 pm|BUY|Second trade \u00b7 small target, same side 1.29053 -> 1.29092 ",
+  "market": "GBPUSD",
+  "ok": true,
+  "t": "Mon 14 Dec 12:01 PM"
  }
 ]
