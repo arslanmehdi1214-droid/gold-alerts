@@ -236,7 +236,12 @@ def plan(code, cfg, e, rules):
     px = float(e['price']); stop0 = float(e.get('stop0') or e['stop']); dist = abs(px - stop0)
     if dist <= 0: return None
     usd_per_unit = (dist / px if cfg['quote'] == 'JPY' else dist) * rules['contract']
-    size = RISK_USD * weight(code, e) / usd_per_unit
+    risk_usd = RISK_USD * weight(code, e)
+    # 13 Dec 2026 (his 10 Dec rule): HARD cap on what one desk trade can lose at its first stop, all its positions together.
+    # Over the cap -> the trade is opened SMALLER, never skipped. "max_pos_risk_aed": 0 or missing = off.
+    pos_cap = float(CFG_NOW().get('max_pos_risk_aed') or 0)
+    if pos_cap > 0: risk_usd = min(risk_usd, pos_cap / AED_PER_USD)
+    size = risk_usd / usd_per_unit
     part = float(e.get('part', 0.5)) if (SPLIT and e.get('half_px') is not None and not e.get('half')) else 0.0
     if part >= 0.999:                                            # 22 Oct (yen v1.04 HA 7am): whole trade closes at the target -> ONE position with the take-profit
         p_size = max(rnd_size(size, rules), rules['min']); r_size = 0.0
@@ -252,10 +257,10 @@ def plan(code, cfg, e, rules):
     adj = float(e.get('spread') or CFG_NOW().get(sell_spread_key, 0.04)) if (sell_spread_key and side == 'SELL') else 0.0
     stop = rnd_px(float(e['stop']) + adj, rules)
     tp = None if e.get('half_px') is None else rnd_px(float(e['half_px']) + adj, rules)
-    target_aed = RISK_USD * weight(code, e) * AED_PER_USD
+    target_aed = risk_usd * AED_PER_USD
     real_aed = round((p_size + r_size) * usd_per_unit * AED_PER_USD, 2)      # what the first stop really costs after lot rounding / minimum size
     return dict(px=px, part=part, p_size=p_size, r_size=r_size, side=side, stop=stop, tp=tp if p_size > 0 else None, adj=adj,
-                usd_per_unit=usd_per_unit, target_aed=round(target_aed, 2), real_aed=real_aed)
+                usd_per_unit=usd_per_unit, target_aed=round(target_aed, 2), real_aed=real_aed, risk_usd=round(risk_usd, 2))
 def CFG_NOW(): return _cfg() or CFG
 
 # ---------------------------------------------------------------- one pass
@@ -333,7 +338,7 @@ def run_once(api=None, portal=PORTAL, now=None):
                     if not any(c > 0 and abs(sz - c) <= 0.2 * c for c in (pl['p_size'], pl['r_size'], pl['p_size'] + pl['r_size'])): continue
                     if tr is None or tr.get('state') != 'open':
                         tr = T[k] = dict(market=code, state='open', side=pl['side'], stop=float(e['stop']), desk_price=pl['px'], opened_at=stamp,
-                                         risk_usd=round(RISK_USD * weight(code, e), 2), risk_aed=pl['real_aed'], px_adj=pl['adj'], part_x=pl['part'], adopted=True)
+                                         risk_usd=pl['risk_usd'], risk_aed=pl['real_aed'], px_adj=pl['adj'], part_x=pl['part'], adopted=True)
                     role = 'part' if (p.get('profit') is not None and pl['p_size'] > 0) else 'rest'
                     if tr.get(role): role = 'rest' if role == 'part' else 'part'
                     if tr.get(role): continue
@@ -437,6 +442,13 @@ def run_once(api=None, portal=PORTAL, now=None):
             if n_open >= MAX_OPEN_TOTAL: skip(code, k, 'too many open positions'); continue
             if not e.get('_overnight') and bnow >= day_end(code, bnow, winter): skip(code, k, 'after the day-end close'); continue
             if st['day'].get('stopped'): skip(code, k, f'daily loss stop (day P/L {st["day"].get("pl")} AED)'); continue
+            # 13 Dec 2026 (his 10 Dec rule): no BUY and SELL open at the same time in one market. Closes run first in this same pass,
+            # so a desk REVERSE (old trade closed, new one opened) still goes through; only a new trade AGAINST a still-open one is skipped.
+            if C.get('block_opposite'):
+                want_side = 'BUY' if e['side'] == 'BUY' else 'SELL'
+                opp = next((k2 for k2, t2 in T.items() if t2.get('market') == code and t2.get('state') == 'open' and t2.get('side') != want_side
+                            and any((t2.get(r) or {}).get('open') for r in ('part', 'rest'))), None)
+                if opp: skip(code, k, f'opposite trade still open ({opp}) - no BUY and SELL at the same time'); continue
             rules = api.market_rules(cfg['epic']); pl = plan(code, cfg, e, rules)
             if pl is None: skip(code, k, 'zero stop distance'); continue
             if pl['real_aed'] > REAL_X * pl['target_aed']:
@@ -447,7 +459,7 @@ def run_once(api=None, portal=PORTAL, now=None):
             if len(g) > 1 and gt > GROUP_AED: skip(code, k, f'{"+".join(sorted(g))} open risk would be {gt:.2f} AED > {GROUP_AED:.0f}'); continue
             side, stop, tp, real_aed = pl['side'], pl['stop'], pl['tp'], pl['real_aed']
             T[k] = dict(market=code, state='open', side=side, stop=float(e['stop']), desk_price=pl['px'], opened_at=stamp,
-                        risk_usd=round(RISK_USD * weight(code, e), 2), risk_aed=real_aed, px_adj=pl['adj'], part_x=pl['part'], overnight=bool(e.get('_overnight')))
+                        risk_usd=pl['risk_usd'], risk_aed=real_aed, px_adj=pl['adj'], part_x=pl['part'], overnight=bool(e.get('_overnight')))
             unknown = False
             for role, sz, prof in (('part', pl['p_size'], tp), ('rest', pl['r_size'], None)):
                 if sz <= 0: continue
