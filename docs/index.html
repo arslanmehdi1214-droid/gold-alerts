@@ -1067,7 +1067,7 @@ function rMarkets(S,pos,cl){
     const up=m.change!=null?m.change>=0:m.spark[m.spark.length-1]>=m.spark[0],d=dp(m.code),col=up?'pos':'neg';
     const chg=m.change!=null?`<span class="ch ${m.change>=0?'pos':'neg'}">${m.change>=0?'▲':'▼'} ${fmt(Math.abs(m.change),d>2?4:2)}</span>`:'';
     const px=`<span class="p num" id="p_${m.code}">${fmt(m.price,d)}</span>`,tick=`<b class="tkr">${tk(m)}</b>`,nm2=`<small class="tkn">${m.name}</small>`;
-    const ttl=(m.msg||'').replace(/"/g,'&quot;');
+    const ttl=pkTxt(m.msg||'').replace(/"/g,'&quot;');
     if(mode==='rows')return `<div class="mrw rise" style="--i:${i+8}" title="${ttl}"><div>${tick}${nm2}</div><div class="rc">${chartBox(m.spark,up,44,{sw:1.6,fill:.2})}</div><div class="rp">${px}${chg}</div></div>`;
     if(mode==='big')return `<div class="mbg rise" style="--i:${i+8}" title="${ttl}"><div class="bh"><div>${tick}${nm2}</div><div class="rp">${px}${chg}</div></div>${chartBox(m.spark,up,120,{grid:1,hl:1,d,fill:.32,sw:2})}</div>`;
     if(mode==='tiles')return `<div class="mtl rise" style="--i:${i+8}" title="${ttl}">${tick}${chartBox(m.spark,up,52,{sw:1.5,fill:.22})}<div class="bf">${px}${chg}</div></div>`;
@@ -1269,21 +1269,27 @@ function rFeed(pos,cl){window.__fp=pos;window.__fc=cl;try{feedDraw()}catch(e){rF
 
 apply({});window.__ready=1;tickClocks();render(SNAP);
 
+/* 14 Dec 2026: desk rows and desk messages carry Dubai clock times; show them in Pakistan time (Dubai + 1 hour), 12-hour. */
+function pkT(t){const m=/^\s*(\d{1,2}):(\d{2})\s*(am|pm)\s*$/i.exec(String(t||''));if(!m)return t;let h=(+m[1]%12)+(/pm/i.test(m[3])?12:0)+1;h%=24;return (h%12||12)+':'+m[2]+' '+(h>=12?'pm':'am')}
+function pkTxt(s){return String(s||'').replace(/(\d{1,2}:\d{2})\s*(am|pm)\s*Dubai/gi,(x,a,b)=>pkT(a+' '+b.toLowerCase())+' Pakistan').replace(/(\d{1,2})\s*(am|pm)\s*Dubai/gi,(x,a,b)=>pkT(a+':00 '+b.toLowerCase()).replace(':00','')+' Pakistan')}
 /* ---- Voice alerts for desk trades (ported from Classic) ---- */
 let VOICE=true,vInit=false,vEl=null,vUnlocked=false,vSeen={},vQ=[],vBusy=false,vToastT=0;
 function vUI(){const b=document.getElementById('vbtn');if(!b)return;const tap=VOICE&&!vUnlocked;b.classList.toggle('on',VOICE&&vUnlocked);b.classList.toggle('tap',tap);b.setAttribute('aria-pressed',VOICE?'true':'false');
   document.getElementById('vtxt').textContent=!VOICE?'Voice off':tap?'Tap to enable voice':'Voice on'}
-function vUnlock(){if(vUnlocked)return;try{vEl=vEl||new Audio();vEl.muted=true;vEl.src='GOLD_partial.mp3';const p=vEl.play();(p&&p.then?p:Promise.resolve()).then(()=>{vEl.pause();vEl.currentTime=0;vEl.muted=false;vUnlocked=true;vUI()}).catch(()=>{vUI()})}catch(e){}}
+function vUnlock(){if(vUnlocked)return;try{vEl=vEl||new Audio();vEl.muted=true;vEl.src='GOLD_partial.mp3';const p=vEl.play();(p&&p.then?p:Promise.resolve()).then(()=>{vEl.pause();vEl.currentTime=0;vEl.muted=false;vUnlocked=true;vUI();setTimeout(vNext,50)}).catch(()=>{vUI()})}catch(e){}}
 function vBeep(){try{const a=new (window.AudioContext||window.webkitAudioContext)();const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.18,a.currentTime);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+.3);o.start();o.stop(a.currentTime+.32)}catch(e){}}
-function vNext(){if(vBusy||!vQ.length||!VOICE)return;const f=vQ.shift();vBusy=true;try{vEl=vEl||new Audio();vEl.muted=false;vEl.volume=1;vEl.onended=vEl.onerror=()=>{vBusy=false;setTimeout(vNext,250)};vEl.src=f;const p=vEl.play();if(p&&p.catch)p.catch(()=>{vBusy=false;vUnlocked=false;vQ.unshift(f);vUI()})}catch(e){vBusy=false}}
-function vPlay(f){if(!VOICE)return;vQ.push(f);vNext()}
+/* 14 Dec 2026 fix: a sound the phone blocked (locked screen / page in the background) used to wait in the queue with no time limit and
+   play later in a burst (oil in + partial + out together at 3:07 pm). Now each sound carries its time and anything older than V_MAX_AGE is dropped. */
+const V_MAX_AGE=120000;
+function vNext(){if(vBusy||!VOICE)return;while(vQ.length&&Date.now()-vQ[0].t>V_MAX_AGE)vQ.shift();if(!vQ.length)return;const q=vQ.shift(),f=q.f;vBusy=true;try{vEl=vEl||new Audio();vEl.muted=false;vEl.volume=1;vEl.onended=vEl.onerror=()=>{vBusy=false;setTimeout(vNext,250)};vEl.src=f;const p=vEl.play();if(p&&p.catch)p.catch(()=>{vBusy=false;vUnlocked=false;vQ.unshift(q);vUI()})}catch(e){vBusy=false}}
+function vPlay(f){if(!VOICE)return;vQ.push({f,t:Date.now()});vNext()}
 function vToast(kind,txt){const t=document.getElementById('toast');document.getElementById('tbadge').className='tb '+kind;document.getElementById('tbadge').textContent=kind==='out'?'CLOSED':kind.toUpperCase();document.getElementById('ttxt').innerHTML=txt;t.classList.add('show');clearTimeout(vToastT);vToastT=setTimeout(()=>t.classList.remove('show'),kind==='out'?9000:30000)}
 function vNotify(t){try{if(VOICE&&'Notification' in window&&Notification.permission==='granted')new Notification('Trading Dashboard',{body:t})}catch(e){}}
 function deskSound(d){try{const fire=[];let K='';const P=a=>{a[4]=K+a[2];fire.push(a)};
   ['GOLD','USDJPY','OIL','BRENT','US100','US500','GBPUSD','SILVER'].forEach(c=>{const m=d.markets[c];if(!m||!m.entries)return;
     m.entries.forEach((e,i)=>{if(e.late)return;const k=c+'|'+(m.actions_day||'')+'|'+(i+1)+'|'+e.time,was=vSeen[k],isDone=!!e.status&&e.status!=='open',half=!!e.half,sd=e.side==='BUY'?'buy':'sell',nmx=m.name||c;K=k;
       if(vInit){
-        if(was==null){if(isDone)P([c,sd,'out',`<b>${nmx}</b> trade closed`]);else{P([c,sd,'in',`<b>${nmx}</b> ${e.side} at ${Number(e.price).toLocaleString('en-US',{maximumFractionDigits:3})} &middot; take it now`]);if(half)P([c,'','partial',null])}}
+        if(was==null){if(isDone)P([c,sd,'out',`<b>${nmx}</b> trade closed`]);else{P([c,sd,'in',`<b>${nmx}</b> ${e.side} at ${Number(e.price).toLocaleString('en-US',{maximumFractionDigits:3})} &middot; ${pkT(e.time)} Pakistan &middot; take it now`]);if(half)P([c,'','partial',null])}}
         else{if(!isDone&&half&&!vSeen[k+'h'])P([c,'','partial',`<b>${nmx}</b> part closed`]);if(was==='open'&&isDone)P([c,sd,'out',`<b>${nmx}</b> trade closed`])}}
       vSeen[k]=isDone?'closed':'open';vSeen[k+'h']=half})});
   vInit=true;
@@ -1525,7 +1531,7 @@ function renderSc(){
   const whereH=`<div class="sc-box sc-sec mkw" style="--d:.15s"><div class="sec">Where each market loses</div>${M.filter(m=>m.a.n).map(m=>`<div class="cpl tap" data-open="${m.k}"><b>${m.k}</b> · ${lossLine(m.k)}</div>`).join('')}</div>`;
   const mkNote=`<div class="note" style="border-top:0;padding:10px 4px 0">Net AED = real Capital.com demo deals. Trades, hit target and in profit = desk trades since 1 Nov (${(window.__JR||[]).length} closed). Hit target = the trade reached its final target. In profit = closed above entry (a sell: below). Trading day starts 3:00 am Pakistan time.</div>`;
   const more=`<button class="sc-more" data-more="1">${SC.more?'Hide extra detail ▲':'More detail ▼  what-if · heatmap · best hours · research'}</button>`+(SC.more?whatif+heat+when+`<div class="sc-g">${rs}</div>`:'');
-  const noteFull=`<div class="note" style="border-top:0;padding:10px 4px 0">Source: ${R.length} real Capital.com demo deals in AED. MT4 numbers are each market's own test, so compare direction, not exact values. Dot next to a market: green = up overall and this week · amber = few trades or cooling · red = losing. Trading day starts 2:00 am Dubai.</div>`;
+  const noteFull=`<div class="note" style="border-top:0;padding:10px 4px 0">Source: ${R.length} real Capital.com demo deals in AED. MT4 numbers are each market's own test, so compare direction, not exact values. Dot next to a market: green = up overall and this week · amber = few trades or cooling · red = losing. Trading day starts 3:00 am Pakistan.</div>`;
   const ovHero=hero+tbl;
   const html='';
   const spanD=tot.d||1;
