@@ -1,5 +1,5 @@
 {
- "updated": "Tue 15 Dec \u00b7 2:20 pm",
+ "updated": "Tue 15 Dec \u00b7 2:21 pm",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -26,9 +26,9 @@
    "feed_error": false,
    "state": "buy",
    "message": "BUY day \u2014 up to 2 BUY trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3705.5,
+   "price": 3705.02,
    "close_at": "12:50 am",
-   "change": 40.31,
+   "change": 39.83,
    "size": 0.1,
    "datr": 111.41,
    "open_now": 2,
@@ -1026,10 +1026,17 @@
     ],
     [
      "2:15 pm",
-     3705.5,
+     3705.36,
      3703.15,
      3706.82,
      3703.15
+    ],
+    [
+     "2:20 pm",
+     3705.02,
+     3705.47,
+     3705.57,
+     3704.65
     ]
    ],
    "history": [
@@ -2638,8 +2645,8 @@
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "sell",
    "message": "PAPER SELL day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close.",
-   "price": 161.894,
-   "change_pips": 10.4,
+   "price": 161.89,
+   "change_pips": 10.0,
    "atr_pips": 78.7,
    "entries": [
     {
@@ -2667,7 +2674,7 @@
      "r": null,
      "r_sized": null,
      "usd_risk": null,
-     "r_now": -0.2542,
+     "r_now": -0.2474,
      "rwf": 0,
      "spread": 1.0
     }
@@ -3617,6 +3624,13 @@
      161.896,
      161.907,
      161.893
+    ],
+    [
+     "2:20 pm",
+     161.89,
+     161.893,
+     161.896,
+     161.89
     ]
    ],
    "journal": {
@@ -3670,7 +3684,7 @@
        "r": null,
        "r_sized": null,
        "usd_risk": null,
-       "r_now": -0.2542,
+       "r_now": -0.2474,
        "rwf": 0,
        "spread": 1.0
       }
@@ -6350,11 +6364,34 @@
    "what_note": "This page tracks whether live WTI signals do as well as the backtest. Decision after about 3 months.",
    "cost_note": "Results are $ per barrel (sizes: full or \u2153), from the signal price with the backtest's slip, after a fixed 4-cent spread (the MT4 test's spread and Capital.com's usual; fixed so shown levels never change).",
    "net_label": "Net $ per barrel (v1.21)",
-   "state": "waiting",
-   "message": "Waiting for the first signal.",
-   "price": 76.187,
-   "change": -0.56,
-   "entries": [],
+   "state": "sell",
+   "message": "PAPER SELL day \u2014 later signals today are SELL only. Supply day: hold the whole sell (no part-close), the stop stays where it is; everything closes at 11:00 pm Dubai. No new trades after 5:30 pm (one late first trade allowed).",
+   "price": 76.132,
+   "change": -0.61,
+   "entries": [
+    {
+     "time": "2:20 pm",
+     "side": "SELL",
+     "name": "Yesterday's high/low",
+     "price": 76.15,
+     "stop": 78.43,
+     "stop0": 78.43,
+     "half_px": 76.01,
+     "half": false,
+     "part": 0.35,
+     "late": false,
+     "stop_usd": 2.27,
+     "size": "1/3",
+     "first": true,
+     "status": "open",
+     "exit": null,
+     "exit_time": null,
+     "res": null,
+     "res_sized": null,
+     "rwf": null,
+     "spread": 0.04
+    }
+   ],
    "spark": [
     [
      "3:00 am",
@@ -7307,16 +7344,23 @@
      76.33,
      76.36,
      76.19
+    ],
+    [
+     "2:20 pm",
+     76.13,
+     76.19,
+     76.23,
+     76.12
     ]
    ],
    "journal": {
     "since": "04 Dec 2026",
     "weekdays": 8,
-    "trades": 10,
+    "trades": 11,
     "decided": 6,
     "direction": 16.7,
-    "days": 87.5,
-    "perday": 1.25,
+    "days": 100.0,
+    "perday": 1.38,
     "closed": 10,
     "win": 70.0,
     "pf": 0.06,
@@ -7329,8 +7373,31 @@
      "date": "2026-12-15",
      "rules": "v1.21",
      "label": "Tue 15 Dec",
-     "side": null,
-     "trades": [],
+     "side": "SELL",
+     "trades": [
+      {
+       "time": "2:20 pm",
+       "side": "SELL",
+       "name": "Yesterday's high/low",
+       "price": 76.15,
+       "stop": 78.43,
+       "stop0": 78.43,
+       "half_px": 76.01,
+       "half": false,
+       "part": 0.35,
+       "late": false,
+       "stop_usd": 2.27,
+       "size": "1/3",
+       "first": true,
+       "status": "open",
+       "exit": null,
+       "exit_time": null,
+       "res": null,
+       "res_sized": null,
+       "rwf": null,
+       "spread": 0.04
+      }
+     ],
      "range_usd": 3.03,
      "traded": true,
      "final": false
@@ -8679,8 +8746,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (high-fear night, but the check ran after 6:06 pm New York - no night trade.)",
-   "price": 7015.8,
-   "change": 8.6,
+   "price": 7017.3,
+   "change": 10.1,
    "entries": [],
    "spark": [
     [
@@ -9711,6 +9778,13 @@
      7016.9,
      7021.8,
      7015.8
+    ],
+    [
+     "2:20 pm",
+     7017.3,
+     7015.9,
+     7017.6,
+     7015.3
     ]
    ],
    "journal": {
@@ -13061,8 +13135,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 26065.5,
-   "change": -7.7,
+   "price": 26071.7,
+   "change": -1.5,
    "entries": [],
    "spark": [
     [
@@ -14093,6 +14167,13 @@
      26068.5,
      26094.5,
      26064.5
+    ],
+    [
+     "2:20 pm",
+     26071.7,
+     26065.7,
+     26072.3,
+     26062.5
     ]
    ],
    "journal": {
@@ -15838,8 +15919,8 @@
    "regime": 0.348,
    "gap": -0.027,
    "message": "Locked stop hit at 1:03 pm Dubai: +3.5 pips. Done for today. + Second trade closed (12:23 pm Dubai): +13.0 pips (target hit).",
-   "price": 1.28435,
-   "change": 0.0004,
+   "price": 1.28422,
+   "change": 0.00027,
    "entries": [
     {
      "time": "12:00 pm",
@@ -16927,6 +17008,13 @@
      1.28404,
      1.28435,
      1.28401
+    ],
+    [
+     "2:20 pm",
+     1.28422,
+     1.28434,
+     1.28437,
+     1.28419
     ]
    ],
    "journal": {
@@ -19454,8 +19542,8 @@
    },
    "state": "sell",
    "message": "Today's signals: SELL (C). Stop 1.0x the 20-day range (rule C, MGAP and GF: 2.0x), no target; closes 11:30 pm Dubai if not stopped first.",
-   "price": 82.751,
-   "change": -0.8,
+   "price": 82.671,
+   "change": -0.88,
    "entries": [
     {
      "time": "2:14 pm",
@@ -20332,6 +20420,13 @@
      82.93,
      82.96,
      82.75
+    ],
+    [
+     "2:20 pm",
+     82.67,
+     82.75,
+     82.79,
+     82.66
     ]
    ],
    "journal": {

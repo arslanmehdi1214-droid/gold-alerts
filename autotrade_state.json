@@ -1,15 +1,15 @@
 {
- "balance": 1536.66,
+ "balance": 1538.93,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-15",
-  "pl": 23.26,
+  "pl": 27.8,
   "start_balance": 1522.55,
   "start_equity": 1522.55,
   "stopped": false
  },
- "open_positions": 4,
- "open_risk_aed": 163.74,
+ "open_positions": 5,
+ "open_risk_aed": 179.65,
  "risk_usd": 13.614703880190607,
  "trades": {
   "BRENT|2026-12-11|11:48 am|SELL|Rule C \u00b7 20-day range break": {
@@ -349,6 +349,26 @@
    "state": "not entered",
    "stop": 74.43,
    "why": "rejected by Capital.com"
+  },
+  "OIL|2026-12-15|2:20 pm|SELL|Yesterday's high/low": {
+   "desk_price": 76.15,
+   "market": "OIL",
+   "opened_at": "Tue 15 Dec 2:21 PM",
+   "overnight": false,
+   "part_x": 0.35,
+   "px_adj": 0.04,
+   "rest": {
+    "id": "00000000-7afd-1bbc-0495-7fc60004511e",
+    "level": 76.087,
+    "open": true,
+    "size": 1.9,
+    "tp": null
+   },
+   "risk_aed": 15.91,
+   "risk_usd": 4.54,
+   "side": "SELL",
+   "state": "open",
+   "stop": 78.43
   },
   "US100|2026-12-11|12:49 am|BUY|N754": {
    "desk_price": 26302.4,
