@@ -1,5 +1,5 @@
 {
- "updated": "Tue 15 Dec \u00b7 4:06 pm",
+ "updated": "Tue 15 Dec \u00b7 4:07 pm",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -26,9 +26,9 @@
    "feed_error": false,
    "state": "buy",
    "message": "BUY day \u2014 up to 2 BUY trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3697.48,
+   "price": 3697.93,
    "close_at": "12:50 am",
-   "change": 32.29,
+   "change": 32.74,
    "size": 0.1,
    "datr": 111.41,
    "open_now": 2,
@@ -1180,9 +1180,9 @@
     ],
     [
      "4:05 pm",
-     3697.48,
+     3697.93,
      3697.05,
-     3697.66,
+     3697.94,
      3696.78
     ]
    ],
@@ -2791,9 +2791,9 @@
    "cost_note": "Pips are for the whole trade (\u2153-size trades count one third), after a fixed 1.0-pip spread (as in the MT4 test; fixed so shown levels never change). $ = at $100 risk per full-size trade, like the MT4 test.",
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "sell",
-   "message": "PAPER SELL day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close.",
-   "price": 161.984,
-   "change_pips": 19.4,
+   "message": "PAPER BUY day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close.",
+   "price": 162.031,
+   "change_pips": 24.1,
    "atr_pips": 78.7,
    "entries": [
     {
@@ -2813,6 +2813,35 @@
      "size": "third",
      "quiet": false,
      "first": true,
+     "status": "reversed",
+     "exit": 162.022,
+     "exit_time": "4:06 pm",
+     "pips": -8.9,
+     "usd": -5.5,
+     "r": -0.4541,
+     "r_sized": -0.151,
+     "usd_risk": -15.1,
+     "r_now": -0.4541,
+     "rwf": 0,
+     "spread": 1.0
+    },
+    {
+     "time": "4:06 pm",
+     "side": "BUY",
+     "sig": "Q5",
+     "name": "Hourly squeeze 3pm",
+     "price": 162.012,
+     "entry": 162.022,
+     "stop": 161.815,
+     "stop0": 161.815,
+     "stop_pips": 20.7,
+     "half_px": 162.105,
+     "half": false,
+     "part": 0.3,
+     "half_time": null,
+     "size": "full",
+     "quiet": true,
+     "first": false,
      "status": "open",
      "exit": null,
      "exit_time": null,
@@ -2821,8 +2850,8 @@
      "r": null,
      "r_sized": null,
      "usd_risk": null,
-     "r_now": -0.4066,
-     "rwf": 0,
+     "r_now": 0.0457,
+     "rwf": null,
      "spread": 1.0
     }
    ],
@@ -3921,29 +3950,29 @@
     ],
     [
      "4:05 pm",
-     161.984,
+     162.031,
      161.958,
-     161.986,
+     162.036,
      161.957
     ]
    ],
    "journal": {
     "since": "05 Nov 2026",
     "weekdays": 29,
-    "trades": 80,
+    "trades": 81,
     "decided": 62,
     "direction": 58.1,
     "days": 100.0,
-    "perday": 2.76,
-    "closed": 77,
-    "win": 75.3,
+    "perday": 2.79,
+    "closed": 78,
+    "win": 74.4,
     "pf": 0.68,
-    "pf_pips": 0.72,
-    "net_pips": -108.4,
-    "net_usd": -67.12,
+    "pf_pips": 0.7,
+    "net_pips": -117.3,
+    "net_usd": -72.62,
     "rules": "v1.07",
-    "net_r": -3.65,
-    "net_usd_risk": -364.8,
+    "net_r": -3.8,
+    "net_usd_risk": -379.9,
     "green": 51.7
    },
    "jdays": [
@@ -3970,6 +3999,35 @@
        "size": "third",
        "quiet": false,
        "first": true,
+       "status": "reversed",
+       "exit": 162.022,
+       "exit_time": "4:06 pm",
+       "pips": -8.9,
+       "usd": -5.5,
+       "r": -0.4541,
+       "r_sized": -0.151,
+       "usd_risk": -15.1,
+       "r_now": -0.4541,
+       "rwf": 0,
+       "spread": 1.0
+      },
+      {
+       "time": "4:06 pm",
+       "side": "BUY",
+       "sig": "Q5",
+       "name": "Hourly squeeze 3pm",
+       "price": 162.012,
+       "entry": 162.022,
+       "stop": 161.815,
+       "stop0": 161.815,
+       "stop_pips": 20.7,
+       "half_px": 162.105,
+       "half": false,
+       "part": 0.3,
+       "half_time": null,
+       "size": "full",
+       "quiet": true,
+       "first": false,
        "status": "open",
        "exit": null,
        "exit_time": null,
@@ -3978,8 +4036,8 @@
        "r": null,
        "r_sized": null,
        "usd_risk": null,
-       "r_now": -0.4066,
-       "rwf": 0,
+       "r_now": 0.0457,
+       "rwf": null,
        "spread": 1.0
       }
      ],
@@ -6660,8 +6718,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "sell",
    "message": "PAPER SELL day \u2014 later signals today are SELL only. Supply day: hold the whole sell (no part-close), the stop stays where it is; everything closes at 11:00 pm Dubai. No new trades after 5:30 pm (one late first trade allowed).",
-   "price": 76.287,
-   "change": -0.45,
+   "price": 76.277,
+   "change": -0.47,
    "entries": [
     {
      "time": "2:20 pm",
@@ -7788,7 +7846,7 @@
     ],
     [
      "4:05 pm",
-     76.29,
+     76.28,
      76.3,
      76.3,
      76.26
@@ -9187,8 +9245,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (high-fear night, but the check ran after 6:06 pm New York - no night trade.)",
-   "price": 7027.6,
-   "change": 20.4,
+   "price": 7028.6,
+   "change": 21.4,
    "entries": [],
    "spark": [
     [
@@ -10369,10 +10427,10 @@
     ],
     [
      "4:05 pm",
-     7027.6,
+     7028.6,
      7028.9,
      7029.3,
-     7026.9
+     7026.3
     ]
    ],
    "journal": {
@@ -13723,8 +13781,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 26144.8,
-   "change": 71.6,
+   "price": 26150.6,
+   "change": 77.4,
    "entries": [],
    "spark": [
     [
@@ -14905,10 +14963,10 @@
     ],
     [
      "4:05 pm",
-     26144.8,
+     26150.6,
      26154.6,
      26157.7,
-     26142.6
+     26139.3
     ]
    ],
    "journal": {
@@ -16654,8 +16712,8 @@
    "regime": 0.348,
    "gap": -0.027,
    "message": "Locked stop hit at 1:03 pm Dubai: +3.5 pips. Done for today. + Second trade closed (12:23 pm Dubai): +13.0 pips (target hit).",
-   "price": 1.2813,
-   "change": -0.00265,
+   "price": 1.28128,
+   "change": -0.00267,
    "entries": [
     {
      "time": "12:00 pm",
@@ -17893,10 +17951,10 @@
     ],
     [
      "4:05 pm",
-     1.2813,
+     1.28128,
      1.28157,
      1.28157,
-     1.28128
+     1.28126
     ]
    ],
    "journal": {
@@ -20424,7 +20482,7 @@
    },
    "state": "sell",
    "message": "Today's signals: SELL (C). Stop 1.0x the 20-day range (rule C, MGAP and GF: 2.0x), no target; closes 11:30 pm Dubai if not stopped first.",
-   "price": 82.951,
+   "price": 82.946,
    "change": -0.6,
    "entries": [
     {

@@ -1,33 +1,5 @@
 [
  {
-  "action": "OPEN BUY rest",
-  "detail": "GBPUSD|2026-11-27|12:00 pm|BUY|Layer 2 \u00b7 small traders crowded size 1000.0 at 1.31241 stop 1.30406 | trade risk 29.34 AED",
-  "market": "GBPUSD",
-  "ok": true,
-  "t": "Fri 27 Nov 12:01 PM"
- },
- {
-  "action": "OPEN SELL rest",
-  "detail": "GBPUSD|2026-11-27|12:00 pm|SELL|Holiday sell \u00b7 day after a UK/US holiday size 500.0 at 1.31227 stop 1.32403 | trade risk 22.0 AED",
-  "market": "GBPUSD",
-  "ok": true,
-  "t": "Fri 27 Nov 12:01 PM"
- },
- {
-  "action": "part closed on demo",
-  "detail": "USDJPY|2026-11-27|4:04 am|BUY|Inside-day break",
-  "market": "USDJPY",
-  "ok": true,
-  "t": "Fri 27 Nov 12:33 PM"
- },
- {
-  "action": "stop moved",
-  "detail": "USDJPY|2026-11-27|4:04 am|BUY|Inside-day break to 159.343 (stop to entry: each position at its own fill price)",
-  "market": "USDJPY",
-  "ok": true,
-  "t": "Fri 27 Nov 12:34 PM"
- },
- {
   "action": "OPEN SELL rest",
   "detail": "BRENT|2026-11-27|1:00 pm|SELL|Rule B \u00b7 day after US holiday size 1.7 at 92.671 stop 97.43 | trade risk 29.78 AED",
   "market": "BRENT",
@@ -2798,5 +2770,33 @@
   "market": "OIL",
   "ok": true,
   "t": "Tue 15 Dec 2:31 PM"
+ },
+ {
+  "action": "close part",
+  "detail": "USDJPY|2026-12-15|8:00 am|SELL|Heikin-Ashi 7am (desk: reversed) ",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Tue 15 Dec 4:07 PM"
+ },
+ {
+  "action": "sized down (free margin)",
+  "detail": "USDJPY|2026-12-15|4:06 pm|BUY|Hourly squeeze 3pm: sized down to fit free margin: full size needs 1358.8 AED, 1133.9 AED free (leverage 30) | trade risk now 36.62 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Tue 15 Dec 4:07 PM"
+ },
+ {
+  "action": "OPEN BUY part",
+  "detail": "USDJPY|2026-12-15|4:06 pm|BUY|Hourly squeeze 3pm size 2400.0 at 162.032 stop 161.815 target 162.105 | trade risk 36.62 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Tue 15 Dec 4:07 PM"
+ },
+ {
+  "action": "OPEN BUY rest",
+  "detail": "USDJPY|2026-12-15|4:06 pm|BUY|Hourly squeeze 3pm size 5800.0 at 162.032 stop 161.815 | trade risk 36.62 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Tue 15 Dec 4:07 PM"
  }
 ]
