@@ -1,5 +1,5 @@
 {
- "updated": "Wed 16 Dec \u00b7 2:00 am",
+ "updated": "Wed 16 Dec \u00b7 2:11 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -1627,7 +1627,7 @@
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": null,
+   "price": 161.731,
    "change_pips": null,
    "atr_pips": 76.1,
    "entries": [],
@@ -4302,8 +4302,8 @@
     }
    ],
    "feed_error": false,
-   "live_spread_pips": null,
-   "history_note": "history to 2026-12-15 (300 days) \u00b7 added 2026-12-15"
+   "live_spread_pips": 9.0,
+   "history_note": "history to 2026-12-15 (300 days)"
   },
   "OIL": {
    "code": "OIL",
@@ -5633,7 +5633,7 @@
    "feed_error": false,
    "epic": "OIL_CRUDE",
    "live_spread": null,
-   "history_note": "history to 2026-12-15 (60 days) \u00b7 added 2026-12-15"
+   "history_note": "history to 2026-12-15 (60 days)"
   },
   "US500": {
    "code": "US500",
@@ -5665,10 +5665,25 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": null,
-   "change": null,
+   "price": 6897.6,
+   "change": 0.2,
    "entries": [],
-   "spark": [],
+   "spark": [
+    [
+     "2:05 am",
+     6897.9,
+     6897.4,
+     6898.7,
+     6896.2
+    ],
+    [
+     "2:10 am",
+     6897.6,
+     6897.6,
+     6897.6,
+     6897.6
+    ]
+   ],
    "journal": {
     "since": "26 Nov 2026",
     "weekdays": 15,
@@ -8913,7 +8928,7 @@
    "picks_stale": false,
    "epic": "US500",
    "close_at": "12:30 am",
-   "history_note": "history to 2026-12-15 (59 days) \u00b7 added 2026-12-15"
+   "history_note": "history to 2026-12-15 (59 days)"
   },
   "US100": {
    "code": "US100",
@@ -8945,10 +8960,25 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": null,
-   "change": null,
+   "price": 25766.2,
+   "change": -3.9,
    "entries": [],
-   "spark": [],
+   "spark": [
+    [
+     "2:05 am",
+     25764.4,
+     25770.1,
+     25770.1,
+     25761.4
+    ],
+    [
+     "2:10 am",
+     25766.2,
+     25766.6,
+     25766.8,
+     25766.1
+    ]
+   ],
    "journal": {
     "since": "19 Oct 2026",
     "weekdays": 43,
@@ -10555,7 +10585,7 @@
    "feed_error": false,
    "epic": "US100",
    "close_at": "1:00 am",
-   "history_note": "history to 2026-12-15 (399 days) \u00b7 added 2026-12-15",
+   "history_note": "history to 2026-12-15 (399 days)",
    "fomc": {
     "state": "closed",
     "decision_date": "2026-12-09",
@@ -10586,7 +10616,7 @@
     "stop": 25461.2,
     "target": 25980.0,
     "r": 259.41,
-    "live": 49.5,
+    "live": 45.6,
     "note": "Turnaround Tuesday: long from 2026-12-15 22:59:00, stop 25461.2 / target 25980.0 (R=259.41), force-closes at the next trading day's RTH close if neither hits first."
    },
    "bigup": null,
@@ -10664,10 +10694,25 @@
    "regime": 0.232,
    "gap": null,
    "message": "Today is a BUY day (hedge funds crowded). Two trades open at 12:00 pm Dubai (10:00 broker): the main trade + a SECOND trade (same side, small target 0.2 x stop). CALM market: at 10:00 the side can switch if GBP runs away from EUR overnight, or by the v1.12 price vote; no target; stop moves to entry + 5 pips once +0.25 x stop in profit.",
-   "price": null,
-   "change": null,
+   "price": 1.28432,
+   "change": -0.00012,
    "entries": [],
-   "spark": [],
+   "spark": [
+    [
+     "2:05 am",
+     1.28435,
+     1.28444,
+     1.28444,
+     1.28422
+    ],
+    [
+     "2:10 am",
+     1.28432,
+     1.28443,
+     1.28443,
+     1.28432
+    ]
+   ],
    "journal": {
     "since": "04 Dec 2026",
     "weekdays": 9,
@@ -13166,10 +13211,25 @@
    },
    "state": "waiting",
    "message": "Wednesday - checking the 10:00\u219214:00 broker move against its 60-day spread (enters 14:00 broker if big enough). v1.15 mid-range skip: yesterday's close sits 42% of the way up its past-250-close range (middle third) - rule A, AW, A16 and A12K sit out today.",
-   "price": null,
-   "change": null,
+   "price": 82.451,
+   "change": -0.0,
    "entries": [],
-   "spark": [],
+   "spark": [
+    [
+     "2:00 am",
+     82.44,
+     82.45,
+     82.48,
+     82.44
+    ],
+    [
+     "2:05 am",
+     82.45,
+     82.41,
+     82.45,
+     82.41
+    ]
+   ],
    "journal": {
     "since": "30 Nov 2026",
     "weekdays": 13,
