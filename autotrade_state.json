@@ -1,9 +1,9 @@
 {
- "balance": 1569.08,
+ "balance": 1567.38,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-15",
-  "pl": 114.12,
+  "pl": 110.72,
   "start_balance": 1522.55,
   "start_equity": 1522.55,
   "stopped": false
@@ -12,48 +12,6 @@
  "open_risk_aed": 148.98,
  "risk_usd": 13.614703880190607,
  "trades": {
-  "BRENT|2026-12-11|11:48 am|SELL|Rule C \u00b7 20-day range break": {
-   "desk_price": 85.7,
-   "market": "BRENT",
-   "opened_at": "Fri 11 Dec 11:49 AM",
-   "overnight": false,
-   "part_x": 0.0,
-   "px_adj": 0.04,
-   "rest": {
-    "closed_by": "desk: exit",
-    "id": "00000000-7a4c-8047-0495-7fc60004511e",
-    "level": 85.719,
-    "open": false,
-    "size": 2.0,
-    "tp": null
-   },
-   "risk_aed": 47.82,
-   "risk_usd": 13.61,
-   "side": "SELL",
-   "state": "closed",
-   "stop": 92.21
-  },
-  "BRENT|2026-12-11|4:00 pm|SELL|C14": {
-   "desk_price": 84.1,
-   "market": "BRENT",
-   "opened_at": "Fri 11 Dec 4:01 PM",
-   "overnight": false,
-   "part_x": 0.0,
-   "px_adj": 0.04,
-   "rest": {
-    "closed_by": "desk: exit",
-    "id": "00000000-7a7d-0bc8-0495-7fc60004511e",
-    "level": 84.084,
-    "open": false,
-    "size": 4.1,
-    "tp": null
-   },
-   "risk_aed": 48.94,
-   "risk_usd": 13.61,
-   "side": "SELL",
-   "state": "closed",
-   "stop": 87.35
-  },
   "BRENT|2026-12-15|2:14 pm|SELL|Rule C \u00b7 20-day range break": {
    "desk_price": 82.86,
    "market": "BRENT",
@@ -74,48 +32,6 @@
    "side": "SELL",
    "state": "closed",
    "stop": 89.44
-  },
-  "GBPUSD|2026-12-11|12:00 pm|SELL|Layer 2 \u00b7 small traders crowded": {
-   "desk_price": 1.29438,
-   "market": "GBPUSD",
-   "opened_at": "Fri 11 Dec 12:01 PM",
-   "overnight": false,
-   "part_x": 0.0,
-   "px_adj": 0.0,
-   "rest": {
-    "closed_by": "desk: eod",
-    "id": "00000000-7a4c-a3cd-0495-7fc60004511e",
-    "level": 1.29462,
-    "open": false,
-    "size": 1700.0,
-    "tp": null
-   },
-   "risk_aed": 48.57,
-   "risk_usd": 13.61,
-   "side": "SELL",
-   "state": "closed",
-   "stop": 1.29388
-  },
-  "GBPUSD|2026-12-11|12:00 pm|SELL|Second trade \u00b7 small target, same side": {
-   "desk_price": 1.29438,
-   "market": "GBPUSD",
-   "opened_at": "Fri 11 Dec 12:01 PM",
-   "overnight": false,
-   "part": {
-    "closed_by": "Capital.com stop/target",
-    "id": "00000000-7a4c-a3ea-0495-7fc60004511e",
-    "level": 1.29464,
-    "open": false,
-    "size": 1700.0,
-    "tp": 1.29308
-   },
-   "part_x": 1.0,
-   "px_adj": 0.0,
-   "risk_aed": 48.57,
-   "risk_usd": 13.61,
-   "side": "SELL",
-   "state": "closed",
-   "stop": 1.30216
   },
   "GBPUSD|2026-12-14|12:00 pm|BUY|Layer 1 \u00b7 hedge funds crowded": {
    "desk_price": 1.28906,
@@ -200,27 +116,6 @@
    "side": "BUY",
    "state": "closed",
    "stop": 1.27551
-  },
-  "GOLD|2026-12-11|12:00 pm|BUY|U2 round": {
-   "desk_price": 3700.44,
-   "market": "GOLD",
-   "opened_at": "Fri 11 Dec 12:01 PM",
-   "overnight": false,
-   "part_x": 0.0,
-   "px_adj": 0.0,
-   "rest": {
-    "closed_by": "desk: close_now",
-    "id": "00000000-7a4c-a3bb-0495-7fc60004511e",
-    "level": 3706.83,
-    "open": false,
-    "size": 0.23,
-    "tp": null
-   },
-   "risk_aed": 49.79,
-   "risk_usd": 13.61,
-   "side": "BUY",
-   "state": "closed",
-   "stop": 3641.5
   },
   "GOLD|2026-12-12|12:00 pm|BUY|U2 round": {
    "at": "Sat 12 Dec 2:00 AM",
@@ -316,27 +211,6 @@
    "state": "open",
    "stop": 3638.91
   },
-  "OIL|2026-12-11|6:14 am|SELL|Open \u00b1 \u00bd range": {
-   "desk_price": 79.88,
-   "market": "OIL",
-   "opened_at": "Fri 11 Dec 6:15 AM",
-   "overnight": false,
-   "part_x": 0.35,
-   "px_adj": 0.04,
-   "rest": {
-    "closed_by": "desk: be",
-    "id": "00000000-7a49-ede0-0495-7fc60004511e",
-    "level": 79.92,
-    "open": false,
-    "size": 2.0,
-    "tp": null
-   },
-   "risk_aed": 16.6,
-   "risk_usd": 4.54,
-   "side": "SELL",
-   "state": "closed",
-   "stop": 79.84
-  },
   "OIL|2026-12-14|1:06 pm|BUY|Morning high (buy)": {
    "desk_price": 77.56,
    "market": "OIL",
@@ -371,85 +245,6 @@
    "side": "SELL",
    "state": "closed",
    "stop": 76.11
-  },
-  "US100|2026-12-11|12:49 am|BUY|N754": {
-   "desk_price": 26302.4,
-   "market": "US100",
-   "opened_at": "Sat 12 Dec 12:50 AM",
-   "overnight": true,
-   "part": {
-    "closed_by": "Capital.com stop/target",
-    "id": "00000000-7a82-db7c-0495-7fc60004511e",
-    "level": 26314.5,
-    "open": false,
-    "size": 0.046,
-    "tp": 26605.9
-   },
-   "part_x": 1.0,
-   "px_adj": 0.0,
-   "risk_aed": 49.23,
-   "risk_usd": 13.61,
-   "side": "BUY",
-   "state": "closed",
-   "stop": 26011.0
-  },
-  "US100|2026-12-11|2:21 pm|SELL|REV H2 round $400 break, close beyond, then retest -> follow, from 1pm": {
-   "desk_price": 26000.0,
-   "market": "US100",
-   "opened_at": "Fri 11 Dec 2:22 PM",
-   "overnight": false,
-   "part": {
-    "closed_by": "Capital.com stop/target",
-    "id": "00000000-7a4e-41c3-0495-7fc60004511e",
-    "level": 26029.5,
-    "open": false,
-    "size": 0.003,
-    "tp": 25899.1
-   },
-   "part_x": 0.15,
-   "px_adj": 0.0,
-   "rest": {
-    "closed_by": "Capital.com stop/target",
-    "id": "00000000-7a4e-41ee-0495-7fc60004511e",
-    "level": 26031.0,
-    "open": false,
-    "size": 0.019,
-    "tp": null
-   },
-   "risk_aed": 16.3,
-   "risk_usd": 4.54,
-   "side": "SELL",
-   "state": "closed",
-   "stop": 26201.8
-  },
-  "US100|2026-12-11|9:04 pm|BUY|US+10 H1 U2 only when vol high (>1.1)": {
-   "desk_price": 26411.3,
-   "market": "US100",
-   "opened_at": "Fri 11 Dec 9:05 PM",
-   "overnight": false,
-   "part": {
-    "closed_by": "desk: eod",
-    "id": "00000000-7a80-d26d-0495-7fc60004511e",
-    "level": 26393.8,
-    "open": false,
-    "size": 0.01,
-    "tp": 26574.0
-   },
-   "part_x": 0.25,
-   "px_adj": 0.0,
-   "rest": {
-    "closed_by": "desk: eod",
-    "id": "00000000-7a80-d27c-0495-7fc60004511e",
-    "level": 26393.8,
-    "open": false,
-    "size": 0.032,
-    "tp": null
-   },
-   "risk_aed": 49.36,
-   "risk_usd": 13.61,
-   "side": "BUY",
-   "state": "closed",
-   "stop": 26091.3
   },
   "US100|2026-12-14|6:31 pm|BUY|REV H2 round $400 break, close beyond, then retest -> follow, from 1pm": {
    "desk_price": 26400.0,
@@ -538,27 +333,6 @@
    "state": "closed",
    "stop": 25909.6
   },
-  "US500|2026-12-11|9:05 pm|BUY|Nasdaq signal copied": {
-   "desk_price": 7107.0,
-   "market": "US500",
-   "opened_at": "Fri 11 Dec 9:06 PM",
-   "overnight": false,
-   "part_x": 0.0,
-   "px_adj": 0.0,
-   "rest": {
-    "closed_by": "desk: eod",
-    "id": "00000000-7a80-d522-0495-7fc60004511e",
-    "level": 7101.2,
-    "open": false,
-    "size": 0.12,
-    "tp": null
-   },
-   "risk_aed": 46.98,
-   "risk_usd": 13.61,
-   "side": "BUY",
-   "state": "closed",
-   "stop": 7000.4
-  },
   "US500|2026-12-14|6:32 pm|BUY|Nasdaq signal copied": {
    "desk_price": 7093.9,
    "market": "US500",
@@ -613,48 +387,6 @@
    "side": "SELL",
    "state": "open",
    "stop": 7104.5
-  },
-  "USDJPY|2026-12-11|8:00 am|BUY|Heikin-Ashi 7am": {
-   "desk_price": 161.608,
-   "market": "USDJPY",
-   "opened_at": "Fri 11 Dec 8:01 AM",
-   "overnight": false,
-   "part": {
-    "closed_by": "Capital.com stop/target",
-    "id": "00000000-7a4a-d446-0495-7fc60004511e",
-    "level": 161.618,
-    "open": false,
-    "size": 1200.0,
-    "tp": 161.937
-   },
-   "part_x": 1.0,
-   "px_adj": 0.0,
-   "risk_aed": 16.55,
-   "risk_usd": 4.54,
-   "side": "BUY",
-   "state": "closed",
-   "stop": 161.001
-  },
-  "USDJPY|2026-12-11|9:00 am|BUY|HAM (Heikin-Ashi, 2nd hour)": {
-   "desk_price": 161.648,
-   "market": "USDJPY",
-   "opened_at": "Fri 11 Dec 9:01 AM",
-   "overnight": false,
-   "part": {
-    "closed_by": "Capital.com stop/target",
-    "id": "00000000-7a4b-32c0-0495-7fc60004511e",
-    "level": 161.675,
-    "open": false,
-    "size": 1200.0,
-    "tp": 161.994
-   },
-   "part_x": 1.0,
-   "px_adj": 0.0,
-   "risk_aed": 16.55,
-   "risk_usd": 4.54,
-   "side": "BUY",
-   "state": "closed",
-   "stop": 161.041
   },
   "USDJPY|2026-12-14|12:28 pm|BUY|Inside-day break": {
    "desk_price": 161.705,
