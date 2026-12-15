@@ -1,26 +1,5 @@
 [
  {
-  "action": "close rest",
-  "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (left over from an earlier day) ",
-  "market": "US100",
-  "ok": true,
-  "t": "Fri 27 Nov 3:00 AM"
- },
- {
-  "action": "OPEN BUY part",
-  "detail": "USDJPY|2026-11-27|4:04 am|BUY|Inside-day break size 1900.0 at 159.312 stop 159.13 target 159.428 | trade risk 29.95 AED",
-  "market": "USDJPY",
-  "ok": true,
-  "t": "Fri 27 Nov 4:05 AM"
- },
- {
-  "action": "OPEN BUY rest",
-  "detail": "USDJPY|2026-11-27|4:04 am|BUY|Inside-day break size 4500.0 at 159.311 stop 159.13 | trade risk 29.95 AED",
-  "market": "USDJPY",
-  "ok": true,
-  "t": "Fri 27 Nov 4:05 AM"
- },
- {
   "action": "OPEN BUY rest",
   "detail": "GOLD|2026-11-27|6:05 am|BUY|S24 sq24 size 0.22 at 3607.61 stop 3551.99 | trade risk 44.75 AED",
   "market": "GOLD",
@@ -2798,5 +2777,26 @@
   "market": "GOLD",
   "ok": true,
   "t": "Tue 15 Dec 11:02 AM"
+ },
+ {
+  "action": "OPEN BUY rest",
+  "detail": "GBPUSD|2026-12-15|12:00 pm|BUY|Layer 1 \u00b7 hedge funds crowded size 1800.0 at 1.28333 stop 1.27551 | trade risk 47.93 AED",
+  "market": "GBPUSD",
+  "ok": true,
+  "t": "Tue 15 Dec 12:01 PM"
+ },
+ {
+  "action": "OPEN BUY part",
+  "detail": "GBPUSD|2026-12-15|12:00 pm|BUY|Second trade \u00b7 small target, same side size 1800.0 at 1.2833 stop 1.27551 target 1.28421 | trade risk 47.93 AED",
+  "market": "GBPUSD",
+  "ok": true,
+  "t": "Tue 15 Dec 12:01 PM"
+ },
+ {
+  "action": "target moved to fill + desk distance",
+  "detail": "GBPUSD|2026-12-15|12:00 pm|BUY|Second trade \u00b7 small target, same side 1.28421 -> 1.28475 ",
+  "market": "GBPUSD",
+  "ok": true,
+  "t": "Tue 15 Dec 12:01 PM"
  }
 ]
