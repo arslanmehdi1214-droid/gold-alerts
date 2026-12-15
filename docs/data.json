@@ -1,5 +1,5 @@
 {
- "updated": "Tue 15 Dec \u00b7 2:14 pm",
+ "updated": "Tue 15 Dec \u00b7 2:15 pm",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -26,9 +26,9 @@
    "feed_error": false,
    "state": "buy",
    "message": "BUY day \u2014 up to 2 BUY trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3704.78,
+   "price": 3703.32,
    "close_at": "12:50 am",
-   "change": 39.59,
+   "change": 38.13,
    "size": 0.1,
    "datr": 111.41,
    "open_now": 2,
@@ -1019,10 +1019,10 @@
     ],
     [
      "2:10 pm",
-     3704.78,
+     3703.32,
      3706.91,
      3706.91,
-     3703.92
+     3703.27
     ]
    ],
    "history": [
@@ -2631,8 +2631,8 @@
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "sell",
    "message": "PAPER SELL day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close.",
-   "price": 161.893,
-   "change_pips": 10.3,
+   "price": 161.895,
+   "change_pips": 10.5,
    "atr_pips": 78.7,
    "entries": [
     {
@@ -2660,7 +2660,7 @@
      "r": null,
      "r_sized": null,
      "usd_risk": null,
-     "r_now": -0.2525,
+     "r_now": -0.2558,
      "rwf": 0,
      "spread": 1.0
     }
@@ -3599,9 +3599,9 @@
     ],
     [
      "2:10 pm",
-     161.893,
+     161.895,
      161.883,
-     161.898,
+     161.901,
      161.88
     ]
    ],
@@ -3656,7 +3656,7 @@
        "r": null,
        "r_sized": null,
        "usd_risk": null,
-       "r_now": -0.2525,
+       "r_now": -0.2558,
        "rwf": 0,
        "spread": 1.0
       }
@@ -6338,8 +6338,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 76.267,
-   "change": -0.48,
+   "price": 76.322,
+   "change": -0.42,
    "entries": [],
    "spark": [
     [
@@ -7282,7 +7282,7 @@
     ],
     [
      "2:10 pm",
-     76.27,
+     76.32,
      76.32,
      76.39,
      76.26
@@ -8658,8 +8658,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (high-fear night, but the check ran after 6:06 pm New York - no night trade.)",
-   "price": 7020.6,
-   "change": 13.4,
+   "price": 7017.1,
+   "change": 9.9,
    "entries": [],
    "spark": [
     [
@@ -9679,10 +9679,10 @@
     ],
     [
      "2:10 pm",
-     7020.6,
+     7017.1,
      7023.4,
      7023.8,
-     7019.4
+     7016.8
     ]
    ],
    "journal": {
@@ -13033,8 +13033,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 26088.8,
-   "change": 15.6,
+   "price": 26068.8,
+   "change": -4.4,
    "entries": [],
    "spark": [
     [
@@ -14054,10 +14054,10 @@
     ],
     [
      "2:10 pm",
-     26088.8,
+     26068.8,
      26102.6,
      26102.7,
-     26084.1
+     26067.5
     ]
    ],
    "journal": {
@@ -15803,8 +15803,8 @@
    "regime": 0.348,
    "gap": -0.027,
    "message": "Locked stop hit at 1:03 pm Dubai: +3.5 pips. Done for today. + Second trade closed (12:23 pm Dubai): +13.0 pips (target hit).",
-   "price": 1.28406,
-   "change": 0.00011,
+   "price": 1.28404,
+   "change": 9e-05,
    "entries": [
     {
      "time": "12:00 pm",
@@ -16881,7 +16881,7 @@
     ],
     [
      "2:10 pm",
-     1.28406,
+     1.28404,
      1.28411,
      1.28417,
      1.28396
@@ -19410,11 +19410,32 @@
     ],
     "source": "MT4 BRENT_WED_HOL_v118.mq4 (md5 133efd7d6bab7f1c8b835d3a46128c57), his run 4 Dec 2026. y1 = 2018-21, y2 = 2022-26. My Python replay of the desk port on his M1 file (not MT4): GF 102 closed trades +$10,785 (2018-21 +$2,566 / 2022-26 +$8,219), W5 103 closed +$4,483."
    },
-   "state": "none",
-   "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break).",
-   "price": 82.856,
-   "change": -0.69,
-   "entries": [],
+   "state": "sell",
+   "message": "Today's signals: SELL (C). Stop 1.0x the 20-day range (rule C, MGAP and GF: 2.0x), no target; closes 11:30 pm Dubai if not stopped first.",
+   "price": 82.921,
+   "change": -0.63,
+   "entries": [
+    {
+     "time": "2:14 pm",
+     "side": "SELL",
+     "name": "Rule C \u00b7 20-day range break",
+     "rule": "C",
+     "tag": null,
+     "price": 82.86,
+     "entry": 82.86,
+     "stop": 89.44,
+     "stop0": 89.44,
+     "stop_usd": 6.58,
+     "status": "open",
+     "size": "full",
+     "part": 1.0,
+     "half": false,
+     "exit": null,
+     "exit_time": null,
+     "res": null,
+     "res_sized": null
+    }
+   ],
    "spark": [
     [
      "2:00 am",
@@ -20258,7 +20279,7 @@
     ],
     [
      "2:10 pm",
-     82.86,
+     82.92,
      82.9,
      82.96,
      82.83
@@ -20267,9 +20288,9 @@
    "journal": {
     "since": "30 Nov 2026",
     "weekdays": 12,
-    "trades": 2,
-    "days": 8.3,
-    "perday": 0.17,
+    "trades": 3,
+    "days": 16.7,
+    "perday": 0.25,
     "closed": 2,
     "win": 100.0,
     "pf": null,
@@ -20283,8 +20304,29 @@
      "date": "2026-12-15",
      "rules": "v1.18",
      "label": "Tue 15 Dec",
-     "side": null,
-     "trades": [],
+     "side": "SELL",
+     "trades": [
+      {
+       "time": "2:14 pm",
+       "side": "SELL",
+       "name": "Rule C \u00b7 20-day range break",
+       "rule": "C",
+       "tag": null,
+       "price": 82.86,
+       "entry": 82.86,
+       "stop": 89.44,
+       "stop0": 89.44,
+       "stop_usd": 6.58,
+       "status": "open",
+       "size": "full",
+       "part": 1.0,
+       "half": false,
+       "exit": null,
+       "exit_time": null,
+       "res": null,
+       "res_sized": null
+      }
+     ],
      "range_usd": 3.29,
      "ruleB": false,
      "ruleD_buy": false,
