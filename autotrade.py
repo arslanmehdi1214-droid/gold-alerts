@@ -85,7 +85,7 @@ class Demo:
             q = p.get('position', {}); m = p.get('market', {})
             out[q.get('dealId')] = dict(epic=m.get('epic'), size=q.get('size'), level=q.get('level'), direction=q.get('direction'),
                                         stop=q.get('stopLevel'), profit=q.get('profitLevel'), bid=m.get('bid'), offer=m.get('offer'),
-                                        created=q.get('createdDateUTC'), ref=q.get('dealReference'))
+                                        created=q.get('createdDateUTC'), ref=q.get('dealReference'), leverage=q.get('leverage'))
         return out
     def account(self):
         """(balance, open P/L, currency) of the preferred demo account."""
@@ -93,6 +93,7 @@ class Demo:
         a = next((x for x in A if x.get('preferred')), A[0] if A else None)
         if not a: raise ValueError('no account')
         b = a.get('balance') or {}
+        self.available = _num(b.get('available'), None)          # 14 Dec 2026: free margin, for fitting new orders (None = unknown -> no fitting)
         return float(b.get('balance')), float(b.get('profitLoss') or 0), a.get('currency')
     def market_rules(self, epic):
         if epic not in self.rules:
@@ -101,8 +102,9 @@ class Demo:
             mn = float((dr.get('minDealSize') or {}).get('value') or 0.01)
             inc = float((dr.get('minSizeIncrement') or {}).get('value') or mn)
             dp = sn.get('decimalPlacesFactor')
+            mf = _num(ins.get('marginFactor'), 0); lev = 100.0 / mf if (mf > 0 and str(ins.get('marginFactorUnit') or 'PERCENTAGE').upper() == 'PERCENTAGE') else None
             self.rules[epic] = dict(min=mn, inc=inc, dp=int(dp) if dp is not None else 5, bid=sn.get('bid'), offer=sn.get('offer'),
-                                    status=sn.get('marketStatus'), contract=max(1.0, _num(ins.get('contractSize'), 1.0)))
+                                    status=sn.get('marketStatus'), contract=max(1.0, _num(ins.get('contractSize'), 1.0)), lev=lev)
         return self.rules[epic]
     def _pace(self):                                               # opening orders: max one per 0.1 s (Capital.com limit) -> keep 0.25 s
         w = 0.25 - (time.time() - self.last_order)
@@ -114,7 +116,10 @@ class Demo:
             if r.status_code == 200:
                 j = r.json(); deals = j.get('affectedDeals') or []
                 did = (deals[0].get('dealId') if deals else None) or j.get('dealId')
-                return j.get('dealStatus'), did, j.get('level'), j.get('reason')
+                why = j.get('reason')
+                if j.get('dealStatus') != 'ACCEPTED':                # 14 Dec 2026: log Capital.com's FULL answer on a refusal (reason was often None)
+                    why = f"reason {j.get('reason') or j.get('rejectReason') or j.get('errorCode') or 'not given'} | reply {json.dumps(j, sort_keys=True)[:400]}"
+                return j.get('dealStatus'), did, j.get('level'), why
             time.sleep(0.4)
         return 'UNKNOWN', None, None, 'no confirm'
     def open(self, epic, direction, size, stop, profit=None):
@@ -197,6 +202,14 @@ def overnight_deadline(entry_day, code):
     while d.weekday() >= 5: d += dt.timedelta(days=1)
     return day_end(code, d, False) + dt.timedelta(minutes=2)
 def group_of(code): return next((g for g in GROUPS if code in g), {code})
+# 14 Dec 2026: Capital.com's leverage on this demo account dropped (11 Dec: 200 on every market; 14 Dec new trades: GOLD 20, USDJPY/GBPUSD 30),
+# so the same trades now tie up ~7-10x more margin and orders get refused when the account is full (USDJPY 12:28 pm, OIL 1:06 pm desk times).
+# Leverage per market: the broker's market details first, then what today's own positions show, then this fallback (retail levels; OIL/BRENT/US100/US500 not yet seen at the new level).
+LEV_FALLBACK = {'GOLD': 20, 'USDJPY': 30, 'GBPUSD': 30, 'US100': 20, 'US500': 20, 'OIL': 10, 'BRENT': 10}
+def margin_aed(code, cfg, size, px, rules, lev):
+    """AED of free margin one order of `size` ties up: notional / leverage (USDJPY: size is in dollars)."""
+    notional_usd = size * rules.get('contract', 1.0) * (1.0 if cfg['quote'] == 'JPY' else float(px))
+    return notional_usd * AED_PER_USD / max(1.0, float(lev))
 def utc_of(txt):
     """Capital.com 'createdDateUTC' ('2026-10-22T08:05:12.345') -> aware UTC datetime (None if missing)."""
     if not txt: return None
@@ -354,7 +367,8 @@ def run_once(api=None, portal=PORTAL, now=None):
                 last = seen_u.get(did)
                 if last is None or (now - dt.datetime.fromisoformat(last)).total_seconds() >= 3600:
                     seen_u[did] = now.isoformat(); note('ALL', 'untracked position on demo (not ours / merged?) - left alone', f"{did} {p.get('epic')} {p.get('direction')} {p.get('size')}", False)
-        closes, opens, moves = [], [], []
+        closes, opens, moves, leg_retries = [], [], [], []
+        RETRY_MIN = float(C.get('retry_minutes', 5))
         seen = set(); counted = set(); open_keys = set()
         for code, cfg in MARKETS.items():
             m = mk.get(code) or {}
@@ -362,6 +376,14 @@ def run_once(api=None, portal=PORTAL, now=None):
             if m.get('feed_error') in (True, 'True'): continue        # desk not sure of its prices: change nothing this minute
             for e in (m.get('entries') or []) + (overnight_rows(m) if code == 'US100' else []):
                 k = key_of(code, e, today); seen.add(k); tr = T.get(k); status = e.get('status')
+                if tr is not None and tr.get('state') == 'retry':        # 14 Dec 2026: refused / no free margin -> try again for RETRY_MIN minutes
+                    mins = (now - dt.datetime.fromisoformat(tr['since'])).total_seconds() / 60
+                    if on and status == 'open' and not e.get('half') and mins <= RETRY_MIN and k not in open_keys:
+                        opens.append((code, cfg, e, k)); open_keys.add(k)
+                    else:
+                        end = f'desk row {status}' if status != 'open' else ('part already closed on the desk' if e.get('half') else f'{RETRY_MIN:g} min of retries used')
+                        tr['state'] = 'not entered'; tr['why'] = f"{tr.get('why')} - retries ended: {end}"; note(code, 'retry ended', f'{k}: {end}', False)
+                    continue
                 if tr is None:
                     if k in open_keys: continue                        # 22 Oct: same key twice in one pass -> open once
                     age = (now - entry_time(e['time'], now)).total_seconds() / 60
@@ -372,6 +394,9 @@ def run_once(api=None, portal=PORTAL, now=None):
                     else: T[k] = dict(market=code, state='not entered', why=f'desk trade seen {age:.0f} min after entry, status {status}', at=stamp)
                     continue
                 if tr.get('state') != 'open': continue
+                if tr.get('retry_leg'):                                # 14 Dec 2026: one leg open, the other refused -> try that leg again
+                    if on and status == 'open' and not e.get('half'): leg_retries.append((code, cfg, e, k))
+                    else: note(code, 'retry ended', f"{k} {tr['retry_leg']['role']}: desk row {status}{' (part closed)' if e.get('half') else ''}", False); tr.pop('retry_leg')
                 if status != 'open':                                   # desk closed it (stop, day end, day lock, reverse, close_now)
                     closes.append((k, tr, f'desk: {status}'))
                     continue
@@ -438,7 +463,42 @@ def run_once(api=None, portal=PORTAL, now=None):
         def open_risk(codes=None):
             return sum(at_risk(tr) for tr in T.values() if tr.get('state') == 'open' and (codes is None or tr.get('market') in codes))
         n_open = len(open_ids())
+        if opens and C.get('margin_fit', True) and getattr(api, 'available', None) is not None:
+            try: api.account()                                     # read free margin again: closes above (desk reverse) just released some
+            except Exception: pass
+        # 14 Dec 2026: free margin. Capital.com refuses an order that needs more margin than is free; size it down to fit instead (never skipped).
+        free_left = [getattr(api, 'available', None) if C.get('margin_fit', True) else None]
+        USE = float(C.get('margin_use_pct', 90)) / 100
+        LEV_CFG = dict(LEV_FALLBACK, **(C.get('leverage') or {}))
+        learned = {}
+        for p in sorted(live.values(), key=lambda p: str(p.get('created') or '')):     # newest position of each market wins
+            cr = utc_of(p.get('created'))
+            if p.get('leverage') and cr is not None and (now - cr).total_seconds() <= 86400: learned[p.get('epic')] = float(p['leverage'])
+        def lev_of(code, cfg, rules):
+            if rules.get('lev'): return rules['lev'], 'broker'
+            if learned.get(cfg['epic']): return learned[cfg['epic']], 'own positions'
+            return LEV_CFG.get(code, 20), 'fallback'
+        def fit(code, cfg, px, rules, legs, force=False):
+            """legs [(role, size, target)] -> (legs that fit the free margin, note) or (None, why). Unknown free margin -> unchanged.
+            With only the fallback leverage (a guess) the full size is sent first and only sized down after Capital.com refuses it (force)."""
+            if free_left[0] is None: return legs, ''
+            lev, src = lev_of(code, cfg, rules)
+            if src == 'fallback' and not force: return legs, ''
+            per = margin_aed(code, cfg, 1.0, px, rules, lev)
+            tot = sum(sz for _, sz, _ in legs); need = tot * per; room = max(0.0, free_left[0] * USE)
+            if need <= room + 1e-9: return legs, ''
+            f = room / need if need > 0 else 0.0
+            new = [(r, rnd_size(sz * f, rules), pf) for r, sz, pf in legs]
+            if any(sz < rules['min'] for _, sz, _ in new):
+                one = rnd_size(tot * f, rules)                       # too small to split: one position, part handled by the stop move
+                new = [(legs[0][0], one, legs[0][2])] if len(legs) == 1 else [('rest', one, None)]
+                if one < rules['min']: new = []
+            if not new: return None, f'needs {need:.1f} AED free margin, only {free_left[0]:.1f} AED free (leverage {lev:g})'
+            return new, f'sized down to fit free margin: full size needs {need:.1f} AED, {free_left[0]:.1f} AED free (leverage {lev:g})'
+        def took(code, cfg, px, rules, sz):
+            if free_left[0] is not None: free_left[0] -= margin_aed(code, cfg, sz, px, rules, lev_of(code, cfg, rules)[0])
         for code, cfg, e, k in opens[:MAX_NEW_PER_PASS]:
+            prev = T.get(k) or {}
             if n_open >= MAX_OPEN_TOTAL: skip(code, k, 'too many open positions'); continue
             if not e.get('_overnight') and bnow >= day_end(code, bnow, winter): skip(code, k, 'after the day-end close'); continue
             if st['day'].get('stopped'): skip(code, k, f'daily loss stop (day P/L {st["day"].get("pl")} AED)'); continue
@@ -458,10 +518,29 @@ def run_once(api=None, portal=PORTAL, now=None):
             g = group_of(code); gt = open_risk(g) + pl['real_aed']
             if len(g) > 1 and gt > GROUP_AED: skip(code, k, f'{"+".join(sorted(g))} open risk would be {gt:.2f} AED > {GROUP_AED:.0f}'); continue
             side, stop, tp, real_aed = pl['side'], pl['stop'], pl['tp'], pl['real_aed']
+            legs = [(r, z, pf) for r, z, pf in (('part', pl['p_size'], tp), ('rest', pl['r_size'], None)) if z > 0]
+            legs, fit_note = fit(code, cfg, pl['px'], rules, legs, force=bool(prev.get('tries')))   # after a refusal the leverage guess is used up front
+            if legs is None:                                          # not even the minimum size fits: wait for free margin
+                T[k] = dict(market=code, state='retry', why=f'no free margin: {fit_note}', at=stamp, since=prev.get('since') or now.isoformat(), tries=prev.get('tries', 0) + 1)
+                note(code, 'waiting for free margin', f'{k}: {fit_note} - tries again for {RETRY_MIN:g} min', False); continue
+            if fit_note:
+                real_aed = round(sum(z for _, z, _ in legs) * pl['usd_per_unit'] * AED_PER_USD, 2)
+                note(code, 'sized down (free margin)', f'{k}: {fit_note} | trade risk now {real_aed} AED')
             T[k] = dict(market=code, state='open', side=side, stop=float(e['stop']), desk_price=pl['px'], opened_at=stamp,
                         risk_usd=pl['risk_usd'], risk_aed=real_aed, px_adj=pl['adj'], part_x=pl['part'], overnight=bool(e.get('_overnight')))
-            unknown = False
-            for role, sz, prof in (('part', pl['p_size'], tp), ('rest', pl['r_size'], None)):
+            if prev.get('tries'): T[k]['tries'] = prev['tries']
+            unknown = False; refused = []
+            for attempt in (0, 1):
+              if attempt == 1:                                        # 14 Dec 2026: refused -> size down to the free margin Capital.com reports now and send once more
+                if not refused or unknown or getattr(api, 'available', None) is None: break
+                try: api.account(); free_left[0] = getattr(api, 'available', None)
+                except Exception: break
+                legs2, n2 = fit(code, cfg, pl['px'], rules, [(r, z, pf) for r, z, pf, _ in refused], force=True)
+                if not legs2 or sum(z for _, z, _ in legs2) >= sum(z for _, z, _, _ in refused) - 1e-9: break
+                legs = legs2; refused = []; real_aed = round(sum(z for r, z, _ in legs if not (T[k].get(r) or {}).get('open')) * pl['usd_per_unit'] * AED_PER_USD
+                                                             + sum((T[k].get(r) or {}).get('size', 0) for r in ('part', 'rest') if (T[k].get(r) or {}).get('open')) * pl['usd_per_unit'] * AED_PER_USD, 2)
+                T[k]['risk_aed'] = real_aed; note(code, 'sized down after refusal (free margin)', f'{k}: {n2} | trade risk now {real_aed} AED')
+              for role, sz, prof in legs:
                 if sz <= 0: continue
                 stt, did, lvl, why = api.open(cfg['epic'], side, sz, stop, prof)
                 if stt != 'ACCEPTED' and stt != 'REJECTED':           # 22 Oct: answer lost -> look for it on the account, NEVER send it again
@@ -480,7 +559,7 @@ def run_once(api=None, portal=PORTAL, now=None):
                         note(code, f'order answer lost ({why}) - position found and ADOPTED', f'{k} {role} {did}')
                     else: unknown = True
                 if stt == 'ACCEPTED' and did:
-                    T[k][role] = dict(id=did, size=sz, level=lvl, tp=prof, open=True); n_open += 1
+                    T[k][role] = dict(id=did, size=sz, level=lvl, tp=prof, open=True); n_open += 1; took(code, cfg, pl['px'], rules, sz)
                     note(code, f'OPEN {side} {role}', f'{k} size {sz} at {lvl} stop {stop}' + (f' target {prof}' if prof else '') + f' | trade risk {real_aed} AED')
                     if role == 'part' and pl['part'] >= 0.999 and prof is not None and lvl is not None:   # 22 Oct: yen tiny target -> same distance from the REAL fill
                         new_tp = rnd_px(float(lvl) + (float(e['half_px']) - pl['px']) + pl['adj'], rules)
@@ -490,9 +569,34 @@ def run_once(api=None, portal=PORTAL, now=None):
                             note(code, 'target moved to fill + desk distance' if ok else 'target move FAILED', f'{k} {prof} -> {new_tp} {"" if ok else msg}', ok)
                 else:
                     note(code, f'open {role} REJECTED', f'{k} size {sz} stop {stop}: {stt} {why}', False)
+                    if stt == 'REJECTED': refused.append((role, sz, prof, why))
             if not any((T[k].get(r) or {}).get('open') for r in ('part', 'rest')):
-                T[k]['state'] = 'not entered'; T[k]['why'] = 'order answer lost and no position found (adopted later if it appears)' if unknown else 'rejected by Capital.com'
-                if unknown: T[k]['adoptable'] = True
+                if refused and not unknown:                           # 14 Dec 2026: refused -> try again for RETRY_MIN minutes (free margin may come back)
+                    T[k] = dict(market=code, state='retry', why=f'rejected by Capital.com: {refused[0][3]}', at=stamp, since=prev.get('since') or now.isoformat(), tries=prev.get('tries', 0) + 1)
+                    note(code, 'will retry', f'{k}: try {T[k]["tries"]}, again next minute for up to {RETRY_MIN:g} min', False)
+                else:
+                    T[k]['state'] = 'not entered'; T[k]['why'] = 'order answer lost and no position found (adopted later if it appears)' if unknown else 'rejected by Capital.com'
+                    if unknown: T[k]['adoptable'] = True
+            elif refused and not unknown:                             # one leg open, the other refused -> retry that leg
+                role, sz, prof, why = refused[0]
+                T[k]['retry_leg'] = dict(role=role, size=sz, tp=prof, since=now.isoformat(), tries=1, why=why)
+                note(code, 'will retry leg', f'{k} {role}: again next minute for up to {RETRY_MIN:g} min', False)
+        # 14 Dec 2026: retry a refused leg of a trade that is already open (USDJPY 12:28 pm desk time: part opened, rest refused)
+        for code, cfg, e, k in leg_retries:
+            tr = T[k]; L = tr['retry_leg']; mins = (now - dt.datetime.fromisoformat(L['since'])).total_seconds() / 60
+            if mins > RETRY_MIN or L['tries'] > 1 + int(RETRY_MIN):
+                note(code, 'retry ended', f"{k} {L['role']}: {RETRY_MIN:g} min of retries used", False); tr.pop('retry_leg'); continue
+            rules = api.market_rules(cfg['epic']); stop = rnd_px(float(e['stop']) + float(tr.get('px_adj') or 0), rules)
+            legs, fit_note = fit(code, cfg, float(e['price']), rules, [(L['role'], L['size'], L['tp'])])
+            if legs is None: L['tries'] += 1; note(code, 'waiting for free margin', f"{k} {L['role']}: {fit_note}", False); continue
+            role, sz, prof = legs[0]
+            stt, did, lvl, why = api.open(cfg['epic'], tr['side'], sz, stop, prof)
+            if stt == 'ACCEPTED' and did:
+                tr[role] = dict(id=did, size=sz, level=lvl, tp=prof, open=True); took(code, cfg, float(e['price']), rules, sz); tr.pop('retry_leg')
+                note(code, f'OPEN {tr["side"]} {role} (retry)', f'{k} size {sz} at {lvl} stop {stop}' + (f' | {fit_note}' if fit_note else ''))
+            else:
+                L['tries'] += 1; note(code, f'retry {role} REJECTED', f'{k} size {sz}: {stt} {why}', False)
+                if stt != 'REJECTED': tr.pop('retry_leg')                 # answer lost: never send again (adoption finds it)
         if opens:                                                   # same-direction positions must stay separate (else switch "split" off)
             after = api.positions()
             for k2, tr in T.items():
