@@ -1,19 +1,5 @@
 [
  {
-  "action": "OPEN BUY rest",
-  "detail": "GOLD|2026-11-27|6:05 am|BUY|S24 sq24 size 0.22 at 3607.61 stop 3551.99 | trade risk 44.75 AED",
-  "market": "GOLD",
-  "ok": true,
-  "t": "Fri 27 Nov 6:06 AM"
- },
- {
-  "action": "OPEN BUY rest",
-  "detail": "OIL|2026-11-27|7:02 am|BUY|Open \u00b1 \u00bd range size 1.0 at 85.341 stop 82.01 | trade risk 12.49 AED",
-  "market": "OIL",
-  "ok": true,
-  "t": "Fri 27 Nov 7:03 AM"
- },
- {
   "action": "OPEN BUY part",
   "detail": "USDJPY|2026-11-27|9:00 am|BUY|HAM (Heikin-Ashi, 2nd hour) size 700.0 at 159.297 stop 158.667 target 159.596 | trade risk 9.83 AED",
   "market": "USDJPY",
@@ -2798,5 +2784,19 @@
   "market": "GBPUSD",
   "ok": true,
   "t": "Tue 15 Dec 12:01 PM"
+ },
+ {
+  "action": "close part",
+  "detail": "GBPUSD|2026-12-15|12:00 pm|BUY|Second trade \u00b7 small target, same side (desk: target) ",
+  "market": "GBPUSD",
+  "ok": true,
+  "t": "Tue 15 Dec 12:24 PM"
+ },
+ {
+  "action": "stop moved",
+  "detail": "GBPUSD|2026-12-15|12:00 pm|BUY|Layer 1 \u00b7 hedge funds crowded to 1.28326",
+  "market": "GBPUSD",
+  "ok": true,
+  "t": "Tue 15 Dec 12:24 PM"
  }
 ]
