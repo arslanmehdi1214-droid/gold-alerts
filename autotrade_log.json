@@ -1,27 +1,6 @@
 [
  {
   "action": "close part",
-  "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (left over from an earlier day) {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 21:00, 23:00",
-  "market": "US100",
-  "ok": false,
-  "t": "Fri 27 Nov 2:59 AM"
- },
- {
-  "action": "close rest",
-  "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (left over from an earlier day) {\"errorCode\":\"Rejected. US100 is currently closed. Timetable in place: UTC; Mon - 22:00, 22:05 -; Tue - 22:00, 22:05 -; Wed - 22:00, 22:05 -; Thu - 21:00, 23:00",
-  "market": "US100",
-  "ok": false,
-  "t": "Fri 27 Nov 2:59 AM"
- },
- {
-  "action": "close rest",
-  "detail": "GOLD|2026-11-26|2:17 pm|SELL|G14 sq2husd (left over from an earlier day) ",
-  "market": "GOLD",
-  "ok": true,
-  "t": "Fri 27 Nov 3:00 AM"
- },
- {
-  "action": "close part",
   "detail": "US100|2026-11-26|4:03 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am (left over from an earlier day) ",
   "market": "US100",
   "ok": true,
@@ -2798,5 +2777,26 @@
   "market": "GBPUSD",
   "ok": true,
   "t": "Tue 15 Dec 1:46 AM"
+ },
+ {
+  "action": "OPEN BUY rest",
+  "detail": "GOLD|2026-12-15|8:00 am|BUY|N2 near100 size 0.24 at 3695.75 stop 3638.91 | trade risk 49.53 AED",
+  "market": "GOLD",
+  "ok": true,
+  "t": "Tue 15 Dec 8:01 AM"
+ },
+ {
+  "action": "OPEN SELL part",
+  "detail": "USDJPY|2026-12-15|8:00 am|SELL|Heikin-Ashi 7am size 1200.0 at 161.75 stop 162.354 target 161.454 | trade risk 16.35 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Tue 15 Dec 8:01 AM"
+ },
+ {
+  "action": "target moved to fill + desk distance",
+  "detail": "USDJPY|2026-12-15|8:00 am|SELL|Heikin-Ashi 7am 161.454 -> 161.45 ",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Tue 15 Dec 8:01 AM"
  }
 ]
