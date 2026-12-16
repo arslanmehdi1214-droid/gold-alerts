@@ -1,12 +1,5 @@
 [
  {
-  "action": "close rest",
-  "detail": "GBPUSD|2026-11-27|12:00 pm|SELL|Holiday sell \u00b7 day after a UK/US holiday (desk: eod) ",
-  "market": "GBPUSD",
-  "ok": true,
-  "t": "Sat 28 Nov 1:46 AM"
- },
- {
   "action": "error",
   "detail": "ReadTimeout: HTTPSConnectionPool(host='demo-api-capital.backend-capital.com', port=443): Read timed out. (read timeout=20)",
   "market": "ALL",
@@ -2798,5 +2791,12 @@
   "market": "GOLD",
   "ok": true,
   "t": "Wed 16 Dec 12:50 AM"
+ },
+ {
+  "action": "OPEN BUY rest",
+  "detail": "GOLD|2026-12-16|5:00 am|BUY|G3 box20 size 0.25 at 3698.8 stop 3647.46 | trade risk 48.7 AED",
+  "market": "GOLD",
+  "ok": true,
+  "t": "Wed 16 Dec 5:01 AM"
  }
 ]
