@@ -1,15 +1,15 @@
 {
- "balance": 1409.95,
+ "balance": 1408.69,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-16",
-  "pl": -185.28,
+  "pl": -187.8,
   "start_balance": 1558.05,
   "start_equity": 1558.05,
   "stopped": false
  },
- "open_positions": 2,
- "open_risk_aed": 97.82,
+ "open_positions": 0,
+ "open_risk_aed": 0,
  "risk_usd": 13.614703880190607,
  "trades": {
   "BRENT|2026-12-15|2:14 pm|SELL|Rule C \u00b7 20-day range break": {
@@ -125,16 +125,17 @@
    "part_x": 0.0,
    "px_adj": 0.0,
    "rest": {
+    "closed_by": "desk: eod",
     "id": "00000000-7b47-1aed-0495-7fc60004511e",
     "level": 1.27833,
-    "open": true,
+    "open": false,
     "size": 1900.0,
     "tp": null
    },
    "risk_aed": 48.91,
    "risk_usd": 13.61,
    "side": "BUY",
-   "state": "open",
+   "state": "closed",
    "stop": 1.27106
   },
   "GBPUSD|2026-12-16|12:00 pm|BUY|Second trade \u00b7 small target, same side": {
@@ -143,9 +144,10 @@
    "opened_at": "Wed 16 Dec 12:01 PM",
    "overnight": false,
    "part": {
+    "closed_by": "desk: eod",
     "id": "00000000-7b47-1af8-0495-7fc60004511e",
     "level": 1.27832,
-    "open": true,
+    "open": false,
     "size": 1900.0,
     "tp": 1.27972
    },
@@ -154,7 +156,7 @@
    "risk_aed": 48.91,
    "risk_usd": 13.61,
    "side": "BUY",
-   "state": "open",
+   "state": "closed",
    "stop": 1.27106
   },
   "GOLD|2026-12-13|12:00 pm|BUY|U2 round": {
