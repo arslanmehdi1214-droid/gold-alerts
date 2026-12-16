@@ -2,7 +2,7 @@
 <html lang="en" data-theme="graphite">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="v85">
+<meta name="build" content="v86">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trading Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -521,10 +521,20 @@ html[data-ps="sharp"] .sd,html[data-ps="sharp"] .ago{border-radius:0}
 @media (max-width:900px){.vbtn{order:2}}
 
 /* focus on running sessions: open first and bright, closed small and dim */
-.clocks .clk:not(.open){opacity:.5;padding-top:8px;padding-bottom:8px}
-.clocks .clk:not(.open) svg{width:30px!important;height:30px!important}
-.clocks .clk:not(.open) .ct .t{font-size:14px!important}
-.clocks .clk:not(.open):hover{opacity:.85}
+.clocks .clk:not(.open):not(.soon){opacity:.5;padding-top:8px;padding-bottom:8px}
+.clocks .clk:not(.open):not(.soon) svg{width:30px!important;height:30px!important}
+.clocks .clk:not(.open):not(.soon) .ct .t{font-size:14px!important}
+.clocks .clk:not(.open):not(.soon):hover{opacity:.85}
+/* v86 (15 Dec, his ask): last 15 minutes before a session opens, its card stands out: full brightness, amber tint and top bar, bold amber countdown that gently pulses. Back to normal once the session is open. */
+:root{--soon:#f5b942}:root[data-theme="ivory"]{--soon:#b45309}
+.clocks .clk.soon{opacity:1;background:linear-gradient(180deg,color-mix(in srgb,var(--soon) 16%,transparent),color-mix(in srgb,var(--soon) 4%,transparent));box-shadow:inset 0 3px 0 var(--soon)}
+.clocks .clk.soon .city{color:var(--soon);font-weight:700}
+.clocks .clk.soon .s span{color:var(--soon)!important;font-weight:800}
+.clocks .clk.soon .s .cd{display:inline-block;font-size:1.12em;animation:soonP 1.6s ease-in-out infinite}
+@keyframes soonP{50%{opacity:.55}}
+.clocks .clk.soon .s i{background:var(--soon)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--soon) 30%,transparent)}
+.clk.soon .rss{stroke:var(--soon);stroke-opacity:1;filter:drop-shadow(0 0 4px var(--soon))}
+@media (prefers-reduced-motion:reduce){.clocks .clk.soon .s .cd{animation:none}}
 
 /* v31: always-fresh load + pull-to-refresh */
 html{overscroll-behavior-y:contain}
@@ -971,7 +981,7 @@ function tickClocks(){
     if(g('now'))g('now').style.left=day*100+'%';
     const te=g('t');if(te)te.innerHTML=`${p.h%12||12}:${String(p.m).padStart(2,'0')}${CFG.ck==='digital'?`<span class="ss">:${String(p.s).padStart(2,'0')}</span>`:''}<small>${p.h<12?'am':'pm'}</small>`;
     const el=g('z'),st=document.querySelector('#s'+i+' span');if(!el||!st)return;
-    if(z.s){const r=sessInfo(z,p);el.classList.toggle('open',!!r.open);const cs=r.m*60-p.s;st.innerHTML=r.open?'Open · '+fmtCD(cs)+' left<span class="sp"> · </span><span class="nl"></span>closes '+atD(cs/60):'Closed · opens '+atD(cs/60)+'<span class="sp"> · </span><span class="nl"></span>in '+fmtCD(cs)}else st.textContent=(z.home?'Your time · ':'')+p.wd;
+    if(z.s){const r=sessInfo(z,p);el.classList.toggle('open',!!r.open);const cs=r.m*60-p.s,soon=!r.open&&cs>0&&cs<=900;el.classList.toggle('soon',soon);st.innerHTML=soon?'Opening soon · '+atD(cs/60)+'<span class="sp"> · </span><span class="nl"></span>in <span class="cd">'+fmtCD(cs)+'</span>':r.open?'Open · '+fmtCD(cs)+' left<span class="sp"> · </span><span class="nl"></span>closes '+atD(cs/60):'Closed · opens '+atD(cs/60)+'<span class="sp"> · </span><span class="nl"></span>in '+fmtCD(cs)}else st.textContent=(z.home?'Your time · ':'')+p.wd;
   });
   requestAnimationFrame(tickClocks);
 }
