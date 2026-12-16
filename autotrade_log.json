@@ -1,26 +1,5 @@
 [
  {
-  "action": "OPEN BUY part",
-  "detail": "USDJPY|2026-11-30|8:00 am|BUY|Heikin-Ashi 7am size 700.0 at 159.494 stop 158.911 target 159.807 | trade risk 9.46 AED",
-  "market": "USDJPY",
-  "ok": true,
-  "t": "Mon 30 Nov 8:01 AM"
- },
- {
-  "action": "target moved to fill + desk distance",
-  "detail": "USDJPY|2026-11-30|8:00 am|BUY|Heikin-Ashi 7am 159.807 -> 159.803 ",
-  "market": "USDJPY",
-  "ok": true,
-  "t": "Mon 30 Nov 8:01 AM"
- },
- {
-  "action": "OPEN SELL rest",
-  "detail": "OIL|2026-11-30|9:00 am|SELL|Side sell (weak close) size 1.0 at 83.66 stop 86.08 | trade risk 8.89 AED",
-  "market": "OIL",
-  "ok": true,
-  "t": "Mon 30 Nov 9:01 AM"
- },
- {
   "action": "close part",
   "detail": "USDJPY|2026-11-30|3:05 am|BUY|WGAP (weekend-gap fade) (desk: target) ",
   "market": "USDJPY",
@@ -2798,5 +2777,26 @@
   "market": "GBPUSD",
   "ok": true,
   "t": "Wed 16 Dec 12:01 PM"
+ },
+ {
+  "action": "sized down (free margin)",
+  "detail": "USDJPY|2026-12-16|12:03 pm|BUY|Week-so-far break: sized down to fit free margin: full size needs 465.2 AED, 305.3 AED free (leverage 30) | trade risk now 27.16 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Wed 16 Dec 12:04 PM"
+ },
+ {
+  "action": "OPEN BUY part",
+  "detail": "USDJPY|2026-12-16|12:03 pm|BUY|Week-so-far break size 600.0 at 162.136 stop 161.565 target 162.187 | trade risk 27.16 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Wed 16 Dec 12:04 PM"
+ },
+ {
+  "action": "OPEN BUY rest",
+  "detail": "USDJPY|2026-12-16|12:03 pm|BUY|Week-so-far break size 1500.0 at 162.135 stop 161.565 | trade risk 27.16 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Wed 16 Dec 12:04 PM"
  }
 ]
