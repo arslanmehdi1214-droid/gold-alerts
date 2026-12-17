@@ -1,23 +1,23 @@
 {
- "generated": "2026-12-16T17:20:40Z",
- "trading_day": "2026-12-16",
+ "generated": "2026-12-17T00:13:34Z",
+ "trading_day": "2026-12-17",
  "advice_only": "Nothing here changes the live trader. A rule only goes live after Arslan says yes.",
  "method": "R = result / the trade's own first stop (approximate when closed in parts). Source: docs/demo_hist.json (Capital.com demo deals, AED) + docs/journal*.json (desk journals) since 2026-11-01.",
  "markets": {
   "Gold": {
    "deals": 64,
    "net_aed": 273.2,
-   "last7_aed": 169.0,
+   "last7_aed": 22.5,
    "pf": 1.33,
    "avg_win": 28.2,
    "avg_loss": 33.1,
    "weekly_net": [
-    84,
-    163,
-    -67,
-    104,
-    -143,
-    169
+    99,
+    117,
+    -60,
+    148,
+    -40,
+    23
    ],
    "desk": {
     "trades": 54,
@@ -36,14 +36,14 @@
      "kind": "first_stop",
      "text": "12 of 54 trades hit the first stop",
      "first_seen": "2026-12-07",
-     "last_seen": "2026-12-16",
+     "last_seen": "2026-12-17",
      "status": "still repeating",
      "quiet_since": null,
      "count": 12,
      "of": 54,
      "R": -12.0,
      "last7": 2,
-     "of7": 9
+     "of7": 7
     }
    ],
    "cleared": []
@@ -51,17 +51,17 @@
   "USD/JPY": {
    "deals": 159,
    "net_aed": -120.6,
-   "last7_aed": -66.6,
+   "last7_aed": -25.9,
    "pf": 0.78,
    "avg_win": 4.3,
    "avg_loss": 11.1,
    "weekly_net": [
-    55,
-    -32,
-    -88,
-    -25,
-    -89,
-    -67
+    47,
+    -26,
+    -61,
+    -26,
+    -125,
+    -26
    ],
    "desk": {
     "trades": 90,
@@ -81,28 +81,28 @@
      "kind": "first_stop",
      "text": "14 of 90 trades hit the first stop",
      "first_seen": "2026-12-07",
-     "last_seen": "2026-12-16",
+     "last_seen": "2026-12-17",
      "status": "still repeating",
      "quiet_since": null,
      "count": 14,
      "of": 90,
      "R": -14.0,
-     "last7": 3,
-     "of7": 15
+     "last7": 2,
+     "of7": 10
     },
     {
      "id": "USD/JPY:payoff",
      "kind": "payoff",
      "text": "average win 4.3 AED vs average loss 11.1 AED",
      "first_seen": "2026-12-07",
-     "last_seen": "2026-12-16",
+     "last_seen": "2026-12-17",
      "status": "still repeating",
      "quiet_since": null,
      "count": 49,
      "of": 159,
      "R": null,
-     "last7": 7,
-     "of7": 19,
+     "last7": 5,
+     "of7": 12,
      "avg_win": 4.3,
      "avg_loss": 11.1
     }
@@ -118,36 +118,35 @@
    "avg_loss": 4.1,
    "weekly_net": [
     12,
-    66,
-    9,
-    1,
+    67,
+    8,
+    2,
     -8,
     0
    ],
    "desk": {
-    "trades": 54,
-    "net_R": 4.0,
+    "trades": 55,
+    "net_R": 4.6,
     "exits": {
      "be": 33,
-     "eod": 19,
-     "stopped": 2,
-     "open": 1
+     "eod": 20,
+     "stopped": 2
     }
    },
    "lessons": [
     {
      "id": "Oil (WTI):fell_back",
      "kind": "fell_back",
-     "text": "33 of 54 trades reached the part target and then fell back to entry",
+     "text": "33 of 55 trades reached the part target and then fell back to entry",
      "first_seen": "2026-12-07",
-     "last_seen": "2026-12-16",
+     "last_seen": "2026-12-17",
      "status": "still repeating",
      "quiet_since": null,
      "count": 33,
-     "of": 54,
+     "of": 55,
      "R": 0.4,
-     "last7": 4,
-     "of7": 5
+     "last7": 3,
+     "of7": 4
     }
    ],
    "cleared": []
@@ -160,8 +159,8 @@
    "avg_win": 8.7,
    "avg_loss": 7.5,
    "weekly_net": [
-    -5,
-    -26,
+    -22,
+    -9,
     41,
     5,
     0,
@@ -179,57 +178,56 @@
    "cleared": []
   },
   "S&P 500": {
-   "deals": 46,
-   "net_aed": 108.3,
-   "last7_aed": -118.0,
-   "pf": 1.3,
+   "deals": 47,
+   "net_aed": 78.9,
+   "last7_aed": -43.8,
+   "pf": 1.2,
    "avg_win": 19.7,
-   "avg_loss": 16.6,
+   "avg_loss": 17.2,
    "weekly_net": [
-    219,
-    17,
-    -20,
-    -32,
-    25,
-    -118
+    122,
+    66,
+    -66,
+    -24,
+    -87,
+    -44
    ],
    "desk": {
-    "trades": 43,
-    "net_R": 2.4,
+    "trades": 44,
+    "net_R": 1.8,
     "exits": {
-     "eod": 36,
-     "stopped": 7,
-     "open": 1
+     "eod": 37,
+     "stopped": 7
     }
    },
    "lessons": [
     {
      "id": "S&P 500:first_stop",
      "kind": "first_stop",
-     "text": "7 of 43 trades hit the first stop",
+     "text": "7 of 44 trades hit the first stop",
      "first_seen": "2026-12-07",
-     "last_seen": "2026-12-16",
-     "status": "getting worse",
+     "last_seen": "2026-12-17",
+     "status": "still repeating",
      "quiet_since": null,
      "count": 7,
-     "of": 43,
+     "of": 44,
      "R": -7.0,
-     "last7": 3,
-     "of7": 6
+     "last7": 1,
+     "of7": 5
     },
     {
      "id": "S&P 500:day_end_loss",
      "kind": "day_end_loss",
-     "text": "7 of 43 trades closed at day end at a loss",
+     "text": "8 of 44 trades closed at day end at a loss",
      "first_seen": "2026-12-07",
-     "last_seen": "2026-12-16",
+     "last_seen": "2026-12-17",
      "status": "getting worse",
      "quiet_since": null,
-     "count": 7,
-     "of": 43,
-     "R": -4.2,
-     "last7": 2,
-     "of7": 6
+     "count": 8,
+     "of": 44,
+     "R": -4.8,
+     "last7": 3,
+     "of7": 5
     }
    ],
    "cleared": []
@@ -237,17 +235,17 @@
   "Nasdaq": {
    "deals": 121,
    "net_aed": -73.1,
-   "last7_aed": 20.3,
+   "last7_aed": 7.8,
    "pf": 0.83,
    "avg_win": 6.8,
    "avg_loss": 6.9,
    "weekly_net": [
-    20,
-    -21,
-    -2,
-    -16,
-    -48,
-    20
+    32,
+    -32,
+    28,
+    -24,
+    -27,
+    8
    ],
    "desk": {
     "trades": 53,
@@ -265,56 +263,56 @@
      "kind": "first_stop",
      "text": "13 of 53 trades hit the first stop",
      "first_seen": "2026-12-07",
-     "last_seen": "2026-12-16",
+     "last_seen": "2026-12-17",
      "status": "still repeating",
      "quiet_since": null,
      "count": 13,
      "of": 53,
      "R": -13.0,
      "last7": 2,
-     "of7": 8
+     "of7": 6
     }
    ],
    "cleared": []
   },
   "GBP/USD": {
-   "deals": 46,
-   "net_aed": 124.0,
-   "last7_aed": -20.3,
-   "pf": 1.61,
+   "deals": 48,
+   "net_aed": 86.3,
+   "last7_aed": -69.8,
+   "pf": 1.36,
    "avg_win": 10.9,
-   "avg_loss": 12.6,
+   "avg_loss": 13.3,
    "weekly_net": [
-    -6,
-    23,
-    37,
-    26,
-    50,
-    -20
+    22,
+    -19,
+    61,
+    24,
+    64,
+    -70
    ],
    "desk": {
-    "trades": 40,
-    "net_R": 4.5,
+    "trades": 42,
+    "net_R": 3.8,
     "exits": {
-     "eod": 25,
+     "eod": 27,
      "target": 8,
      "stopped": 7,
-     "open": 5
+     "open": 3
     }
    },
    "lessons": [
     {
      "id": "GBP/USD:day_end_loss",
      "kind": "day_end_loss",
-     "text": "9 of 40 trades closed at day end at a loss",
+     "text": "11 of 42 trades closed at day end at a loss",
      "first_seen": "2026-12-07",
-     "last_seen": "2026-12-16",
-     "status": "still repeating",
+     "last_seen": "2026-12-17",
+     "status": "getting worse",
      "quiet_since": null,
-     "count": 9,
-     "of": 40,
-     "R": -5.0,
-     "last7": 2,
+     "count": 11,
+     "of": 42,
+     "R": -5.7,
+     "last7": 4,
      "of7": 8
     }
    ],
