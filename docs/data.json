@@ -1,5 +1,5 @@
 {
- "updated": "Thu 17 Dec \u00b7 4:47 pm",
+ "updated": "Thu 17 Dec \u00b7 4:48 pm",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -20,9 +20,9 @@
    "feed_error": false,
    "state": "buy",
    "message": "BUY day \u2014 up to 2 BUY trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3684.55,
+   "price": 3683.49,
    "close_at": "12:50 am",
-   "change": 28.36,
+   "change": 27.3,
    "size": 0.1,
    "datr": 107.7,
    "open_now": 1,
@@ -1208,9 +1208,9 @@
     ],
     [
      "4:45 pm",
-     3684.55,
+     3683.49,
      3682.46,
-     3684.6,
+     3684.65,
      3681.71
     ]
    ],
@@ -2819,9 +2819,9 @@
    "cost_note": "Pips are for the whole trade (\u2153-size trades count one third), after a fixed 1.0-pip spread (as in the MT4 test; fixed so shown levels never change). $ = at $100 risk per full-size trade, like the MT4 test.",
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
    "state": "buy",
-   "message": "PAPER BUY day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close.",
-   "price": 161.704,
-   "change_pips": -50.9,
+   "message": "PAPER SELL day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close.",
+   "price": 161.652,
+   "change_pips": -56.1,
    "atr_pips": 77.5,
    "entries": [
     {
@@ -2841,15 +2841,15 @@
      "size": "third",
      "quiet": false,
      "first": true,
-     "status": "open",
-     "exit": null,
-     "exit_time": null,
-     "pips": null,
-     "usd": null,
-     "r": null,
-     "r_sized": null,
-     "usd_risk": null,
-     "r_now": -0.7741,
+     "status": "reversed",
+     "exit": 161.663,
+     "exit_time": "4:47 pm",
+     "pips": -16.4,
+     "usd": -10.11,
+     "r": -0.8447,
+     "r_sized": -0.282,
+     "usd_risk": -28.2,
+     "r_now": -0.8447,
      "rwf": 0,
      "spread": 1.0
     },
@@ -2870,6 +2870,35 @@
      "size": "third",
      "quiet": false,
      "first": false,
+     "status": "reversed",
+     "exit": 161.663,
+     "exit_time": "4:47 pm",
+     "pips": -14.7,
+     "usd": -9.07,
+     "r": -0.7604,
+     "r_sized": -0.253,
+     "usd_risk": -25.3,
+     "r_now": -0.7604,
+     "rwf": 0,
+     "spread": 1.0
+    },
+    {
+     "time": "4:47 pm",
+     "side": "SELL",
+     "sig": "M1b",
+     "name": "Quiet 2-day break",
+     "price": 161.663,
+     "entry": 161.663,
+     "stop": 161.867,
+     "stop0": 161.867,
+     "stop_pips": 20.4,
+     "half_px": 161.581,
+     "half": false,
+     "part": 0.3,
+     "half_time": null,
+     "size": "full",
+     "quiet": true,
+     "first": false,
      "status": "open",
      "exit": null,
      "exit_time": null,
@@ -2878,8 +2907,8 @@
      "r": null,
      "r_sized": null,
      "usd_risk": null,
-     "r_now": -0.6898,
-     "rwf": 0,
+     "r_now": 0.0052,
+     "rwf": null,
      "spread": 1.0
     }
    ],
@@ -4034,29 +4063,29 @@
     ],
     [
      "4:45 pm",
-     161.704,
+     161.652,
      161.732,
      161.742,
-     161.695
+     161.627
     ]
    ],
    "journal": {
     "since": "05 Nov 2026",
     "weekdays": 31,
-    "trades": 86,
+    "trades": 87,
     "decided": 66,
     "direction": 56.1,
     "days": 100.0,
-    "perday": 2.77,
-    "closed": 82,
-    "win": 75.6,
-    "pf": 0.7,
-    "pf_pips": 0.74,
-    "net_pips": -104.5,
-    "net_usd": -64.72,
+    "perday": 2.81,
+    "closed": 84,
+    "win": 73.8,
+    "pf": 0.67,
+    "pf_pips": 0.68,
+    "net_pips": -135.6,
+    "net_usd": -83.9,
     "rules": "v1.07",
-    "net_r": -3.49,
-    "net_usd_risk": -349.2,
+    "net_r": -4.03,
+    "net_usd_risk": -402.7,
     "green": 51.6
    },
    "jdays": [
@@ -4083,15 +4112,15 @@
        "size": "third",
        "quiet": false,
        "first": true,
-       "status": "open",
-       "exit": null,
-       "exit_time": null,
-       "pips": null,
-       "usd": null,
-       "r": null,
-       "r_sized": null,
-       "usd_risk": null,
-       "r_now": -0.7741,
+       "status": "reversed",
+       "exit": 161.663,
+       "exit_time": "4:47 pm",
+       "pips": -16.4,
+       "usd": -10.11,
+       "r": -0.8447,
+       "r_sized": -0.282,
+       "usd_risk": -28.2,
+       "r_now": -0.8447,
        "rwf": 0,
        "spread": 1.0
       },
@@ -4112,6 +4141,35 @@
        "size": "third",
        "quiet": false,
        "first": false,
+       "status": "reversed",
+       "exit": 161.663,
+       "exit_time": "4:47 pm",
+       "pips": -14.7,
+       "usd": -9.07,
+       "r": -0.7604,
+       "r_sized": -0.253,
+       "usd_risk": -25.3,
+       "r_now": -0.7604,
+       "rwf": 0,
+       "spread": 1.0
+      },
+      {
+       "time": "4:47 pm",
+       "side": "SELL",
+       "sig": "M1b",
+       "name": "Quiet 2-day break",
+       "price": 161.663,
+       "entry": 161.663,
+       "stop": 161.867,
+       "stop0": 161.867,
+       "stop_pips": 20.4,
+       "half_px": 161.581,
+       "half": false,
+       "part": 0.3,
+       "half_time": null,
+       "size": "full",
+       "quiet": true,
+       "first": false,
        "status": "open",
        "exit": null,
        "exit_time": null,
@@ -4120,8 +4178,8 @@
        "r": null,
        "r_sized": null,
        "usd_risk": null,
-       "r_now": -0.6898,
-       "rwf": 0,
+       "r_now": 0.0052,
+       "rwf": null,
        "spread": 1.0
       }
      ],
@@ -6798,7 +6856,7 @@
     }
    ],
    "feed_error": false,
-   "live_spread_pips": 1.2,
+   "live_spread_pips": 0.8,
    "history_note": "history to 2026-12-16 (300 days)"
   },
   "OIL": {
@@ -6831,8 +6889,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "buy",
    "message": "PAPER BUY day \u2014 v1.07: no more trades today (a buy only as the day's first trade). Close 35% at the part level, then move the stop to entry; everything closes at 11:00 pm Dubai. No new trades after 5:30 pm (one late first trade allowed).",
-   "price": 80.113,
-   "change": 1.89,
+   "price": 80.108,
+   "change": 1.88,
    "entries": [
     {
      "time": "3:11 pm",
@@ -10588,7 +10646,7 @@
      "4:45 pm",
      7064.9,
      7062.9,
-     7065.4,
+     7065.9,
      7062.2
     ]
    ],
@@ -13965,8 +14023,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "buy",
    "message": "1 paper trade today (1 running). Each closes 25% (buys) / 15% (sells) at its part level, then the stop goes to the entry and trails 0.45 x range behind the best price; everything closes at the 1:00 am Dubai close. At most 2 trades a day.",
-   "price": 26769.9,
-   "change": 485.1,
+   "price": 26776.2,
+   "change": 491.4,
    "entries": [
     {
      "time": "1:24 pm",
@@ -13991,10 +14049,10 @@
      "res_sized": null,
      "r": null,
      "r_sized": null,
-     "live": 84.0,
+     "live": 90.3,
      "rwf": null,
      "spread": 1.8,
-     "spread_live": 1.7
+     "spread_live": 1.8
     }
    ],
    "spark": [
@@ -15232,9 +15290,9 @@
     ],
     [
      "4:45 pm",
-     26769.9,
+     26776.2,
      26757.0,
-     26771.8,
+     26776.5,
      26754.8
     ]
    ],
@@ -15283,10 +15341,10 @@
        "res_sized": null,
        "r": null,
        "r_sized": null,
-       "live": 84.0,
+       "live": 90.3,
        "rwf": null,
        "spread": 1.8,
-       "spread_live": 1.7
+       "spread_live": 1.8
       }
      ],
      "final": false
@@ -16954,8 +17012,8 @@
    "regime": 0.464,
    "gap": -0.09,
    "message": "Locked stop hit at 4:00 pm Dubai: +3.5 pips. Done for today. + Second trade closed (12:36 pm Dubai): +13.8 pips (target hit).",
-   "price": 1.27548,
-   "change": -8e-05,
+   "price": 1.27558,
+   "change": 2e-05,
    "entries": [
     {
      "time": "12:00 pm",
@@ -18249,9 +18307,9 @@
     ],
     [
      "4:45 pm",
-     1.27548,
+     1.27558,
      1.27506,
-     1.2755,
+     1.27573,
      1.27506
     ]
    ],
@@ -20862,8 +20920,8 @@
    },
    "state": "none",
    "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break).",
-   "price": 87.374,
-   "change": 1.74,
+   "price": 87.359,
+   "change": 1.72,
    "entries": [],
    "spark": [
     [
@@ -21911,7 +21969,7 @@
     ],
     [
      "4:45 pm",
-     87.37,
+     87.36,
      87.36,
      87.39,
      87.31
