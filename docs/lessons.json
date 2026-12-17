@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T13:18:29Z",
+ "generated": "2026-12-17T19:46:19Z",
  "trading_day": "2026-12-17",
  "advice_only": "Nothing here changes the live trader. A rule only goes live after Arslan says yes.",
  "method": "R = result / the trade's own first stop (approximate when closed in parts). Source: docs/demo_hist.json (Capital.com demo deals, AED) + docs/journal*.json (desk journals) since 2026-11-01.",
@@ -50,11 +50,11 @@
    "cleared": []
   },
   "USD/JPY": {
-   "deals": 164,
-   "net_aed": -130.0,
-   "last7_aed": -35.3,
-   "pf": 0.77,
-   "avg_win": 4.3,
+   "deals": 165,
+   "net_aed": -121.2,
+   "last7_aed": -26.5,
+   "pf": 0.79,
+   "avg_win": 4.4,
    "avg_loss": 11.1,
    "weekly_net": [
     47,
@@ -62,49 +62,49 @@
     -61,
     -26,
     -125,
-    -35
+    -26
    ],
    "desk": {
-    "trades": 93,
-    "net_R": -5.7,
+    "trades": 94,
+    "net_R": -5.2,
     "exits": {
      "target": 29,
      "be": 26,
-     "eod": 14,
+     "eod": 15,
      "stopped": 14,
      "reversed": 9,
-     "open": 3
+     "open": 2
     }
    },
    "lessons": [
     {
      "id": "USD/JPY:first_stop",
      "kind": "first_stop",
-     "text": "14 of 93 trades hit the first stop",
+     "text": "14 of 94 trades hit the first stop",
      "first_seen": "2026-12-07",
      "last_seen": "2026-12-17",
      "status": "still repeating",
      "quiet_since": null,
      "count": 14,
-     "of": 93,
+     "of": 94,
      "R": -14.0,
      "last7": 2,
-     "of7": 13
+     "of7": 14
     },
     {
      "id": "USD/JPY:payoff",
      "kind": "payoff",
-     "text": "average win 4.3 AED vs average loss 11.1 AED",
+     "text": "average win 4.4 AED vs average loss 11.1 AED",
      "first_seen": "2026-12-07",
      "last_seen": "2026-12-17",
      "status": "still repeating",
      "quiet_since": null,
      "count": 51,
-     "of": 164,
+     "of": 165,
      "R": null,
      "last7": 7,
-     "of7": 17,
-     "avg_win": 4.3,
+     "of7": 18,
+     "avg_win": 4.4,
      "avg_loss": 11.1
     }
    ],
@@ -198,7 +198,8 @@
     "net_R": 1.8,
     "exits": {
      "eod": 37,
-     "stopped": 7
+     "stopped": 7,
+     "open": 3
     }
    },
    "lessons": [
@@ -234,10 +235,10 @@
    "cleared": []
   },
   "Nasdaq": {
-   "deals": 121,
-   "net_aed": -73.1,
-   "last7_aed": 7.8,
-   "pf": 0.83,
+   "deals": 122,
+   "net_aed": -67.2,
+   "last7_aed": 13.8,
+   "pf": 0.85,
    "avg_win": 6.8,
    "avg_loss": 6.9,
    "weekly_net": [
@@ -246,7 +247,7 @@
     28,
     -24,
     -27,
-    8
+    14
    ],
    "desk": {
     "trades": 53,
