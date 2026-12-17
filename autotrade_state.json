@@ -1,15 +1,15 @@
 {
- "balance": 1411.44,
+ "balance": 1411.5,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-17",
-  "pl": 3.96,
+  "pl": 4.08,
   "start_balance": 1409.46,
   "start_equity": 1409.46,
   "stopped": false
  },
- "open_positions": 2,
- "open_risk_aed": 31.59,
+ "open_positions": 4,
+ "open_risk_aed": 127.37,
  "risk_usd": 13.614703880190607,
  "trades": {
   "BRENT|2026-12-15|2:14 pm|SELL|Rule C \u00b7 20-day range break": {
@@ -158,6 +158,46 @@
    "side": "BUY",
    "state": "closed",
    "stop": 1.27106
+  },
+  "GBPUSD|2026-12-17|12:00 pm|BUY|Layer 1 \u00b7 hedge funds crowded": {
+   "desk_price": 1.27625,
+   "market": "GBPUSD",
+   "opened_at": "Thu 17 Dec 12:01 PM",
+   "overnight": false,
+   "part_x": 0.0,
+   "px_adj": 0.0,
+   "rest": {
+    "id": "00000000-7baa-c946-0495-7fc60004511e",
+    "level": 1.27629,
+    "open": true,
+    "size": 1700.0,
+    "tp": null
+   },
+   "risk_aed": 47.89,
+   "risk_usd": 13.61,
+   "side": "BUY",
+   "state": "open",
+   "stop": 1.26858
+  },
+  "GBPUSD|2026-12-17|12:00 pm|BUY|Second trade \u00b7 small target, same side": {
+   "desk_price": 1.27625,
+   "market": "GBPUSD",
+   "opened_at": "Thu 17 Dec 12:01 PM",
+   "overnight": false,
+   "part": {
+    "id": "00000000-7baa-c951-0495-7fc60004511e",
+    "level": 1.2763,
+    "open": true,
+    "size": 1700.0,
+    "tp": 1.27783
+   },
+   "part_x": 1.0,
+   "px_adj": 0.0,
+   "risk_aed": 47.89,
+   "risk_usd": 13.61,
+   "side": "BUY",
+   "state": "open",
+   "stop": 1.26858
   },
   "GOLD|2026-12-13|12:00 pm|BUY|U2 round": {
    "at": "Sun 13 Dec 2:00 AM",
