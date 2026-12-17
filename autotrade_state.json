@@ -1,15 +1,15 @@
 {
- "balance": 1422.0,
+ "balance": 1420.01,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-17",
-  "pl": 15.53,
+  "pl": 11.55,
   "start_balance": 1409.46,
   "start_equity": 1409.46,
   "stopped": false
  },
- "open_positions": 6,
- "open_risk_aed": 130.9,
+ "open_positions": 7,
+ "open_risk_aed": 147.32,
  "risk_usd": 13.614703880190607,
  "trades": {
   "BRENT|2026-12-15|2:14 pm|SELL|Rule C \u00b7 20-day range break": {
@@ -394,6 +394,26 @@
    "state": "not entered",
    "tries": 5,
    "why": "no free margin: needs 42.1 AED free margin, only 1.1 AED free (leverage 10) - retries ended: 5 min of retries used"
+  },
+  "OIL|2026-12-17|3:11 pm|BUY|Open \u00b1 \u00bd range": {
+   "desk_price": 79.8,
+   "market": "OIL",
+   "opened_at": "Thu 17 Dec 3:12 PM",
+   "overnight": false,
+   "part_x": 0.35,
+   "px_adj": 0.0,
+   "rest": {
+    "id": "00000000-7bac-56e7-0495-7fc60004511e",
+    "level": 79.923,
+    "open": true,
+    "size": 1.5,
+    "tp": null
+   },
+   "risk_aed": 16.42,
+   "risk_usd": 4.54,
+   "side": "BUY",
+   "state": "open",
+   "stop": 76.82
   },
   "US100|2026-12-14|6:31 pm|BUY|REV H2 round $400 break, close beyond, then retest -> follow, from 1pm": {
    "desk_price": 26400.0,
