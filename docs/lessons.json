@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T05:59:48Z",
+ "generated": "2026-12-17T13:18:29Z",
  "trading_day": "2026-12-17",
  "advice_only": "Nothing here changes the live trader. A rule only goes live after Arslan says yes.",
  "method": "R = result / the trade's own first stop (approximate when closed in parts). Source: docs/demo_hist.json (Capital.com demo deals, AED) + docs/journal*.json (desk journals) since 2026-11-01.",
@@ -27,7 +27,8 @@
      "stopped": 12,
      "target hit": 4,
      "reversed": 3,
-     "lock": 2
+     "lock": 2,
+     "open": 1
     }
    },
    "lessons": [
@@ -49,10 +50,10 @@
    "cleared": []
   },
   "USD/JPY": {
-   "deals": 159,
-   "net_aed": -120.6,
-   "last7_aed": -25.9,
-   "pf": 0.78,
+   "deals": 164,
+   "net_aed": -130.0,
+   "last7_aed": -35.3,
+   "pf": 0.77,
    "avg_win": 4.3,
    "avg_loss": 11.1,
    "weekly_net": [
@@ -61,34 +62,34 @@
     -61,
     -26,
     -125,
-    -26
+    -35
    ],
    "desk": {
-    "trades": 90,
-    "net_R": -4.1,
+    "trades": 93,
+    "net_R": -5.7,
     "exits": {
      "target": 29,
-     "be": 25,
+     "be": 26,
      "eod": 14,
      "stopped": 14,
-     "reversed": 7,
-     "open": 4
+     "reversed": 9,
+     "open": 3
     }
    },
    "lessons": [
     {
      "id": "USD/JPY:first_stop",
      "kind": "first_stop",
-     "text": "14 of 90 trades hit the first stop",
+     "text": "14 of 93 trades hit the first stop",
      "first_seen": "2026-12-07",
      "last_seen": "2026-12-17",
      "status": "still repeating",
      "quiet_since": null,
      "count": 14,
-     "of": 90,
+     "of": 93,
      "R": -14.0,
      "last7": 2,
-     "of7": 10
+     "of7": 13
     },
     {
      "id": "USD/JPY:payoff",
@@ -98,11 +99,11 @@
      "last_seen": "2026-12-17",
      "status": "still repeating",
      "quiet_since": null,
-     "count": 49,
-     "of": 159,
+     "count": 51,
+     "of": 164,
      "R": null,
-     "last7": 5,
-     "of7": 12,
+     "last7": 7,
+     "of7": 17,
      "avg_win": 4.3,
      "avg_loss": 11.1
     }
@@ -110,7 +111,7 @@
    "cleared": []
   },
   "Oil (WTI)": {
-   "deals": 47,
+   "deals": 48,
    "net_aed": 87.9,
    "last7_aed": 0.3,
    "pf": 2.42,
@@ -125,10 +126,10 @@
     0
    ],
    "desk": {
-    "trades": 55,
+    "trades": 56,
     "net_R": 4.6,
     "exits": {
-     "be": 33,
+     "be": 34,
      "eod": 20,
      "stopped": 2
     }
@@ -137,16 +138,16 @@
     {
      "id": "Oil (WTI):fell_back",
      "kind": "fell_back",
-     "text": "33 of 55 trades reached the part target and then fell back to entry",
+     "text": "34 of 56 trades reached the part target and then fell back to entry",
      "first_seen": "2026-12-07",
      "last_seen": "2026-12-17",
      "status": "still repeating",
      "quiet_since": null,
-     "count": 33,
-     "of": 55,
+     "count": 34,
+     "of": 56,
      "R": 0.4,
-     "last7": 3,
-     "of7": 4
+     "last7": 4,
+     "of7": 5
     }
    ],
    "cleared": []
@@ -254,7 +255,8 @@
      "be": 19,
      "eod": 15,
      "stopped": 13,
-     "trail": 6
+     "trail": 6,
+     "open": 1
     }
    },
    "lessons": [
@@ -276,11 +278,11 @@
    "cleared": []
   },
   "GBP/USD": {
-   "deals": 48,
-   "net_aed": 86.3,
-   "last7_aed": -69.8,
-   "pf": 1.36,
-   "avg_win": 10.9,
+   "deals": 50,
+   "net_aed": 98.4,
+   "last7_aed": -57.8,
+   "pf": 1.41,
+   "avg_win": 10.6,
    "avg_loss": 13.3,
    "weekly_net": [
     22,
@@ -288,15 +290,15 @@
     61,
     24,
     64,
-    -70
+    -58
    ],
    "desk": {
-    "trades": 42,
-    "net_R": 3.8,
+    "trades": 44,
+    "net_R": 4.1,
     "exits": {
      "eod": 27,
-     "target": 8,
-     "stopped": 7,
+     "target": 9,
+     "stopped": 8,
      "open": 3
     }
    },
@@ -304,16 +306,16 @@
     {
      "id": "GBP/USD:day_end_loss",
      "kind": "day_end_loss",
-     "text": "11 of 42 trades closed at day end at a loss",
+     "text": "11 of 44 trades closed at day end at a loss",
      "first_seen": "2026-12-07",
      "last_seen": "2026-12-17",
      "status": "getting worse",
      "quiet_since": null,
      "count": 11,
-     "of": 42,
+     "of": 44,
      "R": -5.7,
      "last7": 4,
-     "of7": 8
+     "of7": 10
     }
    ],
    "cleared": []
