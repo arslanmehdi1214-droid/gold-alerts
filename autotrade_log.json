@@ -1,26 +1,5 @@
 [
  {
-  "action": "stop moved",
-  "detail": "US100|2026-12-01|2:04 pm|BUY|US+10 L1 daily trend EMA20>50: first touch of EMA20 from 1am -> break to 27174.7 (stop to entry: each position at its own fill price)",
-  "market": "US100",
-  "ok": true,
-  "t": "Tue 1 Dec 3:41 PM"
- },
- {
-  "action": "OPEN SELL rest",
-  "detail": "BRENT|2026-12-01|5:00 pm|SELL|WM1 size 1.0 at 92.322 stop 101.2 | trade risk 32.91 AED",
-  "market": "BRENT",
-  "ok": true,
-  "t": "Tue 1 Dec 5:01 PM"
- },
- {
-  "action": "stop moved",
-  "detail": "GBPUSD|2026-12-01|12:00 pm|SELL|Layer 2 \u00b7 small traders crowded to 1.30651",
-  "market": "GBPUSD",
-  "ok": true,
-  "t": "Tue 1 Dec 5:02 PM"
- },
- {
   "action": "rest closed on demo",
   "detail": "US100|2026-12-01|2:04 pm|BUY|US+10 L1 daily trend EMA20>50: first touch of EMA20 from 1am -> break",
   "market": "US100",
@@ -2798,5 +2777,26 @@
   "market": "US100",
   "ok": true,
   "t": "Thu 17 Dec 6:56 PM"
+ },
+ {
+  "action": "OPEN BUY rest",
+  "detail": "US500|2026-12-17|7:01 pm|BUY|S&P big day move by 10 am New York -> follow size 0.14 at 7122.0 stop 7014.3 | trade risk 49.77 AED",
+  "market": "US500",
+  "ok": true,
+  "t": "Thu 17 Dec 7:02 PM"
+ },
+ {
+  "action": "sized down (free margin)",
+  "detail": "US500|2026-12-17|7:01 pm|BUY|S&P big day move by 10 am New York -> follow (2nd leg): sized down to fit free margin: full size needs 182.8 AED, 138.2 AED free (leverage 20) | trade risk now 31.99 AED",
+  "market": "US500",
+  "ok": true,
+  "t": "Thu 17 Dec 7:02 PM"
+ },
+ {
+  "action": "OPEN BUY rest",
+  "detail": "US500|2026-12-17|7:01 pm|BUY|S&P big day move by 10 am New York -> follow (2nd leg) size 0.09 at 7122.2 stop 7014.3 | trade risk 31.99 AED",
+  "market": "US500",
+  "ok": true,
+  "t": "Thu 17 Dec 7:02 PM"
  }
 ]
