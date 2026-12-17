@@ -2,7 +2,7 @@
 <html lang="en" data-theme="graphite">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="v86">
+<meta name="build" content="v87">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trading Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1384,7 +1384,7 @@ const dlab=k=>{const d=new Date(k+'T00:00:00Z');return d.getUTCDate()+' '+MON[d.
 const tdub=d=>d.toLocaleTimeString('en-US',{timeZone:'Asia/Karachi',hour:'numeric',minute:'2-digit'}).toLowerCase();
 let ACTD={deals:{}};const dec=v=>(String(v).split('.')[1]||'').length,fp=v=>v==null?'none':(+v).toFixed(dec(v));
 async function loadActs(){try{const j=await fetch('https://arslanmehdi1214-droid.github.io/gold-alerts/demo_acts.json?b='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(j&&j.deals){ACTD=j;if(typeof renderAn==='function'&&document.getElementById('an'))renderAn();try{feedDraw()}catch(e){}}}catch(e){}
- try{const c=await fetch('https://arslanmehdi1214-droid.github.io/gold-alerts/close_log.json?b='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(c&&typeof c==='object'){CLOG=c;try{feedDraw()}catch(e){}}}catch(e){}}
+ try{const c=await fetch('https://arslanmehdi1214-droid.github.io/gold-alerts/close_log.json?b='+Date.now(),{cache:'no-store'}).then(r=>r.json());if(c&&typeof c==='object'){CLOG=c;try{feedDraw()}catch(e){}try{renderSc()}catch(e){}}}catch(e){}}
 let CLOG={};
 function dxPair(rows){const D=ACTD.deals||{},cl=[];let n=0;for(const id in D){const d=D[id];for(const c of d.closes||[]){if(c.level==null)continue;cl.push({d,c,i:n++,ct:new Date(/Z$/.test(c.t)?c.t:c.t+'Z').getTime(),sz:+c.size||0,ep:String(d.epic).toUpperCase()})}}
  rows.forEach(r=>{r.dx=null;r.cands=cl.length?cl.filter(k=>k.ep===String(r.raw).toUpperCase()&&Math.abs(k.ct-r.t.getTime())<=15000):[]});
@@ -1449,6 +1449,17 @@ const MT4REF={'Gold':{pf:1.39},'USD/JPY':{pf:1.42,g:68.9},'Oil (WTI)':{pf:2.00,g
 const SCJ={'Gold':'journal.json','USD/JPY':'journal_usdjpy.json','Oil (WTI)':'journal_wti.json','Brent':'journal_brent.json','S&P 500':'journal_sp.json','Nasdaq':'journal_nq.json','GBP/USD':'journal_gbp.json'};
 const scCls=x=>{x=(x||'').toLowerCase();return x.indexOf('target')>=0?'t':['be','lock','trail','day lock'].indexOf(x)>=0?'m':x==='stopped'?'s':['eod','exit'].indexOf(x)>=0?'e':'o'};
 async function scLoadJ(){let ch=0;const LT=[],JR=[];for(const k in SCJ){try{const j=await fetch(SCJ[k]+'?b='+Date.now(),{cache:'no-store'}).then(r=>r.json()),c={t:0,m:0,s:0,e:0,o:0};(j.days||[]).forEach(d=>{if(d.date>='2026-11-01')(d.trades||[]).forEach(t=>{c[scCls(t.status)]++;try{const e=t.entry!=null?t.entry:t.price,x=t.exit,s0=t.stop0!=null?t.stop0:t.stop;if(t.status!=='open'&&e!=null&&x!=null&&s0!=null&&e!==s0&&(t.side==='BUY'||t.side==='SELL'))JR.push({k:k,d:d.date,st:t.status,r:(t.side==='BUY'?x-e:e-x)/Math.abs(e-s0)})}catch(e2){}const m=/^(\d+):(\d+)\s*(am|pm)/i.exec(t.time||'');if(m&&t.side&&d.date>='2026-11-20'){let h=+m[1]%12+(/pm/i.test(m[3])?12:0);const dd=d.date.split('-');LT.push({t:Date.UTC(+dd[0],+dd[1]-1,+dd[2],h,+m[2])-4*36e5,dir:t.side,name:k,px:t.price!=null?t.price:t.entry,ep:({'GBP/USD':'GBPUSD','USD/JPY':'USDJPY'})[k]||k})}})});if(c.t+c.m+c.s+c.e+c.o){SC.EX[k]=c;ch=1}}catch(e){}}if(LT.length)window.__LT=LT;if(JR.length)window.__JR=JR;if(ch)try{renderSc()}catch(e){}try{renderLast()}catch(e){}}
+// 17 Dec: per desk trade stats from REAL Capital.com deals (demo_acts + close_log), not desk journals
+function capDS(){const D=(ACTD&&ACTD.deals)||{},T={};for(const id in D){const x=D[id],L=CLOG[id]||{},k=L.k||id,o=T[k]=T[k]||{ep:x.epic,ds:[],ot:x.open_t};o.ds.push([x,L]);if(x.open_t<o.ot)o.ot=x.open_t}
+  const out=[];for(const k in T){const o=T[k];let pnl=0,risk=0,hit=false,last=null,ok=true;
+    o.ds.forEach(([x,L])=>{const sg=x.dir==='BUY'?1:-1,cs=x.closes||[],csz=cs.reduce((a,c)=>a+(+c.size||0),0);if(!cs.length||csz<x.size*0.99)ok=false;
+      cs.forEach(c=>{pnl+=(c.level-x.entry)*sg*(+c.size||0);if(c.src==='TP')hit=true;if(!last||c.t>last.c.t)last={c,L}});
+      if(x.sl0!=null)risk+=Math.abs(x.entry-x.sl0)*x.size;if(/^desk: target/.test(L.why||''))hit=true});
+    if(!ok||!last)continue;const r=risk>0?pnl/risk:(pnl>0?1:pnl<0?-1:0),w=last.L.why||'',s=last.c.src;
+    const st=(s==='TP'||/^desk: target/.test(w))?'target':(/^Capital/.test(w)||s==='SL')?(r<=-.3?'stopped':'be'):/eod|close_now|exit|watchdog|left over/.test(w)?'eod':/be|lock|trail/.test(w)?'be':'other';
+    out.push({k:nm(o.ep),d:dayStr(Date.parse(o.ot+'Z')),st,r,h:hit})}
+  return out}
+function capEX(J){const E={};J.forEach(x=>{const e=E[x.k]=E[x.k]||{t:0,m:0,s:0,e:0,o:0};e[x.h?'t':scCls(x.st)]++});return E}
 function renderSc(){
   const box=document.getElementById('sc');if(!box)return;
   const R=anRows(),by={};R.forEach(r=>(by[r.name]=by[r.name]||[]).push(r));
@@ -1465,7 +1476,8 @@ function renderSc(){
     return {k,rs,a,w,t,s,dots,pts,dm,streak}}).sort((x,y)=>y.a.net-x.a.net);
   const act=M.filter(m=>m.a.n);window.__scLosers=act.filter(m=>m.a.net<0).map(m=>m.k);const tot=st(R),w7=st(R.filter(r=>r.k>=-6)),tod=st(R.filter(r=>r.k===0));
   // 12 Dec v85: per-market desk stats (desk journals since 1 Nov): trades, hit target, closed in profit, where it loses
-  const DS={},l7=dayStr(Date.now()-2*36e5-6*864e5);(window.__JR||[]).forEach(x=>{const o=DS[x.k]=DS[x.k]||{n:0,t:0,p:0,st:0,stw:0,stc:0,eod:0,eodw:0,eodc:0,be:0,bew:0},w=x.d>=l7;o.n++;if(scCls(x.st)==='t')o.t++;if(x.r>0.02)o.p++;
+  const CJ=capDS(),USEC=CJ.length>0,JX=USEC?CJ:(window.__JR||[]),CEX=USEC?capEX(CJ):{};
+  const DS={},l7=dayStr(Date.now()-2*36e5-6*864e5);JX.forEach(x=>{const o=DS[x.k]=DS[x.k]||{n:0,t:0,p:0,st:0,stw:0,stc:0,eod:0,eodw:0,eodc:0,be:0,bew:0},w=x.d>=l7;o.n++;if(x.h!=null?x.h:scCls(x.st)==='t')o.t++;if(x.r>0.02)o.p++;
     if(x.r<-.3&&x.st==='stopped'){o.st++;o.stc+=x.r;if(w)o.stw++}else if(x.r<-.3&&x.st==='eod'){o.eod++;o.eodc+=x.r;if(w)o.eodw++}else if(['be','lock','day lock'].includes(x.st)&&x.r<=.15){o.be++;if(w)o.bew++}});
   const dsT=k=>{const o=DS[k];return !o||!o.n?'—':o.t?pc(o.t/o.n):'no target'},dsP=k=>{const o=DS[k];return o&&o.n?pc(o.p/o.n):'—'};
   const lossLine=k=>{const o=DS[k];if(!o||o.n<10)return 'Too few trades to tell yet.';const c=[[o.st,o.stw,'hit the first stop',o.stc],[o.eod,o.eodw,'closed at day end in a loss',o.eodc],[o.be,o.bew,'gave the profit back and closed at entry',o.be>=.4*o.n?-.3*o.be:0]].filter(x=>x[0]>=3&&x[3]<0).sort((x,y)=>x[3]-y[3]);
@@ -1522,9 +1534,9 @@ function renderSc(){
     const a=m.a,col=a.net>=0?'var(--buy)':'var(--sell)',P=m.pts,mn=Math.min(0,...P),mxp=Math.max(0,...P),sp=(mxp-mn)||1,X=j=>P.length>1?j/(P.length-1)*110:0,Y=v=>36-(v-mn)/sp*32;
     const L=P.map((v,j)=>(j?'L':'M')+X(j).toFixed(1)+','+Y(v).toFixed(1)).join(''),AR=L+`L110,${Y(0).toFixed(1)}L0,${Y(0).toFixed(1)}Z`;
     const need=(a.aw+a.al)?a.al/(a.aw+a.al):null,has=a.win,okn=need!=null&&has>=need,wm=Math.max(a.aw,a.al,1);
-    const pfv=a.pf==null?'—':fmt(a.pf),mt=MT4REF[m.k],ex=SC.EX[m.k],et=ex?ex.t+ex.m+ex.s+ex.e+ex.o:0;
+    const pfv=a.pf==null?'—':fmt(a.pf),mt=MT4REF[m.k],ex=USEC?CEX[m.k]:SC.EX[m.k],et=ex?ex.t+ex.m+ex.s+ex.e+ex.o:0;
     let cmp='';if(mt&&mt.pf){const f=a.n<20?['Too early','']:a.pf==null||a.pf>=0.8*mt.pf?['Tracking','pos']:a.pf>=1?['Below test','mid']:['Drifting','neg'];cmp=`<div class="sc-mt"><span>Live demo PF <b class="num">${pfv}</b> vs MT4 test <b class="num">${fmt(mt.pf)}</b>${mt.g?` · green days <b class="num">${a.d?Math.round(a.g/a.d*100):0}%</b> vs <b class="num">${mt.g}%</b>`:''}</span><span class="st ${f[1]}">${f[0]}</span></div>`}else cmp=`<div class="sc-mt"><span>No MT4 profit factor to compare yet</span></div>`;
-    const mix=et?`<div class="sc-nd" style="margin-top:10px">How trades ended · desk since 1 Nov · ${et} trades<div class="xm">${['t','m','s','e','o'].map((q,j)=>ex[q]?`<i class="${q}" style="width:${(ex[q]/et*100).toFixed(1)}%;--d:${(.4+j*.08).toFixed(2)}s" title="${ex[q]}"></i>`:'').join('')}</div><div class="xl"><span class="t">Hit target ${Math.round(ex.t/et*100)}%</span><span class="m">Moved to entry ${Math.round(ex.m/et*100)}%</span><span class="s">Stopped ${Math.round(ex.s/et*100)}%</span><span class="e">Day end ${Math.round(ex.e/et*100)}%</span></div></div>`:'';
+    const mix=et?`<div class="sc-nd" style="margin-top:10px">How trades ended · ${USEC?'Capital.com since 9 Nov':'desk since 1 Nov'} · ${et} trades<div class="xm">${['t','m','s','e','o'].map((q,j)=>ex[q]?`<i class="${q}" style="width:${(ex[q]/et*100).toFixed(1)}%;--d:${(.4+j*.08).toFixed(2)}s" title="${ex[q]}"></i>`:'').join('')}</div><div class="xl"><span class="t">Hit target ${Math.round(ex.t/et*100)}%</span><span class="m">Moved to entry ${Math.round(ex.m/et*100)}%</span><span class="s">Stopped ${Math.round(ex.s/et*100)}%</span><span class="e">Day end ${Math.round(ex.e/et*100)}%</span></div></div>`:'';
     return `<div class="sc-card" style="--d:${d}">
      <div class="sc-th"><b>${m.k}</b><span class="st ${m.s[1]}">${m.s[0]}</span></div>
      <div class="sc-mid"><div><div class="sc-n num ${cl(a.net)}"><span data-cu="${a.net.toFixed(2)}">0</span><small>AED</small></div><div class="sc-d">demo account, all time</div></div>
@@ -1539,7 +1551,7 @@ function renderSc(){
   const rowsH=M.filter(m=>m.a.n).map(m=>{const a=m.a,o=DS[m.k];return `<div><div class="sc-tr mk5" data-open="${m.k}"><b class="nm"><i class="dt ${m.s[1]}"></i>${m.k}</b><span class="r num ${cl(a.net)}">${aed(a.net)}</span><span class="r num">${o&&o.n?o.n:'—'}</span><span class="r num">${dsT(m.k)}</span><span class="r num">${dsP(m.k)}</span><span class="sq14">${sq14(m.dm)}</span></div></div>`}).join('');
   const tbl=`<div class="sc-tb sc-sec" style="--d:.1s"><div class="sc-tr mk5 hd"><span>Market</span><span class="r">Net AED</span><span class="r">Trades</span><span class="r">Hit target</span><span class="r">In profit</span><span class="sq14h">Last 14 days</span></div>${rowsH}</div>`;
   const whereH=`<div class="sc-box sc-sec mkw" style="--d:.15s"><div class="sec">Where each market loses</div>${M.filter(m=>m.a.n).map(m=>`<div class="cpl tap" data-open="${m.k}"><b>${m.k}</b> · ${lossLine(m.k)}</div>`).join('')}</div>`;
-  const mkNote=`<div class="note" style="border-top:0;padding:10px 4px 0">Net AED = real Capital.com demo deals. Trades, hit target and in profit = desk trades since 1 Nov (${(window.__JR||[]).length} closed). Hit target = the trade reached its final target. In profit = closed above entry (a sell: below). Trading day starts 3:00 am Pakistan time.</div>`;
+  const mkNote=`<div class="note" style="border-top:0;padding:10px 4px 0">Net AED = real Capital.com demo deals. Trades, hit target, in profit and where it loses = ${USEC?`real Capital.com trades since 9 Nov (${CJ.length} closed; parts of one desk signal count as one trade)`:`desk trades since 1 Nov (${(window.__JR||[]).length} closed)`}. Hit target = a Capital.com target was hit. In profit = closed above entry (a sell: below). Trading day starts 3:00 am Pakistan time.</div>`;
   const more=`<button class="sc-more" data-more="1">${SC.more?'Hide extra detail ▲':'More detail ▼  what-if · heatmap · best hours · research'}</button>`+(SC.more?whatif+heat+when+`<div class="sc-g">${rs}</div>`:'');
   const noteFull=`<div class="note" style="border-top:0;padding:10px 4px 0">Source: ${R.length} real Capital.com demo deals in AED. MT4 numbers are each market's own test, so compare direction, not exact values. Dot next to a market: green = up overall and this week · amber = few trades or cooling · red = losing. Trading day starts 3:00 am Pakistan.</div>`;
   const ovHero=hero+tbl;
