@@ -1,19 +1,5 @@
 [
  {
-  "action": "OPEN BUY rest",
-  "detail": "US100|2026-12-02|9:26 pm|BUY|US+10 H1 U2 only when vol high (>1.1) size 0.016 at 27408.8 stop 27026.9 | trade risk 29.31 AED",
-  "market": "US100",
-  "ok": true,
-  "t": "Wed 2 Dec 9:27 PM"
- },
- {
-  "action": "close rest",
-  "detail": "US500|2026-12-02|6:40 pm|SELL|S&P 9:40 am New York opening move (desk: eod) ",
-  "market": "US500",
-  "ok": true,
-  "t": "Thu 3 Dec 12:31 AM"
- },
- {
   "action": "close rest",
   "detail": "GOLD|2026-12-02|8:00 am|BUY|N2 near100 (desk: close_now) ",
   "market": "GOLD",
@@ -2798,5 +2784,19 @@
   "market": "USDJPY",
   "ok": true,
   "t": "Fri 18 Dec 8:01 AM"
+ },
+ {
+  "action": "OPEN SELL part",
+  "detail": "USDJPY|2026-12-18|9:00 am|SELL|HAM (Heikin-Ashi, 2nd hour) size 1100.0 at 161.033 stop 161.673 target 160.728 | trade risk 15.8 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Fri 18 Dec 9:01 AM"
+ },
+ {
+  "action": "target moved to fill + desk distance",
+  "detail": "USDJPY|2026-12-18|9:00 am|SELL|HAM (Heikin-Ashi, 2nd hour) 160.728 -> 160.718 ",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Fri 18 Dec 9:01 AM"
  }
 ]
