@@ -1,19 +1,5 @@
 [
  {
-  "action": "close part",
-  "detail": "US100|2026-12-02|9:26 pm|BUY|US+10 H1 U2 only when vol high (>1.1) (desk: eod) ",
-  "market": "US100",
-  "ok": true,
-  "t": "Thu 3 Dec 1:00 AM"
- },
- {
-  "action": "close rest",
-  "detail": "US100|2026-12-02|9:26 pm|BUY|US+10 H1 U2 only when vol high (>1.1) (desk: eod) ",
-  "market": "US100",
-  "ok": true,
-  "t": "Thu 3 Dec 1:00 AM"
- },
- {
   "action": "close rest",
   "detail": "GBPUSD|2026-12-02|12:00 pm|BUY|Layer 2 \u00b7 small traders crowded (desk: eod) ",
   "market": "GBPUSD",
@@ -2798,5 +2784,19 @@
   "market": "USDJPY",
   "ok": true,
   "t": "Fri 18 Dec 10:55 AM"
+ },
+ {
+  "action": "part closed on demo",
+  "detail": "USDJPY|2026-12-18|10:54 am|SELL|Morning pullback",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Fri 18 Dec 11:08 AM"
+ },
+ {
+  "action": "move stop rest FAILED",
+  "detail": "USDJPY|2026-12-18|10:54 am|SELL|Morning pullback to 161.076: {\"errorCode\":\"error.invalid.stoploss.minvalue: 161.093\"}",
+  "market": "USDJPY",
+  "ok": false,
+  "t": "Fri 18 Dec 11:08 AM"
  }
 ]
