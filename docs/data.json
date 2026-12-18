@@ -1,5 +1,5 @@
 {
- "updated": "Fri 18 Dec \u00b7 6:40 am",
+ "updated": "Fri 18 Dec \u00b7 6:46 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -13,9 +13,9 @@
    "feed_error": false,
    "state": "waiting",
    "message": "Waiting for the first signal (signals can come until 9:00 pm Dubai).",
-   "price": 3677.27,
+   "price": 3682.51,
    "close_at": "12:50 am",
-   "change": -18.85,
+   "change": -13.61,
    "size": 0.1,
    "datr": 103.32,
    "open_now": 0,
@@ -324,10 +324,24 @@
     ],
     [
      "6:35 am",
-     3677.27,
+     3677.26,
      3681.9,
      3683.69,
      3676.41
+    ],
+    [
+     "6:40 am",
+     3683.06,
+     3677.32,
+     3683.23,
+     3676.45
+    ],
+    [
+     "6:45 am",
+     3682.51,
+     3683.02,
+     3684.0,
+     3682.04
     ]
    ],
    "history": [
@@ -1934,12 +1948,42 @@
    "what_note": "This page tracks whether live USD/JPY signals do as well as the v1.07 backtest. Decision after about 3 months.",
    "cost_note": "Pips are for the whole trade (\u2153-size trades count one third), after a fixed 1.0-pip spread (as in the MT4 test; fixed so shown levels never change). $ = at $100 risk per full-size trade, like the MT4 test.",
    "net_label": "Net R / $ at $100 risk (v1.07 sizes)",
-   "state": "waiting",
-   "message": "Waiting for the first signal.",
-   "price": 161.074,
-   "change_pips": -42.0,
+   "state": "sell",
+   "message": "PAPER SELL day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 4:00 pm Dubai close.",
+   "price": 161.04,
+   "change_pips": -45.4,
    "atr_pips": 82.6,
-   "entries": [],
+   "entries": [
+    {
+     "time": "6:45 am",
+     "side": "SELL",
+     "sig": "L3",
+     "name": "Week-so-far break",
+     "price": 161.048,
+     "entry": 161.048,
+     "stop": 161.678,
+     "stop0": 161.678,
+     "stop_pips": 63.0,
+     "half_px": 161.004,
+     "half": false,
+     "part": 0.3,
+     "half_time": null,
+     "size": "full",
+     "quiet": false,
+     "first": true,
+     "status": "open",
+     "exit": null,
+     "exit_time": null,
+     "pips": null,
+     "usd": null,
+     "r": null,
+     "r_sized": null,
+     "usd_risk": null,
+     "r_now": -0.0032,
+     "rwf": null,
+     "spread": 1.0
+    }
+   ],
    "spark": [
     [
      "3:05 am",
@@ -2241,16 +2285,30 @@
      161.165,
      161.179,
      161.069
+    ],
+    [
+     "6:40 am",
+     161.078,
+     161.074,
+     161.107,
+     161.055
+    ],
+    [
+     "6:45 am",
+     161.04,
+     161.081,
+     161.081,
+     161.039
     ]
    ],
    "journal": {
     "since": "05 Nov 2026",
     "weekdays": 32,
-    "trades": 88,
+    "trades": 89,
     "decided": 68,
     "direction": 57.4,
-    "days": 96.9,
-    "perday": 2.75,
+    "days": 100.0,
+    "perday": 2.78,
     "closed": 86,
     "win": 74.4,
     "pf": 0.71,
@@ -2267,8 +2325,38 @@
      "date": "2026-12-18",
      "rules": "v1.07",
      "label": "Fri 18 Dec",
-     "side": null,
-     "trades": [],
+     "side": "SELL",
+     "trades": [
+      {
+       "time": "6:45 am",
+       "side": "SELL",
+       "sig": "L3",
+       "name": "Week-so-far break",
+       "price": 161.048,
+       "entry": 161.048,
+       "stop": 161.678,
+       "stop0": 161.678,
+       "stop_pips": 63.0,
+       "half_px": 161.004,
+       "half": false,
+       "part": 0.3,
+       "half_time": null,
+       "size": "full",
+       "quiet": false,
+       "first": true,
+       "status": "open",
+       "exit": null,
+       "exit_time": null,
+       "pips": null,
+       "usd": null,
+       "r": null,
+       "r_sized": null,
+       "usd_risk": null,
+       "r_now": -0.0032,
+       "rwf": null,
+       "spread": 1.0
+      }
+     ],
      "atr_pips": 82.6,
      "final": false
     },
@@ -5004,8 +5092,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 80.525,
-   "change": -0.12,
+   "price": 80.595,
+   "change": -0.06,
    "entries": [],
    "spark": [
     [
@@ -5315,6 +5403,20 @@
      80.59,
      80.61,
      80.48
+    ],
+    [
+     "6:40 am",
+     80.57,
+     80.52,
+     80.63,
+     80.52
+    ],
+    [
+     "6:45 am",
+     80.59,
+     80.58,
+     80.59,
+     80.56
     ]
    ],
    "journal": {
@@ -6644,8 +6746,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). No night trade today (not a high-fear night, no gold+WTI shock, no weak-close + volume spike, no dollar-weak + breadth-narrow, no dollar-basket-weak + Europe-shock, no materials-weak + communications-rally, no credit-de-risking + industrials-weak, no duration-curve-steepening + tech-weak, no bank-loan-weak + E-mini COT net-long, no DJIA-COT-bullish-fast + crypto-risk-off, no MSCI-EM-COT-extreme-long + communications-weak, no Brazilian-Real-COT-bullish-fast + UST-2yr-COT-falling-fast, no UST5yr-COT-falling-fast + credit-de-risking, no Micro-Bitcoin-COT-slow + nat-gas-vs-WTI-divergence, no Ultra-T-Bond-COT-extreme-long + MSCI-EM-COT-extreme-long, no ES-asset-manager-COT-fast-bullish + staples-weak, no VIX-other-reportables-COT-fast-long-vol + CHF-COT-fast-bearish, no UST2yr-retail-COT-falling-fast + MSCI-EM-COT-falling-fast, no Utilities-retail-COT-falling-fast + transports-weak, no Sugar-COT-net-long + financials-weak, no Feeder-Cattle-COT-rising-fast + credit-de-risking, no VIX-Legacy-commercial-COT-fast-long-vol + Dollar-Index-COT-fast-bullish, no EURJPY-Legacy-noncommercial-COT-falling-fast + Bitcoin-rising-fast, no jobless-claims-falling-flat + EURJPY-Legacy-noncommercial-COT-falling-fast, no VVIX-vol-of-vol-falling-flat + defense-aerospace-vs-market-falling, no SPY-RSP-mega-cap-concentration-rising-fast + EURJPY-Legacy-noncommercial-COT-falling-fast, no TLT-SPY-flight-to-safety-rising-fast + AUD-Other-Reportables-COT-falling-fast, no XLE-SPY-energy-underperforming + CAD-leveraged-money-COT-falling-fast, no IWM-SPY-small-cap-breadth-weak + 3mo-T-bill-yield-falling-fast, no MTUM-SPY-momentum-running-hot + MXN-Other-Reportables-COT-falling-fast).",
-   "price": 7155.1,
-   "change": -26.1,
+   "price": 7158.3,
+   "change": -22.9,
    "entries": [],
    "spark": [
     [
@@ -7032,6 +7134,20 @@
      7157.6,
      7157.6,
      7154.3
+    ],
+    [
+     "6:40 am",
+     7155.0,
+     7155.0,
+     7156.8,
+     7153.8
+    ],
+    [
+     "6:45 am",
+     7158.3,
+     7154.8,
+     7158.6,
+     7154.6
     ]
    ],
    "journal": {
@@ -10520,8 +10636,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27098.1,
-   "change": -151.3,
+   "price": 27128.6,
+   "change": -120.8,
    "entries": [],
    "spark": [
     [
@@ -10908,6 +11024,20 @@
      27116.2,
      27118.7,
      27092.5
+    ],
+    [
+     "6:40 am",
+     27095.1,
+     27097.9,
+     27108.0,
+     27089.6
+    ],
+    [
+     "6:45 am",
+     27128.6,
+     27095.0,
+     27130.5,
+     27092.9
     ]
    ],
    "journal": {
@@ -12579,8 +12709,8 @@
    "regime": 0.556,
    "gap": null,
    "message": "Today is a BUY day (hedge funds crowded). Two trades open at 12:00 pm Dubai (10:00 broker): the main trade + a SECOND trade (same side, small target 0.2 x stop). NEWS-FREE day (no high-impact UK/US news on the calendar): calm rules - no target; stop moves to entry + 5 pips once +0.2 x stop in profit; at 10:00 the side can switch by the price vote (v1.13).",
-   "price": 1.27963,
-   "change": 0.00071,
+   "price": 1.27976,
+   "change": 0.00084,
    "entries": [],
    "spark": [
     [
@@ -12967,6 +13097,20 @@
      1.27986,
      1.27993,
      1.2796
+    ],
+    [
+     "6:40 am",
+     1.27952,
+     1.27964,
+     1.27981,
+     1.27952
+    ],
+    [
+     "6:45 am",
+     1.27976,
+     1.27953,
+     1.27977,
+     1.27953
     ]
    ],
    "journal": {
@@ -15549,8 +15693,8 @@
    },
    "state": "none",
    "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break).",
-   "price": 88.03,
-   "change": -0.36,
+   "price": 88.1,
+   "change": -0.29,
    "entries": [],
    "spark": [
     [
@@ -15769,6 +15913,20 @@
      88.11,
      88.12,
      88.0
+    ],
+    [
+     "6:40 am",
+     88.07,
+     88.03,
+     88.13,
+     88.02
+    ],
+    [
+     "6:45 am",
+     88.1,
+     88.06,
+     88.1,
+     88.06
     ]
    ],
    "journal": {
