@@ -1,15 +1,15 @@
 {
- "balance": 1649.42,
+ "balance": 1649.28,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-18",
-  "pl": 3.13,
+  "pl": 2.85,
   "start_balance": 1643.63,
   "start_equity": 1643.63,
   "stopped": false
  },
- "open_positions": 2,
- "open_risk_aed": 32.05,
+ "open_positions": 4,
+ "open_risk_aed": 80.81,
  "risk_usd": 13.614703880190607,
  "trades": {
   "BRENT|2026-12-15|2:14 pm|SELL|Rule C \u00b7 20-day range break": {
@@ -1006,6 +1006,33 @@
    "side": "BUY",
    "state": "closed",
    "stop": 161.514
+  },
+  "USDJPY|2026-12-18|10:54 am|SELL|Morning pullback": {
+   "desk_price": 161.076,
+   "market": "USDJPY",
+   "opened_at": "Fri 18 Dec 10:55 AM",
+   "overnight": false,
+   "part": {
+    "id": "00000000-7bb7-c6fb-0495-7fc60004511e",
+    "level": 161.078,
+    "open": true,
+    "size": 1000.0,
+    "tp": 161.032
+   },
+   "part_x": 0.3,
+   "px_adj": 0.0,
+   "rest": {
+    "id": "00000000-7bb7-c70a-0495-7fc60004511e",
+    "level": 161.077,
+    "open": true,
+    "size": 2400.0,
+    "tp": null
+   },
+   "risk_aed": 48.76,
+   "risk_usd": 13.61,
+   "side": "SELL",
+   "state": "open",
+   "stop": 161.705
   },
   "USDJPY|2026-12-18|6:45 am|SELL|Week-so-far break": {
    "desk_price": 161.048,
