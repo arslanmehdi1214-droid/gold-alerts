@@ -1,19 +1,5 @@
 [
  {
-  "action": "rest closed on demo",
-  "detail": "USDJPY|2026-12-02|12:00 pm|BUY|Week-so-far break",
-  "market": "USDJPY",
-  "ok": true,
-  "t": "Wed 2 Dec 5:13 PM"
- },
- {
-  "action": "OPEN BUY part",
-  "detail": "US100|2026-12-02|5:24 pm|BUY|H2 round $200 break + 2min close, from 4pm size 0.005 at 27414.1 stop 27037.4 target 27610.2 | trade risk 29.31 AED",
-  "market": "US100",
-  "ok": true,
-  "t": "Wed 2 Dec 5:25 PM"
- },
- {
   "action": "OPEN BUY rest",
   "detail": "US100|2026-12-02|5:24 pm|BUY|H2 round $200 break + 2min close, from 4pm size 0.016 at 27414.0 stop 27037.4 | trade risk 29.31 AED",
   "market": "US100",
@@ -2798,5 +2784,19 @@
   "market": "USDJPY",
   "ok": true,
   "t": "Fri 18 Dec 6:46 AM"
+ },
+ {
+  "action": "part closed on demo",
+  "detail": "USDJPY|2026-12-18|6:45 am|SELL|Week-so-far break",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Fri 18 Dec 7:09 AM"
+ },
+ {
+  "action": "move stop rest FAILED",
+  "detail": "USDJPY|2026-12-18|6:45 am|SELL|Week-so-far break to 161.048: {\"errorCode\":\"error.invalid.stoploss.minvalue: 161.079\"}",
+  "market": "USDJPY",
+  "ok": false,
+  "t": "Fri 18 Dec 7:09 AM"
  }
 ]
