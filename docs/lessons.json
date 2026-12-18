@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-18T00:42:30Z",
+ "generated": "2026-12-18T09:44:55Z",
  "trading_day": "2026-12-18",
  "advice_only": "Nothing here changes the live trader. A rule only goes live after Arslan says yes.",
  "method": "R = result / the trade's own first stop (approximate when closed in parts). Source: docs/demo_hist.json (Capital.com demo deals, AED) + docs/journal*.json (desk journals) since 2026-11-01.",
@@ -27,7 +27,8 @@
      "stopped": 12,
      "target hit": 4,
      "reversed": 3,
-     "lock": 2
+     "lock": 2,
+     "open": 1
     }
    },
    "lessons": [
@@ -49,62 +50,62 @@
    "cleared": []
   },
   "USD/JPY": {
-   "deals": 165,
-   "net_aed": -121.2,
-   "last7_aed": 7.7,
-   "pf": 0.79,
-   "avg_win": 4.4,
-   "avg_loss": 11.1,
+   "deals": 170,
+   "net_aed": -114.0,
+   "last7_aed": 15.0,
+   "pf": 0.8,
+   "avg_win": 4.3,
+   "avg_loss": 11.0,
    "weekly_net": [
     44,
     -24,
     -50,
     -38,
     -162,
-    8
+    15
    ],
    "desk": {
-    "trades": 94,
-    "net_R": -5.2,
+    "trades": 97,
+    "net_R": -4.7,
     "exits": {
-     "target": 29,
-     "be": 26,
+     "target": 30,
+     "be": 28,
      "eod": 15,
      "stopped": 14,
      "reversed": 9,
-     "open": 2
+     "open": 3
     }
    },
    "lessons": [
     {
      "id": "USD/JPY:first_stop",
      "kind": "first_stop",
-     "text": "14 of 94 trades hit the first stop",
+     "text": "14 of 97 trades hit the first stop",
      "first_seen": "2026-12-07",
      "last_seen": "2026-12-18",
      "status": "quiet this week",
      "quiet_since": "2026-12-18",
      "count": 14,
-     "of": 94,
+     "of": 97,
      "R": -14.0,
      "last7": 0,
-     "of7": 12
+     "of7": 15
     },
     {
      "id": "USD/JPY:payoff",
      "kind": "payoff",
-     "text": "average win 4.4 AED vs average loss 11.1 AED",
+     "text": "average win 4.3 AED vs average loss 11.0 AED",
      "first_seen": "2026-12-07",
      "last_seen": "2026-12-18",
      "status": "still repeating",
      "quiet_since": null,
-     "count": 51,
-     "of": 165,
+     "count": 52,
+     "of": 170,
      "R": null,
-     "last7": 5,
-     "of7": 16,
-     "avg_win": 4.4,
-     "avg_loss": 11.1
+     "last7": 6,
+     "of7": 21,
+     "avg_win": 4.3,
+     "avg_loss": 11.0
     }
    ],
    "cleared": []
@@ -130,7 +131,8 @@
     "exits": {
      "be": 34,
      "eod": 20,
-     "stopped": 2
+     "stopped": 2,
+     "open": 1
     }
    },
    "lessons": [
@@ -297,7 +299,7 @@
      "eod": 27,
      "target": 9,
      "stopped": 8,
-     "open": 3
+     "open": 5
     }
    },
    "lessons": [
