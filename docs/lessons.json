@@ -1,50 +1,49 @@
 {
- "generated": "2026-12-18T17:44:45Z",
- "trading_day": "2026-12-18",
+ "generated": "2026-12-18T22:06:16Z",
+ "trading_day": "2026-12-19",
  "advice_only": "Nothing here changes the live trader. A rule only goes live after Arslan says yes.",
  "method": "R = result / the trade's own first stop (approximate when closed in parts). Source: docs/demo_hist.json (Capital.com demo deals, AED) + docs/journal*.json (desk journals) since 2026-11-01.",
  "markets": {
   "Gold": {
-   "deals": 65,
-   "net_aed": 289.2,
-   "last7_aed": 26.7,
-   "pf": 1.35,
+   "deals": 67,
+   "net_aed": 274.5,
+   "last7_aed": 12.0,
+   "pf": 1.33,
    "avg_win": 27.9,
-   "avg_loss": 33.1,
+   "avg_loss": 31.2,
    "weekly_net": [
     104,
     89,
     -37,
     143,
     -33,
-    27
+    12
    ],
    "desk": {
-    "trades": 55,
-    "net_R": 9.9,
+    "trades": 57,
+    "net_R": 9.5,
     "exits": {
-     "eod": 34,
+     "eod": 36,
      "stopped": 12,
      "target hit": 4,
      "reversed": 3,
-     "lock": 2,
-     "open": 2
+     "lock": 2
     }
    },
    "lessons": [
     {
      "id": "Gold:first_stop",
      "kind": "first_stop",
-     "text": "12 of 55 trades hit the first stop",
+     "text": "12 of 57 trades hit the first stop",
      "first_seen": "2026-12-07",
-     "last_seen": "2026-12-18",
+     "last_seen": "2026-12-19",
      "status": "still repeating",
      "quiet_since": null,
      "count": 12,
-     "of": 55,
+     "of": 57,
      "R": -12.0,
      "last7": 2,
-     "of7": 7
+     "of7": 9
     }
    ],
    "cleared": []
@@ -82,7 +81,7 @@
      "kind": "first_stop",
      "text": "14 of 98 trades hit the first stop",
      "first_seen": "2026-12-07",
-     "last_seen": "2026-12-18",
+     "last_seen": "2026-12-19",
      "status": "quiet this week",
      "quiet_since": "2026-12-18",
      "count": 14,
@@ -96,7 +95,7 @@
      "kind": "payoff",
      "text": "average win 4.3 AED vs average loss 11.0 AED",
      "first_seen": "2026-12-07",
-     "last_seen": "2026-12-18",
+     "last_seen": "2026-12-19",
      "status": "still repeating",
      "quiet_since": null,
      "count": 53,
@@ -140,7 +139,7 @@
      "kind": "fell_back",
      "text": "35 of 57 trades reached the part target and then fell back to entry",
      "first_seen": "2026-12-07",
-     "last_seen": "2026-12-18",
+     "last_seen": "2026-12-19",
      "status": "still repeating",
      "quiet_since": null,
      "count": 35,
@@ -179,11 +178,11 @@
    "cleared": []
   },
   "S&P 500": {
-   "deals": 50,
-   "net_aed": 187.6,
-   "last7_aed": 78.1,
-   "pf": 1.48,
-   "avg_win": 21.6,
+   "deals": 51,
+   "net_aed": 234.2,
+   "last7_aed": 124.6,
+   "pf": 1.59,
+   "avg_win": 22.5,
    "avg_loss": 17.2,
    "weekly_net": [
     114,
@@ -191,55 +190,54 @@
     -24,
     -11,
     -100,
-    78
+    125
    ],
    "desk": {
-    "trades": 47,
-    "net_R": 4.6,
+    "trades": 48,
+    "net_R": 5.6,
     "exits": {
-     "eod": 40,
-     "stopped": 7,
-     "open": 1
+     "eod": 41,
+     "stopped": 7
     }
    },
    "lessons": [
     {
      "id": "S&P 500:first_stop",
      "kind": "first_stop",
-     "text": "7 of 47 trades hit the first stop",
+     "text": "7 of 48 trades hit the first stop",
      "first_seen": "2026-12-07",
-     "last_seen": "2026-12-18",
+     "last_seen": "2026-12-19",
      "status": "still repeating",
      "quiet_since": null,
      "count": 7,
-     "of": 47,
+     "of": 48,
      "R": -7.0,
      "last7": 1,
-     "of7": 7
+     "of7": 8
     },
     {
      "id": "S&P 500:day_end_loss",
      "kind": "day_end_loss",
-     "text": "8 of 47 trades closed at day end at a loss",
+     "text": "8 of 48 trades closed at day end at a loss",
      "first_seen": "2026-12-07",
-     "last_seen": "2026-12-18",
-     "status": "getting worse",
+     "last_seen": "2026-12-19",
+     "status": "still repeating",
      "quiet_since": null,
      "count": 8,
-     "of": 47,
+     "of": 48,
      "R": -4.8,
      "last7": 2,
-     "of7": 7
+     "of7": 8
     }
    ],
    "cleared": []
   },
   "Nasdaq": {
-   "deals": 124,
-   "net_aed": 30.4,
-   "last7_aed": 137.7,
-   "pf": 1.07,
-   "avg_win": 8.2,
+   "deals": 125,
+   "net_aed": 100.0,
+   "last7_aed": 207.3,
+   "pf": 1.23,
+   "avg_win": 9.3,
    "avg_loss": 6.9,
    "weekly_net": [
     21,
@@ -247,33 +245,32 @@
     -4,
     -23,
     -27,
-    138
+    207
    ],
    "desk": {
-    "trades": 54,
-    "net_R": -1.7,
+    "trades": 55,
+    "net_R": 0.2,
     "exits": {
      "be": 19,
-     "eod": 16,
+     "eod": 17,
      "stopped": 13,
-     "trail": 6,
-     "open": 1
+     "trail": 6
     }
    },
    "lessons": [
     {
      "id": "Nasdaq:first_stop",
      "kind": "first_stop",
-     "text": "13 of 54 trades hit the first stop",
+     "text": "13 of 55 trades hit the first stop",
      "first_seen": "2026-12-07",
-     "last_seen": "2026-12-18",
+     "last_seen": "2026-12-19",
      "status": "still repeating",
      "quiet_since": null,
      "count": 13,
-     "of": 54,
+     "of": 55,
      "R": -13.0,
      "last7": 1,
-     "of7": 5
+     "of7": 6
     }
    ],
    "cleared": []
@@ -309,7 +306,7 @@
      "kind": "day_end_loss",
      "text": "11 of 46 trades closed at day end at a loss",
      "first_seen": "2026-12-07",
-     "last_seen": "2026-12-18",
+     "last_seen": "2026-12-19",
      "status": "getting worse",
      "quiet_since": null,
      "count": 11,
