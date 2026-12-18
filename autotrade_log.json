@@ -1,19 +1,5 @@
 [
  {
-  "action": "OPEN SELL rest",
-  "detail": "US500|2026-12-02|6:40 pm|SELL|S&P 9:40 am New York opening move size 0.06 at 7391.5 stop 7512.1 | trade risk 27.96 AED",
-  "market": "US500",
-  "ok": true,
-  "t": "Wed 2 Dec 6:41 PM"
- },
- {
-  "action": "OPEN BUY part",
-  "detail": "US100|2026-12-02|9:26 pm|BUY|US+10 H1 U2 only when vol high (>1.1) size 0.005 at 27409.0 stop 27026.9 target 27599.7 | trade risk 29.31 AED",
-  "market": "US100",
-  "ok": true,
-  "t": "Wed 2 Dec 9:27 PM"
- },
- {
   "action": "OPEN BUY rest",
   "detail": "US100|2026-12-02|9:26 pm|BUY|US+10 H1 U2 only when vol high (>1.1) size 0.016 at 27408.8 stop 27026.9 | trade risk 29.31 AED",
   "market": "US100",
@@ -2798,5 +2784,19 @@
   "market": "USDJPY",
   "ok": true,
   "t": "Fri 18 Dec 7:10 AM"
+ },
+ {
+  "action": "OPEN SELL part",
+  "detail": "USDJPY|2026-12-18|8:00 am|SELL|Heikin-Ashi 7am size 1100.0 at 161.097 stop 161.769 target 160.824 | trade risk 15.79 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Fri 18 Dec 8:01 AM"
+ },
+ {
+  "action": "target moved to fill + desk distance",
+  "detail": "USDJPY|2026-12-18|8:00 am|SELL|Heikin-Ashi 7am 160.824 -> 160.782 ",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Fri 18 Dec 8:01 AM"
  }
 ]
