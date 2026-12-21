@@ -38,6 +38,7 @@ EOD_GRACE = 600                                      # 23 Oct fix: with no bar a
 QUIET = {2, 3, 4, 5, 6, 10}                          # EA signals 3,4,5,6,7,11 (inside-week / inside-day / quiet 5-day / squeeze 4pm / quiet 2-day / hourly squeeze)
 Q_STOP, Q_HALF, O_STOP, O_HALF = 0.25, 0.40, 0.75, 0.07   # stop = x 14-day range; half at + x risk (risk = stop distance incl. spread) [23 Nov: Angles 109+111, Q_HALF 0.50->0.40, O_HALF 0.10->0.07, MT4-confirmed candidateB]
 PART, LOCK_PK, LOCK_FL, HA_W = 0.3, 2.0, 1.0, 1 / 3      # half part; day lock peak / floor in R; Heikin-Ashi 7am size [23 Nov: Angle 110/112, PART 0.5->0.3, MT4-confirmed candidateB]
+LOCK2_PK, LOCK2_FL, LOCK2_MAXRX = 0.0, 0.40, 1.5   # v1.08 (EA v1.13 set C 'Lock2'): every 15 min, once the day has been >= +LOCK2_PK R, close all + no more trades if back to <= LOCK2_FL R; skipped when the day's range >= LOCK2_MAXRX x 14-day range. 0 = off (yen_run.py date-gates it on)
 HA_TARGET = 0.50                                     # v1.04: Heikin-Ashi 7am closes the whole trade at + this x risk (0 = v1.03 half-close) [19 Nov: widened 0.03->0.50, best net/DD of sweep]
 HAM_HOUR = 7                                         # v1.06: signal 12 "HAM" - the EXACT same Heikin-Ashi scalp as signal 0 (weight/target below),
                                                      # fired again once more at this broker hour (do not use 6,8,9,14,15 - already used by other signals)
@@ -269,6 +270,7 @@ class Yen:
         byi = {}
         for tr in TR: byi.setdefault(tr['i'], []).append(tr)
         legs = []; banked = 0.; peak = 0.; off = False; ddir = 0; nflip = 0
+        pk2 = 0.; dhi = None; dlo = None      # v1.08 Lock2: peak seen at the 15-min checks; day high/low of the window's bars so far
         def mark(l, bid, sp):            # value of a leg in R (sized) at this Bid
             rem = 1 - PART if l['half'] else 1.0; px = bid if l['d'] > 0 else bid + sp
             return l['w'] * (l['bank'] + rem * l['d'] * (px - l['e']) / l['sd'])
@@ -280,6 +282,14 @@ class Yen:
         for j in w:
             if e_close is not None and j >= e_close: break
             took = False
+            if LOCK2_PK > 0 and not off and (int(T[j]) // 60) % 15 == 0:
+                sp2 = SP(j); r2 = banked + sum(mark(l, O_[j], sp2) for l in legs if l['on'])   # v1.08 Lock2 at the 15-min bar's open, before new trades (EA order)
+                pk2 = max(pk2, r2)
+                big = LOCK2_MAXRX > 0 and dhi is not None and bool(TR) and (dhi - dlo) >= LOCK2_MAXRX * TR[0]['atr']
+                if not big and pk2 >= LOCK2_PK and r2 <= LOCK2_FL:
+                    for l in legs:
+                        if l['on']: shut(l, O_[j] if l['d'] > 0 else O_[j] + sp2, j, 'day lock 2')
+                    off = True
             for tr in byi.get(j, []):
                 if off: continue
                 if FLIP and ddir != 0 and tr['dir'] != ddir:         # ladder: later trades only the day's side ...
@@ -314,6 +324,7 @@ class Yen:
                     if l['tgt']: shut(l, l['hp'], j, 'target'); continue          # v1.04: Heikin-Ashi whole trade at the tiny target
                     l['bank'] = PART * d * (l['hp'] - l['e']) / l['sd']; l['half'] = True; l['half_t'] = j
                     l['sl'] = max(l['sl'], l['e']) if d > 0 else min(l['sl'], l['e'])
+            dhi = H_[j] if dhi is None else max(dhi, H_[j]); dlo = L_[j] if dlo is None else min(dlo, L_[j])   # v1.08: closed bars only count at the next check
             tot = banked + sum(mark(l, C_[j], sp) for l in legs if l['on']); peak = max(peak, tot)
             if LOCK_PK > 0 and not off and peak >= LOCK_PK and tot <= LOCK_FL:
                 for l in legs:

@@ -23,6 +23,7 @@ PASS = dict(green=60.0, pf=1.10, months=3)
 V104_FROM = '2026-10-23'                 # broker day the new rules start = v1.05 (HA 7am tiny target + breakout flip, max 1 flip a day); earlier days = v1.03
 V106_FROM = '2026-11-03'                 # broker day v1.06 starts = v1.05 + the 12th "HAM" signal (Heikin-Ashi 7am scalp, fired again at hour 7)
 V107_FROM = '2026-11-05'                 # broker day v1.07 starts = v1.06 + the 13th "WGAP" signal (weekend-gap fade, flip-exempt)
+V108_FROM = '2026-12-21'                 # broker day v1.08 starts = v1.07 + Lock2 day lock (EA v1.13 set C: +0.55R peak, +0.40R floor, skip if day range >= 1.5x; MT4 his run 18 Dec passed vs set A)
 RULES = 'v1.07'
 BT103 = dict(direction='—', days='68.7% green / 99.5% traded', perday='1.86', win='78.2%', pf='1.38', net='+$13,048 at $100 risk per trade',
              source='MT4 backtest v1.03 2020-01-02 to 2026-06-12, 3,132 trades')
@@ -41,7 +42,8 @@ def set_rules(day):
     d = str(pd.Timestamp(day).date())
     Y.HA_TARGET = 0.50 if d >= V104_FROM else 0.0; Y.FLIP = d >= V104_FROM; Y.FLIP_MAX = 2; Y.HAM_HOUR = 7 if d >= V106_FROM else -1  # 23 Nov: Angle 113 FLIP_MAX 1->2 (was hardcoded here, overriding yen_engine.py's own default every run; 24 Nov: HA_TARGET 0.03->0.50 here too, was overriding the 21 Nov engine change)
     Y.WGAP_ON = d >= V107_FROM
-    RULES = 'v1.07' if d >= V107_FROM else ('v1.06' if d >= V106_FROM else ('v1.05' if d >= V104_FROM else 'v1.03'))
+    Y.LOCK2_PK = 0.55 if d >= V108_FROM else 0.0; Y.LOCK2_FL = 0.40; Y.LOCK2_MAXRX = 1.5
+    RULES = 'v1.08' if d >= V108_FROM else 'v1.07' if d >= V107_FROM else ('v1.06' if d >= V106_FROM else ('v1.05' if d >= V104_FROM else 'v1.03'))
     BACKTEST = BT107 if d >= V107_FROM else (BT106 if d >= V106_FROM else (BT105 if d >= V104_FROM else BT103))
 
 def loadj(p, d):
@@ -215,13 +217,15 @@ def main():
     print(f'USDJPY paper: {now} broker | trades today {len(rows)} | bars {len(b)} (empty chunks {SKIPPED}) | history to {H["through"]} | added {added}')
 
 def base_card():
-    if RULES == 'v1.07':
+    if RULES in ('v1.07', 'v1.08'):
         note = ('stop: quiet signals ¼ of the 14-day range, others ¾ · Heikin-Ashi 7am (⅓ size) closes WHOLE at +0.03 x risk, and fires again at '
                 'broker hour 7 (same ⅓-size tiny target, added v1.06) · others close half at +0.5 x risk (quiet) / +0.1 x risk, then the rest closes at the entry · '
                 'a quiet breakout against the day closes open trades and switches the side (max once a day) · weekend-gap fade (full size, added v1.07): fades the '
                 'Friday-close-to-Monday-open gap once a week, own stop (0.60 x range) and own tiny target (+0.03 x risk, closes WHOLE), and is EXEMPT from the '
                 "breakout-flip above - it only ever exits via its own stop, its own target, or the day's close · "
-                'day lock: once the day reaches +2R, close all at +1R, no more trades · one trade per minute · close 6:00 pm broker (Fridays 2:00 pm)')
+                'day lock: once the day reaches +2R, close all at +1R, no more trades · '
+                + ('day lock 2 (added v1.08): checked every 15 min, once the day has been +0.55R, close all at +0.40R or less, no more trades; skipped on days whose range is 1.5x the 14-day range or more · ' if RULES == 'v1.08' else '')
+                + 'one trade per minute · close 6:00 pm broker (Fridays 2:00 pm)')
     elif RULES == 'v1.06':
         note = ('stop: quiet signals ¼ of the 14-day range, others ¾ · Heikin-Ashi 7am (⅓ size) closes WHOLE at +0.03 x risk, and fires again at '
                 'broker hour 7 (same ⅓-size tiny target, added v1.06) · others close half at +0.5 x risk (quiet) / +0.1 x risk, then the rest closes at the entry · '
