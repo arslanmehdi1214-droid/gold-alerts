@@ -1,15 +1,15 @@
 {
- "balance": 1763.72,
+ "balance": 1763.87,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-21",
-  "pl": 5.68,
+  "pl": 5.98,
   "start_balance": 1760.88,
   "start_equity": 1760.88,
   "stopped": false
  },
- "open_positions": 2,
- "open_risk_aed": 32.77,
+ "open_positions": 3,
+ "open_risk_aed": 48.71,
  "risk_usd": 13.614703880190607,
  "trades": {
   "GBPUSD|2026-12-17|12:00 pm|BUY|Layer 1 \u00b7 hedge funds crowded": {
@@ -224,6 +224,26 @@
    "side": "BUY",
    "state": "closed",
    "stop": 80.71
+  },
+  "OIL|2026-12-21|11:02 am|SELL|Open \u00b1 \u00bd range": {
+   "desk_price": 80.25,
+   "market": "OIL",
+   "opened_at": "Mon 21 Dec 11:03 AM",
+   "overnight": false,
+   "part_x": 0.35,
+   "px_adj": 0.04,
+   "rest": {
+    "id": "00000000-7c49-c663-0495-7fc60004511e",
+    "level": 80.257,
+    "open": true,
+    "size": 2.0,
+    "tp": null
+   },
+   "risk_aed": 15.94,
+   "risk_usd": 4.54,
+   "side": "SELL",
+   "state": "open",
+   "stop": 82.42
   },
   "US100|2026-12-17|12:59 am|BUY|N754": {
    "at": "Fri 18 Dec 1:00 AM",
