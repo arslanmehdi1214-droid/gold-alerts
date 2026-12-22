@@ -1,5 +1,5 @@
 {
- "updated": "Tue 22 Dec \u00b7 10:25 am",
+ "updated": "Tue 22 Dec \u00b7 10:26 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -26,9 +26,9 @@
    "feed_error": false,
    "state": "sell",
    "message": "SELL day \u2014 up to 2 SELL trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3600.51,
+   "price": 3600.83,
    "close_at": "12:50 am",
-   "change": -18.75,
+   "change": -18.43,
    "size": 0.1,
    "datr": 101.65,
    "open_now": 2,
@@ -697,10 +697,17 @@
     ],
     [
      "10:20 am",
-     3600.51,
+     3600.94,
      3603.08,
      3603.2,
      3599.25
+    ],
+    [
+     "10:25 am",
+     3600.83,
+     3600.94,
+     3601.48,
+     3600.67
     ]
    ],
    "history": [
@@ -2309,8 +2316,8 @@
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "sell",
    "message": "PAPER SELL day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close.",
-   "price": 161.634,
-   "change_pips": -4.6,
+   "price": 161.642,
+   "change_pips": -3.8,
    "atr_pips": 81.2,
    "entries": [
     {
@@ -2338,7 +2345,7 @@
      "r": null,
      "r_sized": null,
      "usd_risk": null,
-     "r_now": 0.0689,
+     "r_now": 0.0558,
      "rwf": null,
      "spread": 1.0
     },
@@ -2367,7 +2374,7 @@
      "r": null,
      "r_sized": null,
      "usd_risk": null,
-     "r_now": -0.0542,
+     "r_now": -0.0673,
      "rwf": null,
      "spread": 1.0
     }
@@ -2988,6 +2995,13 @@
      161.584,
      161.648,
      161.584
+    ],
+    [
+     "10:25 am",
+     161.642,
+     161.635,
+     161.642,
+     161.629
     ]
    ],
    "journal": {
@@ -3041,7 +3055,7 @@
        "r": null,
        "r_sized": null,
        "usd_risk": null,
-       "r_now": 0.0689,
+       "r_now": 0.0558,
        "rwf": null,
        "spread": 1.0
       },
@@ -3070,7 +3084,7 @@
        "r": null,
        "r_sized": null,
        "usd_risk": null,
-       "r_now": -0.0542,
+       "r_now": -0.0673,
        "rwf": null,
        "spread": 1.0
       }
@@ -5839,8 +5853,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 81.205,
-   "change": -0.46,
+   "price": 81.235,
+   "change": -0.43,
    "entries": [],
    "spark": [
     [
@@ -6465,6 +6479,13 @@
      81.28,
      81.28,
      81.19
+    ],
+    [
+     "10:25 am",
+     81.23,
+     81.2,
+     81.23,
+     81.2
     ]
    ],
    "journal": {
@@ -8453,6 +8474,13 @@
      7340.0,
      7342.5,
      7339.5
+    ],
+    [
+     "10:25 am",
+     7342.3,
+     7342.4,
+     7342.5,
+     7342.0
     ]
    ],
    "journal": {
@@ -11858,8 +11886,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27739.7,
-   "change": -131.3,
+   "price": 27736.7,
+   "change": -134.3,
    "entries": [],
    "spark": [
     [
@@ -12561,6 +12589,13 @@
      27719.2,
      27741.8,
      27713.6
+    ],
+    [
+     "10:25 am",
+     27736.7,
+     27739.2,
+     27740.1,
+     27734.1
     ]
    ],
    "journal": {
@@ -14232,8 +14267,8 @@
    "regime": 0.384,
    "gap": null,
    "message": "Today is a BUY day (hedge funds crowded). Two trades open at 12:00 pm Dubai (10:00 broker): the main trade + a SECOND trade (same side, small target 0.2 x stop). CALM market: at 10:00 the side can switch if GBP runs away from EUR overnight, or by the v1.12 price vote; no target; stop moves to entry + 5 pips once +0.2 x stop in profit.",
-   "price": 1.27563,
-   "change": -0.00149,
+   "price": 1.27564,
+   "change": -0.00148,
    "entries": [],
    "spark": [
     [
@@ -14935,6 +14970,13 @@
      1.27569,
      1.27569,
      1.27549
+    ],
+    [
+     "10:25 am",
+     1.27564,
+     1.27563,
+     1.27569,
+     1.27563
     ]
    ],
    "journal": {
@@ -17597,8 +17639,8 @@
    },
    "state": "none",
    "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break).",
-   "price": 88.579,
-   "change": -0.45,
+   "price": 88.609,
+   "change": -0.42,
    "entries": [],
    "spark": [
     [
@@ -18124,6 +18166,13 @@
      88.58,
      88.66,
      88.66,
+     88.57
+    ],
+    [
+     "10:25 am",
+     88.61,
+     88.57,
+     88.61,
      88.57
     ]
    ],
