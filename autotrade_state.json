@@ -1,15 +1,15 @@
 {
- "balance": 1837.63,
+ "balance": 1836.38,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-22",
-  "pl": 162.01,
+  "pl": 159.51,
   "start_balance": 1747.11,
   "start_equity": 1747.11,
   "stopped": false
  },
- "open_positions": 5,
- "open_risk_aed": 113.49,
+ "open_positions": 6,
+ "open_risk_aed": 137.22,
  "risk_usd": 13.614703880190607,
  "trades": {
   "GBPUSD|2026-12-18|12:00 pm|BUY|Layer 1 \u00b7 hedge funds crowded": {
@@ -647,6 +647,33 @@
    "state": "closed",
    "stop": 162.085
   },
+  "USDJPY|2026-12-22|4:43 pm|BUY|Hourly squeeze 3pm": {
+   "desk_price": 161.664,
+   "market": "USDJPY",
+   "opened_at": "Tue 22 Dec 4:44 PM",
+   "overnight": false,
+   "part": {
+    "id": "00000000-7ca3-20ee-0495-7fc60004511e",
+    "level": 161.674,
+    "open": true,
+    "size": 2500.0,
+    "tp": 161.759
+   },
+   "part_x": 0.3,
+   "px_adj": 0.0,
+   "rest": {
+    "id": "00000000-7ca3-20fe-0495-7fc60004511e",
+    "level": 161.674,
+    "open": true,
+    "size": 6000.0,
+    "tp": null
+   },
+   "risk_aed": 39.2,
+   "risk_usd": 13.61,
+   "side": "BUY",
+   "state": "open",
+   "stop": 161.461
+  },
   "USDJPY|2026-12-22|8:00 am|SELL|Heikin-Ashi 7am": {
    "desk_price": 161.686,
    "market": "USDJPY",
@@ -674,9 +701,10 @@
    "opened_at": "Tue 22 Dec 9:01 AM",
    "overnight": false,
    "part": {
+    "closed_by": "desk: reversed",
     "id": "00000000-7c52-d618-0495-7fc60004511e",
     "level": 161.606,
-    "open": true,
+    "open": false,
     "size": 1100.0,
     "tp": 161.296
    },
@@ -685,7 +713,7 @@
    "risk_aed": 15.47,
    "risk_usd": 4.54,
    "side": "SELL",
-   "state": "open",
+   "state": "closed",
    "stop": 162.23
   }
  },
