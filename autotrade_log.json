@@ -1,19 +1,5 @@
 [
  {
-  "action": "close rest",
-  "detail": "GBPUSD|2026-12-04|12:00 pm|BUY|Layer 2 \u00b7 small traders crowded (desk: eod) ",
-  "market": "GBPUSD",
-  "ok": true,
-  "t": "Sat 5 Dec 1:46 AM"
- },
- {
-  "action": "error",
-  "detail": "HTTPError: 429 Client Error:  for url: https://demo-api-capital.backend-capital.com/api/v1/session",
-  "market": "ALL",
-  "ok": false,
-  "t": "Sat 5 Dec 6:42 PM"
- },
- {
   "action": "error",
   "detail": "HTTPError: 429 Client Error:  for url: https://demo-api-capital.backend-capital.com/api/v1/session",
   "market": "ALL",
@@ -2798,5 +2784,19 @@
   "market": "GOLD",
   "ok": true,
   "t": "Tue 22 Dec 8:12 AM"
+ },
+ {
+  "action": "OPEN SELL part",
+  "detail": "USDJPY|2026-12-22|9:00 am|SELL|HAM (Heikin-Ashi, 2nd hour) size 1100.0 at 161.606 stop 162.23 target 161.301 | trade risk 15.47 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Tue 22 Dec 9:01 AM"
+ },
+ {
+  "action": "target moved to fill + desk distance",
+  "detail": "USDJPY|2026-12-22|9:00 am|SELL|HAM (Heikin-Ashi, 2nd hour) 161.301 -> 161.296 ",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Tue 22 Dec 9:01 AM"
  }
 ]
