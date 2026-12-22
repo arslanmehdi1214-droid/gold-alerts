@@ -1,26 +1,5 @@
 [
  {
-  "action": "close part",
-  "detail": "GBPUSD|2026-12-07|12:00 pm|SELL|Second trade \u00b7 small target, same side (desk: target) ",
-  "market": "GBPUSD",
-  "ok": true,
-  "t": "Mon 7 Dec 5:02 PM"
- },
- {
-  "action": "part closed on demo",
-  "detail": "US100|2026-12-07|5:01 am|BUY|REV H2 round $200 touch then close back -> reverse, from 4am",
-  "market": "US100",
-  "ok": true,
-  "t": "Mon 7 Dec 6:32 PM"
- },
- {
-  "action": "rest closed on demo",
-  "detail": "US100|2026-12-07|5:01 am|BUY|REV H2 round $200 touch then close back -> reverse, from 4am",
-  "market": "US100",
-  "ok": true,
-  "t": "Mon 7 Dec 6:32 PM"
- },
- {
   "action": "OPEN SELL rest",
   "detail": "US500|2026-12-07|6:40 pm|SELL|S&P 9:40 am New York opening move size 0.11 at 7244.7 stop 7360.7 | trade risk 48.56 AED",
   "market": "US500",
@@ -2798,5 +2777,26 @@
   "market": "BRENT",
   "ok": true,
   "t": "Tue 22 Dec 5:02 PM"
+ },
+ {
+  "action": "sized down (free margin)",
+  "detail": "USDJPY|2026-12-22|5:09 pm|BUY|Squeeze 4pm: sized down to fit free margin: full size needs 1322.1 AED, 1013.2 AED free (leverage 30) | trade risk now 34.12 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Tue 22 Dec 5:10 PM"
+ },
+ {
+  "action": "OPEN BUY part",
+  "detail": "USDJPY|2026-12-22|5:09 pm|BUY|Squeeze 4pm size 2200.0 at 161.701 stop 161.479 target 161.777 | trade risk 34.12 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Tue 22 Dec 5:10 PM"
+ },
+ {
+  "action": "OPEN BUY rest",
+  "detail": "USDJPY|2026-12-22|5:09 pm|BUY|Squeeze 4pm size 5200.0 at 161.701 stop 161.479 | trade risk 34.12 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Tue 22 Dec 5:10 PM"
  }
 ]
