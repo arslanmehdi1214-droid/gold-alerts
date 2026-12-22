@@ -1,15 +1,15 @@
 {
- "balance": 1792.6,
+ "balance": 1796.6,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-22",
-  "pl": 79.71,
+  "pl": 79.95,
   "start_balance": 1747.11,
   "start_equity": 1747.11,
   "stopped": false
  },
- "open_positions": 6,
- "open_risk_aed": 128.96,
+ "open_positions": 5,
+ "open_risk_aed": 113.49,
  "risk_usd": 13.614703880190607,
  "trades": {
   "GBPUSD|2026-12-18|12:00 pm|BUY|Layer 1 \u00b7 hedge funds crowded": {
@@ -653,9 +653,10 @@
    "opened_at": "Tue 22 Dec 8:01 AM",
    "overnight": false,
    "part": {
+    "closed_by": "Capital.com stop/target",
     "id": "00000000-7c52-86c4-0495-7fc60004511e",
     "level": 161.687,
-    "open": true,
+    "open": false,
     "size": 1100.0,
     "tp": 161.377
    },
@@ -664,7 +665,7 @@
    "risk_aed": 15.47,
    "risk_usd": 4.54,
    "side": "SELL",
-   "state": "open",
+   "state": "closed",
    "stop": 162.305
   },
   "USDJPY|2026-12-22|9:00 am|SELL|HAM (Heikin-Ashi, 2nd hour)": {
