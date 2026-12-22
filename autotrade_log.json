@@ -1,26 +1,5 @@
 [
  {
-  "action": "stop moved",
-  "detail": "US100|2026-12-04|6:00 pm|BUY|US+10 H16 price crosses month open after 7am follow to 27041.4 (stop to entry: each position at its own fill price)",
-  "market": "US100",
-  "ok": true,
-  "t": "Fri 4 Dec 6:33 PM"
- },
- {
-  "action": "rest closed on demo",
-  "detail": "US100|2026-12-04|6:00 pm|BUY|US+10 H16 price crosses month open after 7am follow",
-  "market": "US100",
-  "ok": true,
-  "t": "Fri 4 Dec 6:46 PM"
- },
- {
-  "action": "close rest",
-  "detail": "OIL|2026-12-04|10:09 am|BUY|Yesterday's high/low (desk: close_now) ",
-  "market": "OIL",
-  "ok": true,
-  "t": "Fri 4 Dec 11:00 PM"
- },
- {
   "action": "close rest",
   "detail": "GOLD|2026-12-04|6:06 pm|BUY|N5 weekR1 (desk: close_now) ",
   "market": "GOLD",
@@ -2798,5 +2777,26 @@
   "market": "US100",
   "ok": true,
   "t": "Tue 22 Dec 1:00 AM"
+ },
+ {
+  "action": "OPEN SELL rest",
+  "detail": "GOLD|2026-12-22|8:00 am|SELL|N2 near100 size 0.26 at 3612.03 stop 3663.28 | trade risk 49.01 AED",
+  "market": "GOLD",
+  "ok": true,
+  "t": "Tue 22 Dec 8:01 AM"
+ },
+ {
+  "action": "OPEN SELL part",
+  "detail": "USDJPY|2026-12-22|8:00 am|SELL|Heikin-Ashi 7am size 1100.0 at 161.687 stop 162.305 target 161.376 | trade risk 15.47 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Tue 22 Dec 8:01 AM"
+ },
+ {
+  "action": "target moved to fill + desk distance",
+  "detail": "USDJPY|2026-12-22|8:00 am|SELL|Heikin-Ashi 7am 161.376 -> 161.377 ",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Tue 22 Dec 8:01 AM"
  }
 ]
