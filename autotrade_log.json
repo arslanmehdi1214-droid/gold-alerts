@@ -1,26 +1,5 @@
 [
  {
-  "action": "OPEN BUY part",
-  "detail": "US100|2026-12-07|5:01 am|BUY|REV H2 round $200 touch then close back -> reverse, from 4am size 0.009 at 26739.1 stop 26385.3 target 26933.4 | trade risk 49.41 AED",
-  "market": "US100",
-  "ok": true,
-  "t": "Mon 7 Dec 5:02 AM"
- },
- {
-  "action": "OPEN BUY rest",
-  "detail": "US100|2026-12-07|5:01 am|BUY|REV H2 round $200 touch then close back -> reverse, from 4am size 0.028 at 26738.9 stop 26385.3 | trade risk 49.41 AED",
-  "market": "US100",
-  "ok": true,
-  "t": "Mon 7 Dec 5:02 AM"
- },
- {
-  "action": "OPEN BUY part",
-  "detail": "USDJPY|2026-12-07|8:00 am|BUY|Heikin-Ashi 7am size 1200.0 at 160.898 stop 160.297 target 161.218 | trade risk 16.54 AED",
-  "market": "USDJPY",
-  "ok": true,
-  "t": "Mon 7 Dec 8:01 AM"
- },
- {
   "action": "target moved to fill + desk distance",
   "detail": "USDJPY|2026-12-07|8:00 am|BUY|Heikin-Ashi 7am 161.218 -> 161.215 ",
   "market": "USDJPY",
@@ -2798,5 +2777,26 @@
   "market": "OIL",
   "ok": true,
   "t": "Tue 22 Dec 11:03 AM"
+ },
+ {
+  "action": "OPEN BUY rest",
+  "detail": "GBPUSD|2026-12-22|12:00 pm|BUY|Layer 1 \u00b7 hedge funds crowded size 1800.0 at 1.27568 stop 1.26792 | trade risk 49.05 AED",
+  "market": "GBPUSD",
+  "ok": true,
+  "t": "Tue 22 Dec 12:01 PM"
+ },
+ {
+  "action": "OPEN BUY part",
+  "detail": "GBPUSD|2026-12-22|12:00 pm|BUY|Second trade \u00b7 small target, same side size 1800.0 at 1.27565 stop 1.26792 target 1.27682 | trade risk 49.05 AED",
+  "market": "GBPUSD",
+  "ok": true,
+  "t": "Tue 22 Dec 12:01 PM"
+ },
+ {
+  "action": "target moved to fill + desk distance",
+  "detail": "GBPUSD|2026-12-22|12:00 pm|BUY|Second trade \u00b7 small target, same side 1.27682 -> 1.27713 ",
+  "market": "GBPUSD",
+  "ok": true,
+  "t": "Tue 22 Dec 12:01 PM"
  }
 ]
