@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-22T02:42:14Z",
+ "generated": "2026-12-22T10:23:24Z",
  "trading_day": "2026-12-22",
  "advice_only": "Nothing here changes the live trader. A rule only goes live after Arslan says yes.",
  "method": "R = result / the trade's own first stop (approximate when closed in parts). Source: docs/demo_hist.json (Capital.com demo deals, AED) + docs/journal*.json (desk journals) since 2026-11-01.",
@@ -27,7 +27,8 @@
      "stopped": 12,
      "target hit": 4,
      "reversed": 3,
-     "lock": 2
+     "lock": 2,
+     "open": 2
     }
    },
    "lessons": [
@@ -49,10 +50,10 @@
    "cleared": []
   },
   "USD/JPY": {
-   "deals": 173,
-   "net_aed": -130.6,
-   "last7_aed": -1.1,
-   "pf": 0.78,
+   "deals": 176,
+   "net_aed": -121.3,
+   "last7_aed": 8.1,
+   "pf": 0.79,
    "avg_win": 4.3,
    "avg_loss": 10.7,
    "weekly_net": [
@@ -61,34 +62,34 @@
     8,
     -50,
     -146,
-    -1
+    8
    ],
    "desk": {
-    "trades": 100,
-    "net_R": -5.8,
+    "trades": 102,
+    "net_R": -5.3,
     "exits": {
-     "target": 30,
-     "be": 28,
+     "target": 31,
+     "be": 29,
      "eod": 18,
      "stopped": 14,
      "reversed": 9,
-     "open": 2
+     "open": 3
     }
    },
    "lessons": [
     {
      "id": "USD/JPY:first_stop",
      "kind": "first_stop",
-     "text": "14 of 100 trades hit the first stop",
+     "text": "14 of 102 trades hit the first stop",
      "first_seen": "2026-12-07",
      "last_seen": "2026-12-22",
      "status": "quiet this week",
      "quiet_since": "2026-12-18",
      "count": 14,
-     "of": 100,
+     "of": 102,
      "R": -14.0,
      "last7": 0,
-     "of7": 13
+     "of7": 15
     },
     {
      "id": "USD/JPY:payoff",
@@ -99,10 +100,10 @@
      "status": "still repeating",
      "quiet_since": null,
      "count": 55,
-     "of": 173,
+     "of": 176,
      "R": null,
      "last7": 6,
-     "of7": 18,
+     "of7": 21,
      "avg_win": 4.3,
      "avg_loss": 10.7
     }
@@ -130,7 +131,8 @@
     "exits": {
      "be": 36,
      "eod": 20,
-     "stopped": 2
+     "stopped": 2,
+     "open": 1
     }
    },
    "lessons": [
@@ -276,10 +278,10 @@
    "cleared": []
   },
   "GBP/USD": {
-   "deals": 54,
-   "net_aed": 125.1,
-   "last7_aed": 1.1,
-   "pf": 1.52,
+   "deals": 55,
+   "net_aed": 134.9,
+   "last7_aed": 10.9,
+   "pf": 1.56,
    "avg_win": 10.1,
    "avg_loss": 13.3,
    "weekly_net": [
@@ -288,32 +290,32 @@
     41,
     38,
     -10,
-    1
+    11
    ],
    "desk": {
-    "trades": 48,
-    "net_R": 4.6,
+    "trades": 49,
+    "net_R": 4.8,
     "exits": {
      "eod": 27,
-     "target": 11,
+     "target": 12,
      "stopped": 10,
-     "open": 3
+     "open": 4
     }
    },
    "lessons": [
     {
      "id": "GBP/USD:day_end_loss",
      "kind": "day_end_loss",
-     "text": "11 of 48 trades closed at day end at a loss",
+     "text": "11 of 49 trades closed at day end at a loss",
      "first_seen": "2026-12-07",
      "last_seen": "2026-12-22",
      "status": "still repeating",
      "quiet_since": null,
      "count": 11,
-     "of": 48,
+     "of": 49,
      "R": -5.7,
      "last7": 2,
-     "of7": 8
+     "of7": 9
     }
    ],
    "cleared": []
