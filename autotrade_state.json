@@ -1,15 +1,15 @@
 {
- "balance": 1842.31,
+ "balance": 1837.36,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-22",
-  "pl": 173.07,
+  "pl": 163.17,
   "start_balance": 1747.11,
   "start_equity": 1747.11,
   "stopped": false
  },
- "open_positions": 6,
- "open_risk_aed": 137.22,
+ "open_positions": 8,
+ "open_risk_aed": 153.83,
  "risk_usd": 13.614703880190607,
  "trades": {
   "GBPUSD|2026-12-18|12:00 pm|BUY|Layer 1 \u00b7 hedge funds crowded": {
@@ -433,6 +433,33 @@
    "side": "BUY",
    "state": "closed",
    "stop": 27641.8
+  },
+  "US100|2026-12-22|4:49 pm|SELL|J30 U8 only when vol high (>1.1)": {
+   "desk_price": 27498.1,
+   "market": "US100",
+   "opened_at": "Tue 22 Dec 4:50 PM",
+   "overnight": false,
+   "part": {
+    "id": "00000000-7ca3-3df7-0495-7fc60004511e",
+    "level": 27501.4,
+    "open": true,
+    "size": 0.003,
+    "tp": 27403.9
+   },
+   "part_x": 0.15,
+   "px_adj": 0.0,
+   "rest": {
+    "id": "00000000-7ca3-3e07-0495-7fc60004511e",
+    "level": 27500.9,
+    "open": true,
+    "size": 0.021,
+    "tp": null
+   },
+   "risk_aed": 16.61,
+   "risk_usd": 4.54,
+   "side": "SELL",
+   "state": "open",
+   "stop": 27686.6
   },
   "US500|2026-12-18|6:40 pm|BUY|S&P 9:40 am New York opening move": {
    "desk_price": 7198.7,
