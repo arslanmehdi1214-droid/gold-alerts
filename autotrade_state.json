@@ -1,15 +1,15 @@
 {
- "balance": 1792.78,
+ "balance": 1791.91,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-23",
-  "pl": 29.26,
+  "pl": 27.52,
   "start_balance": 1778.15,
   "start_equity": 1778.15,
   "stopped": false
  },
- "open_positions": 6,
- "open_risk_aed": 259.39,
+ "open_positions": 7,
+ "open_risk_aed": 275.59,
  "risk_usd": 13.614703880190607,
  "trades": {
   "BRENT|2026-12-22|5:01 pm|SELL|KFADE": {
@@ -366,6 +366,26 @@
    "side": "BUY",
    "state": "closed",
    "stop": 81.72
+  },
+  "OIL|2026-12-23|12:51 pm|SELL|Open \u00b1 \u00bd range": {
+   "desk_price": 82.22,
+   "market": "OIL",
+   "opened_at": "Wed 23 Dec 12:52 PM",
+   "overnight": false,
+   "part_x": 0.35,
+   "px_adj": 0.04,
+   "rest": {
+    "id": "00000000-7cab-5906-0495-7fc60004511e",
+    "level": 82.26,
+    "open": true,
+    "size": 2.1,
+    "tp": null
+   },
+   "risk_aed": 16.2,
+   "risk_usd": 4.54,
+   "side": "SELL",
+   "state": "open",
+   "stop": 84.32
   },
   "US100|2026-12-21|2:12 pm|BUY|REV H2 round $400 break, close beyond, then retest -> follow, from 1pm": {
    "desk_price": 28000.0,
