@@ -1,5 +1,5 @@
 {
- "updated": "Thu 24 Dec \u00b7 3:38 am",
+ "updated": "Thu 24 Dec \u00b7 3:39 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -20,9 +20,9 @@
    "feed_error": false,
    "state": "buy",
    "message": "BUY day \u2014 up to 2 BUY trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3624.5,
+   "price": 3623.33,
    "close_at": "12:50 am",
-   "change": -2.63,
+   "change": -3.8,
    "size": 0.1,
    "datr": 92.38,
    "open_now": 1,
@@ -102,10 +102,10 @@
     ],
     [
      "3:35 am",
-     3624.5,
+     3623.33,
      3627.09,
      3627.17,
-     3624.07
+     3623.19
     ]
    ],
    "history": [
@@ -1714,8 +1714,8 @@
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 161.814,
-   "change_pips": -3.2,
+   "price": 161.815,
+   "change_pips": -3.1,
    "atr_pips": 73.8,
    "entries": [],
    "spark": [
@@ -1763,9 +1763,9 @@
     ],
     [
      "3:35 am",
-     161.814,
      161.815,
-     161.816,
+     161.815,
+     161.824,
      161.81
     ]
    ],
@@ -5910,8 +5910,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": 7389.4,
-   "change": 2.0,
+   "price": 7389.9,
+   "change": 2.5,
    "entries": [],
    "spark": [
     [
@@ -6042,10 +6042,10 @@
     ],
     [
      "3:35 am",
-     7389.4,
+     7389.9,
      7395.4,
      7395.4,
-     7389.4
+     7388.8
     ]
    ],
    "journal": {
@@ -9251,8 +9251,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27899.3,
-   "change": -26.4,
+   "price": 27909.6,
+   "change": -16.1,
    "entries": [],
    "spark": [
     [
@@ -9383,10 +9383,10 @@
     ],
     [
      "3:35 am",
-     27899.3,
+     27909.6,
      27956.8,
      27956.8,
-     27898.6
+     27891.0
     ]
    ],
    "journal": {
@@ -11137,7 +11137,7 @@
      1.27515,
      1.27516,
      1.27517,
-     1.27514
+     1.27506
     ]
    ],
    "journal": {
@@ -13851,7 +13851,7 @@
     "source": "MT4 BRENT_WED_HOL_v118.mq4 (md5 133efd7d6bab7f1c8b835d3a46128c57), his run 4 Dec 2026. y1 = 2018-21, y2 = 2022-26. My Python replay of the desk port on his M1 file (not MT4): GF 102 closed trades +$10,785 (2018-21 +$2,566 / 2022-26 +$8,219), W5 103 closed +$4,483."
    },
    "state": "none",
-   "message": "Brent paper update failed at 3:38 am Dubai (FeedError: newest closed price bar (2:59 am Dubai) is 38 min old) \u2014 shows the last good update; retries every minute. (If this persists, the Capital.com epic 'OIL_BRENT' may be wrong - tell the Trading Dashboard chat.)",
+   "message": "Brent paper update failed at 3:39 am Dubai (FeedError: newest closed price bar (2:59 am Dubai) is 39 min old) \u2014 shows the last good update; retries every minute. (If this persists, the Capital.com epic 'OIL_BRENT' may be wrong - tell the Trading Dashboard chat.)",
    "price": 88.358,
    "change": 0.17,
    "entries": [],
