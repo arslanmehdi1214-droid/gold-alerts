@@ -1,14 +1,14 @@
 {
- "balance": 1739.86,
+ "balance": 1743.55,
  "balance_ccy": "AED",
  "day": {
   "date": "2026-12-23",
-  "pl": -98.68,
+  "pl": -91.3,
   "start_balance": 1778.15,
   "start_equity": 1778.15,
   "stopped": false
  },
- "open_positions": 8,
+ "open_positions": 6,
  "open_risk_aed": 244.59,
  "risk_usd": 13.614703880190607,
  "trades": {
@@ -732,16 +732,17 @@
    "part_x": 0.3,
    "px_adj": 0.0,
    "rest": {
+    "closed_by": "desk: day lock 2",
     "id": "00000000-7cac-6f6c-0495-7fc60004511e",
     "level": 161.812,
-    "open": true,
+    "open": false,
     "size": 8000.0,
     "tp": null
    },
    "risk_aed": 49.68,
    "risk_usd": 13.61,
    "side": "BUY",
-   "state": "open",
+   "state": "closed",
    "stop": 161.81
   },
   "USDJPY|2026-12-23|5:34 pm|BUY|Squeeze 4pm": {
@@ -760,16 +761,17 @@
    "part_x": 0.3,
    "px_adj": 0.0,
    "rest": {
+    "closed_by": "desk: day lock 2",
     "id": "00000000-7cac-f1c2-0495-7fc60004511e",
     "level": 161.827,
-    "open": true,
+    "open": false,
     "size": 7800.0,
     "tp": null
    },
    "risk_aed": 48.37,
    "risk_usd": 13.61,
    "side": "BUY",
-   "state": "open",
+   "state": "closed",
    "stop": 161.815
   },
   "USDJPY|2026-12-23|8:00 am|SELL|Heikin-Ashi 7am": {
