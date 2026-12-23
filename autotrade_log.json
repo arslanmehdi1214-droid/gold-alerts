@@ -1,26 +1,5 @@
 [
  {
-  "action": "OPEN BUY part",
-  "detail": "US100|2026-12-08|9:01 pm|BUY|US+10 H1 U2 only when vol high (>1.1) size 0.009 at 26591.3 stop 26241.5 target 26785.7 | trade risk 49.05 AED",
-  "market": "US100",
-  "ok": true,
-  "t": "Tue 8 Dec 9:02 PM"
- },
- {
-  "action": "OPEN BUY rest",
-  "detail": "US100|2026-12-08|9:01 pm|BUY|US+10 H1 U2 only when vol high (>1.1) size 0.028 at 26591.8 stop 26241.5 | trade risk 49.05 AED",
-  "market": "US100",
-  "ok": true,
-  "t": "Tue 8 Dec 9:02 PM"
- },
- {
-  "action": "close rest",
-  "detail": "OIL|2026-12-08|10:56 am|SELL|Yesterday's high/low (desk: close_now) ",
-  "market": "OIL",
-  "ok": true,
-  "t": "Tue 8 Dec 11:00 PM"
- },
- {
   "action": "close rest",
   "detail": "US500|2026-12-08|6:40 pm|BUY|S&P 9:40 am New York opening move (desk: eod) ",
   "market": "US500",
@@ -2798,5 +2777,26 @@
   "market": "USDJPY",
   "ok": true,
   "t": "Wed 23 Dec 4:32 PM"
+ },
+ {
+  "action": "sized down (free margin)",
+  "detail": "USDJPY|2026-12-23|5:34 pm|BUY|Squeeze 4pm: sized down to fit free margin: full size needs 1395.5 AED, 1524.4 AED free (leverage 30) | trade risk now 48.37 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Wed 23 Dec 5:35 PM"
+ },
+ {
+  "action": "OPEN BUY part",
+  "detail": "USDJPY|2026-12-23|5:34 pm|BUY|Squeeze 4pm size 3300.0 at 161.826 stop 161.613 target 161.896 | trade risk 48.37 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Wed 23 Dec 5:35 PM"
+ },
+ {
+  "action": "OPEN BUY rest",
+  "detail": "USDJPY|2026-12-23|5:34 pm|BUY|Squeeze 4pm size 7800.0 at 161.827 stop 161.613 | trade risk 48.37 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Wed 23 Dec 5:35 PM"
  }
 ]
