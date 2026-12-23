@@ -1,26 +1,5 @@
 [
  {
-  "action": "part closed on demo",
-  "detail": "US100|2026-12-08|3:10 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am",
-  "market": "US100",
-  "ok": true,
-  "t": "Tue 8 Dec 7:42 PM"
- },
- {
-  "action": "stop moved",
-  "detail": "US100|2026-12-08|3:10 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am to 26600.0 (stop to entry: each position at its own fill price)",
-  "market": "US100",
-  "ok": true,
-  "t": "Tue 8 Dec 7:43 PM"
- },
- {
-  "action": "rest closed on demo",
-  "detail": "US100|2026-12-08|3:10 pm|SELL|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am",
-  "market": "US100",
-  "ok": true,
-  "t": "Tue 8 Dec 9:02 PM"
- },
- {
   "action": "OPEN BUY part",
   "detail": "US100|2026-12-08|9:01 pm|BUY|US+10 H1 U2 only when vol high (>1.1) size 0.009 at 26591.3 stop 26241.5 target 26785.7 | trade risk 49.05 AED",
   "market": "US100",
@@ -2798,5 +2777,26 @@
   "market": "GBPUSD",
   "ok": true,
   "t": "Wed 23 Dec 1:42 PM"
+ },
+ {
+  "action": "close part",
+  "detail": "USDJPY|2026-12-23|8:00 am|SELL|Heikin-Ashi 7am (desk: reversed) ",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Wed 23 Dec 4:32 PM"
+ },
+ {
+  "action": "OPEN BUY part",
+  "detail": "USDJPY|2026-12-23|4:31 pm|BUY|Hourly squeeze 3pm size 3400.0 at 161.812 stop 161.608 target 161.891 | trade risk 49.68 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Wed 23 Dec 4:32 PM"
+ },
+ {
+  "action": "OPEN BUY rest",
+  "detail": "USDJPY|2026-12-23|4:31 pm|BUY|Hourly squeeze 3pm size 8000.0 at 161.812 stop 161.608 | trade risk 49.68 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Wed 23 Dec 4:32 PM"
  }
 ]
