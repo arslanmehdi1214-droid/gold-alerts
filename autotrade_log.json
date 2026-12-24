@@ -1,12 +1,5 @@
 [
  {
-  "action": "OPEN BUY rest",
-  "detail": "US100|2026-12-10|3:50 pm|BUY|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am size 0.03 at 26603.0 stop 26266.9 | trade risk 48.93 AED",
-  "market": "US100",
-  "ok": true,
-  "t": "Thu 10 Dec 3:51 PM"
- },
- {
   "action": "OPEN BUY part",
   "detail": "USDJPY|2026-12-10|5:00 pm|BUY|Squeeze 4pm size 3100.0 at 161.235 stop 161.006 target 161.314 | trade risk 49.75 AED",
   "market": "USDJPY",
@@ -2798,5 +2791,12 @@
   "market": "BRENT",
   "ok": true,
   "t": "Thu 24 Dec 9:01 PM"
+ },
+ {
+  "action": "skip",
+  "detail": "US100|2026-12-24|9:41 pm|SELL|US+10 H1 U2 only when vol high (>1.1): opposite trade still open (US100|2026-12-24|6:31 pm|BUY|US+10 F5 round $400 first touch from 7am break) - no BUY and SELL at the same time",
+  "market": "US100",
+  "ok": false,
+  "t": "Thu 24 Dec 9:42 PM"
  }
 ]
