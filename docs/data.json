@@ -61,7 +61,7 @@
    "actions_day": "2026-12-24",
    "feed_error": true,
    "state": "buy",
-   "message": "Price data incomplete at 1:45 am Dubai (newest closed minute bar is 180 min old) - the page shows the last good update; it retries every minute.",
+   "message": "Price data incomplete at 1:46 am Dubai (newest closed minute bar is 181 min old) - the page shows the last good update; it retries every minute.",
    "price": 3636.62,
    "close_at": "12:50 am",
    "change": 9.49,
@@ -3381,8 +3381,8 @@
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "sell",
    "message": "PAPER SELL day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close.",
-   "price": 161.952,
-   "change_pips": 10.6,
+   "price": 161.936,
+   "change_pips": 9.0,
    "atr_pips": 73.8,
    "entries": [
     {
@@ -5348,6 +5348,13 @@
      161.937,
      161.966,
      161.931
+    ],
+    [
+     "1:45 am",
+     161.936,
+     161.942,
+     161.961,
+     161.928
     ]
    ],
    "journal": {
@@ -19727,9 +19734,9 @@
    "mode": "calm",
    "regime": 0.468,
    "gap": 0.094,
-   "message": "PAPER BUY at 1.27705 (12:00 pm Dubai). Stop 1.27755, no target - it closes at 1:45 am Dubai. Stop now locked at 1.27755 (entry + 5 pips) since 6:33 pm Dubai. + Second trade closed (5:27 pm Dubai): +13.9 pips (target hit).",
-   "price": 1.279,
-   "change": 0.00392,
+   "message": "Closed at the day end (1:45 am Dubai): +17.7 pips. + Second trade closed (5:27 pm Dubai): +13.9 pips (target hit).",
+   "price": 1.27898,
+   "change": 0.0039,
    "entries": [
     {
      "time": "12:00 pm",
@@ -19748,16 +19755,16 @@
      "half": false,
      "part": 1.0,
      "size": "full",
-     "status": "open",
-     "exit": null,
-     "exit_time": null,
-     "pips": null,
-     "res": null,
-     "res_sized": null,
-     "r": null,
-     "live": 18.0,
+     "status": "eod",
+     "exit": 1.27897,
+     "exit_time": "1:45 am",
+     "pips": 17.7,
+     "res": 17.7,
+     "res_sized": 17.7,
+     "r": 0.23,
+     "live": null,
      "spread": 1.5,
-     "next": "Hold \u00b7 stop MOVED to 1.27755 (entry + 5 pips, locked) \u00b7 no target \u00b7 closes at 1:45 am Dubai"
+     "next": null
     },
     {
      "time": "12:00 pm",
@@ -21776,6 +21783,13 @@
      1.27898,
      1.27906,
      1.27896
+    ],
+    [
+     "1:45 am",
+     1.27898,
+     1.27897,
+     1.279,
+     1.27896
     ]
    ],
    "journal": {
@@ -21784,11 +21798,11 @@
     "trades": 31,
     "days": 100.0,
     "perday": 2.07,
-    "closed": 27,
-    "win": 44.4,
-    "inprofit": 81.5,
-    "pf": 2.04,
-    "net": 151.4,
+    "closed": 28,
+    "win": 42.9,
+    "inprofit": 82.1,
+    "pf": 2.17,
+    "net": 169.1,
     "rules": "v1.14",
     "direction": null,
     "green": 80.0
@@ -21817,16 +21831,16 @@
        "half": false,
        "part": 1.0,
        "size": "full",
-       "status": "open",
-       "exit": null,
-       "exit_time": null,
-       "pips": null,
-       "res": null,
-       "res_sized": null,
-       "r": null,
-       "live": 18.0,
+       "status": "eod",
+       "exit": 1.27897,
+       "exit_time": "1:45 am",
+       "pips": 17.7,
+       "res": 17.7,
+       "res_sized": 17.7,
+       "r": 0.23,
+       "live": null,
        "spread": 1.5,
-       "next": "Hold \u00b7 stop MOVED to 1.27755 (entry + 5 pips, locked) \u00b7 no target \u00b7 closes at 1:45 am Dubai"
+       "next": null
       },
       {
        "time": "12:00 pm",
@@ -21857,7 +21871,7 @@
        "next": null
       }
      ],
-     "final": false,
+     "final": true,
      "code": 1,
      "report": "2026-12-16",
      "mode": "calm",
