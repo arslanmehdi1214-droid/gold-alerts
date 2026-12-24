@@ -155,6 +155,8 @@ def broker_now(now):
 def broker_day(now):
     """Broker day = New York time + 7 h (the desk's day)."""
     return broker_now(now)[0].strftime('%Y-%m-%d')
+# 24 Dec 2026: holiday early closes, broker clock (New York + 7 h), 15 min before the exchange shuts (gold/oil 1:45 pm, US indices 1:15 pm, Brent ~2:00 pm New York).
+EARLY_CLOSE = {'2026-12-24': {'GOLD': (20, 30), 'OIL': (20, 30), 'US100': (20, 0), 'US500': (20, 0), 'BRENT': (20, 40)}}
 def day_end(code, bnow, winter):
     """Day-end close of each market on the broker clock (same as the desk)."""
     fri = bnow.weekday() == 4
@@ -165,6 +167,7 @@ def day_end(code, bnow, winter):
           'US500': (22, 30),
           'GBPUSD': (23, 45),                                            # 26 Oct: GBP/USD v1.04 closes everything at 23:45 broker
           'BRENT': (21, 30)}.get(code, (23, 0))                          # 6 Nov: Brent v1.04 closes everything at 21:30 broker (his spec's own fixed exit time, no fri/winter variation)
+    hm = min(hm, EARLY_CLOSE.get(bnow.strftime('%Y-%m-%d'), {}).get(code, hm))   # 24 Dec 2026: holiday early close - never later than the normal close
     return bnow.replace(hour=hm[0], minute=hm[1], second=0, microsecond=0)
 GROUPS = ({'US100', 'US500'},)                                           # moves together: one risk cap per group (Silver dropped 4 Nov)
 # 25 Nov 2026 (his call: #741 and #754 go live): the two overnight Nasdaq add-ons are journal + card entries of the Nasdaq desk (markets.US100.down3 / .wtirel,
