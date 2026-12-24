@@ -1,5 +1,5 @@
 {
- "updated": "Thu 24 Dec \u00b7 10:46 pm",
+ "updated": "Fri 25 Dec \u00b7 1:58 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -56,12 +56,18 @@
      "kind": "HOLD",
      "side": "BUY",
      "text": "HOLD - new BUY signal (G6 calmbuf) but 2 trades are already open and not all are up 1.25x their stop: do nothing"
+    },
+    {
+     "time": "12:50 am",
+     "kind": "CLOSE_ALL",
+     "side": "BUY",
+     "text": "END OF DAY - CLOSE ALL your gold trades now (2 open)"
     }
    ],
    "actions_day": "2026-12-24",
-   "feed_error": true,
+   "feed_error": false,
    "state": "buy",
-   "message": "Price data incomplete at 1:47 am Dubai (newest closed minute bar is 182 min old) - the page shows the last good update; it retries every minute.",
+   "message": "BUY day \u2014 up to 2 BUY trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
    "price": 3636.62,
    "close_at": "12:50 am",
    "change": 9.49,
@@ -80,15 +86,15 @@
      "half": false,
      "half_time": null,
      "size": 0.1,
-     "status": "open",
+     "status": "close_now",
      "first": true,
-     "exit": null,
-     "exit_time": null,
-     "pnl": null,
-     "pnl_oz": null,
+     "exit": 3636.62,
+     "exit_time": "12:50 am",
+     "pnl": 8.99,
+     "pnl_oz": 8.99,
      "size_x": 1.0,
      "rwf": null,
-     "next": "Hold to the stop 3580.94 or the day-end close \u00b7 no half-close",
+     "next": null,
      "late": false
     },
     {
@@ -102,15 +108,15 @@
      "half": false,
      "half_time": null,
      "size": 0.1,
-     "status": "open",
+     "status": "close_now",
      "first": false,
-     "exit": null,
-     "exit_time": null,
-     "pnl": null,
-     "pnl_oz": null,
+     "exit": 3636.62,
+     "exit_time": "12:50 am",
+     "pnl": 1.44,
+     "pnl_oz": 0.96,
      "size_x": 1.5,
      "rwf": null,
-     "next": "Hold to the stop 3588.97 or the day-end close \u00b7 no half-close \u00b7 size x1.5",
+     "next": null,
      "late": false
     }
    ],
@@ -1782,11 +1788,11 @@
      "state": "buy",
      "entries": 2,
      "stopped": 0,
-     "eod": 0,
-     "running": 2,
+     "eod": 2,
+     "running": 0,
      "rw": 0,
      "rd": 0,
-     "pnl": null
+     "pnl": 10.43
     },
     {
      "date": "2026-12-23",
@@ -1984,8 +1990,8 @@
     "days": 98.3,
     "perday": 1.63,
     "avg_pnl": 5.21,
-    "closed": 94,
-    "total_pnl_01": 48.99
+    "closed": 96,
+    "total_pnl_01": 50.04
    }
   },
   "SILVER": {
@@ -3381,8 +3387,8 @@
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "sell",
    "message": "PAPER SELL day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close.",
-   "price": 161.941,
-   "change_pips": 9.5,
+   "price": 161.898,
+   "change_pips": 5.2,
    "atr_pips": 73.8,
    "entries": [
     {
@@ -5351,10 +5357,24 @@
     ],
     [
      "1:45 am",
-     161.941,
+     161.903,
      161.942,
-     161.961,
-     161.928
+     161.974,
+     161.902
+    ],
+    [
+     "1:50 am",
+     161.925,
+     161.902,
+     161.965,
+     161.889
+    ],
+    [
+     "1:55 am",
+     161.898,
+     161.922,
+     161.922,
+     161.885
     ]
    ],
    "journal": {
@@ -8202,7 +8222,7 @@
     }
    ],
    "feed_error": false,
-   "live_spread_pips": 1.2,
+   "live_spread_pips": 2.2,
    "history_note": "history to 2026-12-23 (300 days)"
   },
   "OIL": {
@@ -19735,8 +19755,8 @@
    "regime": 0.468,
    "gap": 0.094,
    "message": "Closed at the day end (1:45 am Dubai): +17.7 pips. + Second trade closed (5:27 pm Dubai): +13.9 pips (target hit).",
-   "price": 1.27899,
-   "change": 0.00391,
+   "price": 1.27867,
+   "change": 0.00359,
    "entries": [
     {
      "time": "12:00 pm",
@@ -21786,10 +21806,24 @@
     ],
     [
      "1:45 am",
-     1.27899,
+     1.27895,
      1.27897,
      1.279,
-     1.27896
+     1.27894
+    ],
+    [
+     "1:50 am",
+     1.2791,
+     1.27893,
+     1.27913,
+     1.27885
+    ],
+    [
+     "1:55 am",
+     1.27867,
+     1.27911,
+     1.27911,
+     1.27867
     ]
    ],
    "journal": {
