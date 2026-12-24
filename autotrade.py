@@ -27,6 +27,7 @@ LOG_FILE = os.path.join(HERE, 'autotrade_log.json')
 CLOSE_FILE = os.path.join(HERE, 'docs', 'close_log.json')   # 12 Dec: why each demo position closed (deal id -> reason), for the Activity tab; recording only
 PORTAL = os.path.join(HERE, 'docs', 'data.json')
 DEMO_BASE = 'https://demo-api-capital.backend-capital.com'
+HOLIDAY_FILE = os.path.join(HERE, 'holidays.json')          # 24 Dec 2026: market holidays and early closes (re-read every minute; rules at the top of that file)
 CONFIG_FILE = os.path.join(HERE, 'autotrade_config.json')   # {"on": true, "risk_aed": 20, "max_age_min": 5, "split": true} - edit this file to switch off / resize
 def _cfg():
     try:
@@ -84,7 +85,7 @@ class Demo:
         for p in r.json().get('positions', []):
             q = p.get('position', {}); m = p.get('market', {})
             out[q.get('dealId')] = dict(epic=m.get('epic'), size=q.get('size'), level=q.get('level'), direction=q.get('direction'),
-                                        stop=q.get('stopLevel'), profit=q.get('profitLevel'), bid=m.get('bid'), offer=m.get('offer'),
+                                        stop=q.get('stopLevel'), profit=q.get('profitLevel'), bid=m.get('bid'), offer=m.get('offer'), status=m.get('marketStatus'),
                                         created=q.get('createdDateUTC'), ref=q.get('dealReference'), leverage=q.get('leverage'))
         return out
     def account(self):
@@ -106,6 +107,12 @@ class Demo:
             self.rules[epic] = dict(min=mn, inc=inc, dp=int(dp) if dp is not None else 5, bid=sn.get('bid'), offer=sn.get('offer'),
                                     status=sn.get('marketStatus'), contract=max(1.0, _num(ins.get('contractSize'), 1.0)), lev=lev)
         return self.rules[epic]
+    def market_status(self, epic):
+        """Capital.com's own open/shut flag right now (market_rules is cached, so it cannot be used for this). None = not known."""
+        try:
+            r = self.req('GET', '/api/v1/markets/' + epic)
+            return ((r.json().get('snapshot') or {}).get('marketStatus')) if r.status_code == 200 else None
+        except Exception: return None
     def _pace(self):                                               # opening orders: max one per 0.1 s (Capital.com limit) -> keep 0.25 s
         w = 0.25 - (time.time() - self.last_order)
         if w > 0: time.sleep(w)
@@ -157,6 +164,42 @@ def broker_day(now):
     return broker_now(now)[0].strftime('%Y-%m-%d')
 # 24 Dec 2026: holiday early closes, broker clock (New York + 7 h), 15 min before the exchange shuts (gold/oil 1:45 pm, US indices 1:15 pm, Brent ~2:00 pm New York).
 EARLY_CLOSE = {'2026-12-24': {'GOLD': (20, 30), 'OIL': (20, 30), 'US100': (20, 0), 'US500': (20, 0), 'BRENT': (20, 40)}}
+# 24 Dec 2026: HOLIDAY CALENDAR. holidays.json lists full closures and early closes per market; a day that is not listed is a normal day.
+# If the file is missing or broken the last good copy is used, else this built-in safety copy.
+HOL_SAFETY = {'2026-12-25': dict(name='Christmas Day', shut=set(MARKETS), close={}), '2027-01-01': dict(name="New Year's Day", shut=set(MARKETS), close={})}
+_HOL = dict(sig=None, days=HOL_SAFETY, until=None, bad=None)
+def _read_holidays(txt):
+    """holidays.json text -> ({date: {name, shut, close (broker clock, margin taken off)}}, covers_until, [entries left out])"""
+    J = json.loads(txt); margin = int(J.get('margin_min', 15)); out, bad = {}, []
+    if not 0 <= margin <= 60: raise ValueError('margin_min')
+    for day, h in J['days'].items():
+        try:
+            dt.datetime.strptime(day, '%Y-%m-%d'); shut = set(h.get('shut') or []); shut = set(MARKETS) if 'ALL' in shut else shut; close = {}
+            for code, t in (h.get('closes_ny') or {}).items():
+                ny = dt.datetime.strptime(t, '%H:%M')
+                if not 8 <= ny.hour <= 16: raise ValueError(f'{code} {t}')     # New York 8:00 am - 4:59 pm only: a typo can never cost a trading day
+                b = ny + dt.timedelta(hours=7) - dt.timedelta(minutes=margin); close[code] = (b.hour, b.minute)
+            if not (shut | set(close)) <= set(MARKETS): raise ValueError('unknown market')
+            out[day] = dict(name=str(h.get('name') or 'holiday'), shut=shut, close=close)
+        except Exception as ex: bad.append(f'{day}: {ex}')
+    return out, J.get('covers_until'), bad
+def holidays():
+    try:
+        try: s = os.stat(HOLIDAY_FILE)
+        except OSError: _HOL['sig'] = None; raise                       # missing for a moment (git pull): read again as soon as it is back
+        sig = (s.st_mtime_ns, s.st_size)
+        if sig != _HOL['sig']:
+            _HOL['sig'] = sig
+            with open(HOLIDAY_FILE) as f: days, until, bad = _read_holidays(f.read())
+            _HOL.update(days=dict(HOL_SAFETY, **days), until=until, bad='; '.join(bad) or None)
+    except Exception as ex: _HOL['bad'] = f'file not read ({type(ex).__name__}) - using the last good copy'
+    return _HOL['days']
+def holiday(code, bday):
+    """(name, shut all day?, early close or None) of a market on a broker day; None on a normal day."""
+    h = holidays().get(bday)
+    if not h or not (code in h['shut'] or code in h['close']): return None
+    return h['name'], code in h['shut'], h['close'].get(code)
+SHUT_NOW = ('CLOSED', 'OFFLINE', 'SUSPENDED')                             # Capital.com marketStatus values that mean "shut"; anything else = carry on as always
 def day_end(code, bnow, winter):
     """Day-end close of each market on the broker clock (same as the desk)."""
     fri = bnow.weekday() == 4
@@ -168,6 +211,8 @@ def day_end(code, bnow, winter):
           'GBPUSD': (23, 45),                                            # 26 Oct: GBP/USD v1.04 closes everything at 23:45 broker
           'BRENT': (21, 30)}.get(code, (23, 0))                          # 6 Nov: Brent v1.04 closes everything at 21:30 broker (his spec's own fixed exit time, no fri/winter variation)
     hm = min(hm, EARLY_CLOSE.get(bnow.strftime('%Y-%m-%d'), {}).get(code, hm))   # 24 Dec 2026: holiday early close - never later than the normal close
+    h = holiday(code, bnow.strftime('%Y-%m-%d'))                                 # holiday calendar: early close (never later than the normal close) or shut all day
+    if h: hm = (0, 0) if h[1] else min(hm, h[2])
     return bnow.replace(hour=hm[0], minute=hm[1], second=0, microsecond=0)
 GROUPS = ({'US100', 'US500'},)                                           # moves together: one risk cap per group (Silver dropped 4 Nov)
 # 25 Nov 2026 (his call: #741 and #754 go live): the two overnight Nasdaq add-ons are journal + card entries of the Nasdaq desk (markets.US100.down3 / .wtirel,
@@ -202,7 +247,7 @@ def overnight_rows(m):
 def overnight_deadline(entry_day, code):
     """Watchdog deadline of an overnight trade: the next trading (week)day's day-end close + 2 min, on the broker clock."""
     d = dt.datetime.strptime(entry_day, '%Y-%m-%d') + dt.timedelta(days=1)
-    while d.weekday() >= 5: d += dt.timedelta(days=1)
+    while d.weekday() >= 5 or (holiday(code, d.strftime('%Y-%m-%d')) or (0, False))[1]: d += dt.timedelta(days=1)   # skips weekends and days the market is shut
     return day_end(code, d, False) + dt.timedelta(minutes=2)
 def group_of(code): return next((g for g in GROUPS if code in g), {code})
 # 14 Dec 2026: Capital.com's leverage on this demo account dropped (11 Dec: 200 on every market; 14 Dec new trades: GOLD 20, USDJPY/GBPUSD 30),
@@ -370,6 +415,15 @@ def run_once(api=None, portal=PORTAL, now=None):
                 last = seen_u.get(did)
                 if last is None or (now - dt.datetime.fromisoformat(last)).total_seconds() >= 3600:
                     seen_u[did] = now.isoformat(); note('ALL', 'untracked position on demo (not ours / merged?) - left alone', f"{did} {p.get('epic')} {p.get('direction')} {p.get('size')}", False)
+        # 24 Dec 2026: holiday calendar reminders (log only) - once a week when the calendar runs out soon, once a day when an entry can't be read
+        holidays(); cal = st.setdefault('calendar', {}); until = _HOL['until']
+        if until and today > (dt.datetime.strptime(until, '%Y-%m-%d') - dt.timedelta(days=45)).strftime('%Y-%m-%d') and cal.get('due', '') <= today:
+            cal['due'] = (dt.datetime.strptime(today, '%Y-%m-%d') + dt.timedelta(days=7)).strftime('%Y-%m-%d'); note('ALL', 'holiday calendar needs the next year', f'holidays.json ends on {until}', False)
+        if _HOL['bad'] and cal.get('bad') != today: cal['bad'] = today; note('ALL', 'holiday calendar problem', _HOL['bad'][:200], False)
+        def shut_now(d): return (live.get(d['id']) or {}).get('status') in SHUT_NOW
+        def hourly(tr, what, detail):                              # the same "market shut" message at most once an hour per trade
+            last = tr.get('shut_note')
+            if last is None or (now - dt.datetime.fromisoformat(last)).total_seconds() >= 3600: tr['shut_note'] = now.isoformat(); note(tr['market'], what, detail, False)
         closes, opens, moves, leg_retries = [], [], [], []
         RETRY_MIN = float(C.get('retry_minutes', 5))
         seen = set(); counted = set(); open_keys = set()
@@ -426,7 +480,7 @@ def run_once(api=None, portal=PORTAL, now=None):
                 continue
             if k.split('|')[1] < today: closes.append((k, tr, 'left over from an earlier day')); continue
             end = day_end(tr['market'], bnow, winter)
-            if bnow >= end + dt.timedelta(minutes=2): closes.append((k, tr, f'watchdog: past day-end {end:%I:%M %p} broker')); continue
+            if bnow >= end + dt.timedelta(minutes=2): hd = holiday(tr['market'], today); closes.append((k, tr, f'watchdog: past day-end {end:%I:%M %p} broker' + (f' (holiday hours: {hd[0]})' if hd else ''))); continue
             if k in seen:
                 if tr.get('missing'): tr['missing'] = 0
                 continue
@@ -439,7 +493,15 @@ def run_once(api=None, portal=PORTAL, now=None):
             for role in ('part', 'rest'):
                 d = tr.get(role)
                 if d and d.get('open') and (k, role) not in done_c:
+                    shut = d['id'] in live and shut_now(d)             # 24 Dec 2026: market shut at Capital.com -> keep the trade on our books, close it the minute it reopens
+                    if shut:
+                        last = d.get('shut_try')                    # (still tried every 10 min in case the flag is wrong, and only believed when the position is really gone)
+                        if last is not None and (now - dt.datetime.fromisoformat(last)).total_seconds() < 600: continue
+                        d['shut_try'] = now.isoformat()
                     ok, msg = api.close(d['id']) if d['id'] in live else (True, 'already gone')
+                    if shut:
+                        ok = ok and d['id'] not in api.positions()
+                        if not ok: hourly(T[k], 'market shut - close waits', f'{k} ({why}): closes as soon as Capital.com reopens the market'); continue
                     if ok: T[k][role]['open'] = False; T[k][role]['closed_by'] = why; done_c.add((k, role)); closed(k, tr, role, d, why)
                     note(tr['market'], f'close {role}', f'{k} ({why}) {"" if ok else msg}', ok)
             if not any((T[k].get(r) or {}).get('open') for r in ('part', 'rest')): T[k]['state'] = 'closed'
@@ -449,6 +511,7 @@ def run_once(api=None, portal=PORTAL, now=None):
             rules = api.market_rules(MARKETS[tr['market']]['epic']); s = rnd_px(want + float(T[k].get('px_adj') or 0), rules); ok_all = True
             for role in ('part', 'rest'):
                 d = T[k].get(role)
+                if d and d.get('open') and shut_now(d): ok_all = False; hourly(T[k], 'market shut - stop move waits', k); continue
                 if d and d.get('open'):
                     s_d = rnd_px(d['level'], rules) if (be and d.get('level') is not None) else s   # 22 Oct: stop to entry = this position's REAL fill, not the desk price
                     ok, msg = api.set_stop(d['id'], s_d, d.get('tp'))
@@ -503,7 +566,9 @@ def run_once(api=None, portal=PORTAL, now=None):
         for code, cfg, e, k in opens[:MAX_NEW_PER_PASS]:
             prev = T.get(k) or {}
             if n_open >= MAX_OPEN_TOTAL: skip(code, k, 'too many open positions'); continue
-            if not e.get('_overnight') and bnow >= day_end(code, bnow, winter): skip(code, k, 'after the day-end close'); continue
+            hd = holiday(code, today)
+            if hd and hd[1]: skip(code, k, f'market shut all day ({hd[0]})'); continue
+            if not e.get('_overnight') and bnow >= day_end(code, bnow, winter): skip(code, k, 'after the day-end close' + (f' (holiday hours: {hd[0]})' if hd else '')); continue
             if st['day'].get('stopped'): skip(code, k, f'daily loss stop (day P/L {st["day"].get("pl")} AED)'); continue
             # 13 Dec 2026 (his 10 Dec rule): no BUY and SELL open at the same time in one market. Closes run first in this same pass,
             # so a desk REVERSE (old trade closed, new one opened) still goes through; only a new trade AGAINST a still-open one is skipped.
@@ -512,6 +577,10 @@ def run_once(api=None, portal=PORTAL, now=None):
                 opp = next((k2 for k2, t2 in T.items() if t2.get('market') == code and t2.get('state') == 'open' and t2.get('side') != want_side
                             and any((t2.get(r) or {}).get('open') for r in ('part', 'rest'))), None)
                 if opp: skip(code, k, f'opposite trade still open ({opp}) - no BUY and SELL at the same time'); continue
+            if getattr(api, 'market_status', None) is not None and api.market_status(cfg['epic']) in SHUT_NOW:   # surprise closure: no order is sent, looks again next minute
+                T[k] = dict(market=code, state='retry', why='market shut at Capital.com', at=stamp, since=prev.get('since') or now.isoformat(), tries=prev.get('tries', 0))
+                if not prev: note(code, 'market shut - not opened', f'{k}: Capital.com says the market is shut - looks again for {RETRY_MIN:g} min', False)
+                continue
             rules = api.market_rules(cfg['epic']); pl = plan(code, cfg, e, rules)
             if pl is None: skip(code, k, 'zero stop distance'); continue
             if pl['real_aed'] > REAL_X * pl['target_aed']:
@@ -586,6 +655,7 @@ def run_once(api=None, portal=PORTAL, now=None):
                 note(code, 'will retry leg', f'{k} {role}: again next minute for up to {RETRY_MIN:g} min', False)
         # 14 Dec 2026: retry a refused leg of a trade that is already open (USDJPY 12:28 pm desk time: part opened, rest refused)
         for code, cfg, e, k in leg_retries:
+            if holiday(code, today) and bnow >= day_end(code, bnow, winter): T[k].pop('retry_leg'); continue   # holiday hours: nothing opens after the early close
             tr = T[k]; L = tr['retry_leg']; mins = (now - dt.datetime.fromisoformat(L['since'])).total_seconds() / 60
             if mins > RETRY_MIN or L['tries'] > 1 + int(RETRY_MIN):
                 note(code, 'retry ended', f"{k} {L['role']}: {RETRY_MIN:g} min of retries used", False); tr.pop('retry_leg'); continue

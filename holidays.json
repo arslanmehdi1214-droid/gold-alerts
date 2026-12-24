@@ -1,0 +1,165 @@
+{
+ "_read_me": [
+  "Holiday calendar of the demo auto-trader. autotrade.py re-reads this file every minute.",
+  "shut = markets closed the whole day (ALL = all seven). closes_ny = the time the market really closes that day, New York time, 24 h.",
+  "The trader closes margin_min minutes before closes_ny, and never later than its normal close. Dates not listed are normal days.",
+  "Capital.com posts each month's changes on its help pages (Changes to trading hours, times in UTC) about a week before the month starts: check them monthly, correct the dates here and set status to confirmed.",
+  "Move covers_until forward when a new year is added. The trader writes a reminder in its log once a week from 45 days before that date."
+ ],
+ "margin_min": 15,
+ "covers_until": "2027-12-31",
+ "days": {
+  "2026-12-25": {
+   "name": "Christmas Day",
+   "shut": [
+    "ALL"
+   ],
+   "status": "confirmed",
+   "source": "Capital.com notice Dec 2026"
+  },
+  "2026-12-31": {
+   "name": "New Year's Eve",
+   "closes_ny": {
+    "BRENT": "15:00"
+   },
+   "status": "confirmed",
+   "source": "Capital.com notice Dec 2026"
+  },
+  "2027-01-01": {
+   "name": "New Year's Day",
+   "shut": [
+    "ALL"
+   ],
+   "status": "confirmed",
+   "source": "Capital.com notice Jan 2027"
+  },
+  "2027-01-18": {
+   "name": "Martin Luther King Day",
+   "closes_ny": {
+    "GOLD": "14:30",
+    "OIL": "14:30",
+    "US100": "16:00",
+    "US500": "16:00"
+   },
+   "status": "confirmed",
+   "source": "Capital.com notice Jan 2027"
+  },
+  "2027-02-15": {
+   "name": "Presidents Day",
+   "closes_ny": {
+    "GOLD": "14:30",
+    "OIL": "14:30",
+    "US100": "16:00",
+    "US500": "16:00"
+   },
+   "status": "expected",
+   "source": "exchange calendar 2027 + Capital.com's own hours on the same holiday in 2026; Capital.com's 2027 notice not out yet"
+  },
+  "2027-03-26": {
+   "name": "Good Friday",
+   "shut": [
+    "GOLD",
+    "OIL",
+    "US100",
+    "US500",
+    "BRENT"
+   ],
+   "status": "expected",
+   "source": "CME, NYSE and ICE calendars 2027; Capital.com's 2027 notice not out yet (currencies assumed open)"
+  },
+  "2027-05-31": {
+   "name": "Memorial Day",
+   "closes_ny": {
+    "GOLD": "14:30",
+    "OIL": "14:30",
+    "US100": "16:00",
+    "US500": "16:00",
+    "BRENT": "13:30"
+   },
+   "status": "expected",
+   "source": "exchange calendar 2027 + Capital.com's own hours on the same holiday in 2026; Capital.com's 2027 notice not out yet"
+  },
+  "2027-06-18": {
+   "name": "Juneteenth (observed)",
+   "closes_ny": {
+    "GOLD": "13:00",
+    "OIL": "13:00",
+    "US100": "16:00",
+    "US500": "16:00",
+    "BRENT": "13:30"
+   },
+   "status": "expected",
+   "source": "exchange calendar 2027 + Capital.com's own hours on the same holiday in 2026; Capital.com's 2027 notice not out yet"
+  },
+  "2027-07-05": {
+   "name": "Independence Day (observed)",
+   "closes_ny": {
+    "GOLD": "14:30",
+    "OIL": "14:30",
+    "US100": "16:00",
+    "US500": "16:00",
+    "BRENT": "13:30"
+   },
+   "status": "expected",
+   "source": "exchange calendar 2027 + Capital.com's own hours on the same holiday in 2026; Capital.com's 2027 notice not out yet"
+  },
+  "2027-09-06": {
+   "name": "Labor Day",
+   "closes_ny": {
+    "GOLD": "14:30",
+    "OIL": "14:30",
+    "US100": "16:00",
+    "US500": "16:00",
+    "BRENT": "13:30"
+   },
+   "status": "expected",
+   "source": "exchange calendar 2027 + Capital.com's own hours on the same holiday in 2026; Capital.com's 2027 notice not out yet"
+  },
+  "2027-11-25": {
+   "name": "Thanksgiving",
+   "closes_ny": {
+    "GOLD": "14:30",
+    "OIL": "14:30",
+    "US100": "16:00",
+    "US500": "16:00",
+    "BRENT": "13:30"
+   },
+   "status": "expected",
+   "source": "exchange calendar 2027 + Capital.com's own hours on the same holiday in 2026; Capital.com's 2027 notice not out yet"
+  },
+  "2027-11-26": {
+   "name": "Day after Thanksgiving",
+   "closes_ny": {
+    "GOLD": "14:45",
+    "OIL": "14:45",
+    "US100": "16:00",
+    "US500": "16:00",
+    "BRENT": "15:00"
+   },
+   "status": "expected",
+   "source": "exchange calendar 2027 + Capital.com's own hours on the same holiday in 2026; Capital.com's 2027 notice not out yet"
+  },
+  "2027-12-24": {
+   "name": "Christmas (observed)",
+   "shut": [
+    "GOLD",
+    "OIL",
+    "US100",
+    "US500"
+   ],
+   "closes_ny": {
+    "BRENT": "08:00"
+   },
+   "status": "expected",
+   "source": "CME, NYSE and ICE calendars 2027; Capital.com's 2027 notice not out yet (currencies assumed open)"
+  },
+  "2027-12-31": {
+   "name": "New Year's Eve",
+   "closes_ny": {
+    "BRENT": "15:00"
+   },
+   "status": "expected",
+   "source": "exchange calendar 2027 + Capital.com's own hours on the same holiday in 2026; Capital.com's 2027 notice not out yet"
+  }
+ }
+}
