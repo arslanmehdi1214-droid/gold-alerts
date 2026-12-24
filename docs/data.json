@@ -61,7 +61,7 @@
    "actions_day": "2026-12-24",
    "feed_error": true,
    "state": "buy",
-   "message": "Price data incomplete at 10:49 pm Dubai (newest closed minute bar is 4 min old) - the page shows the last good update; it retries every minute.",
+   "message": "Price data incomplete at 10:50 pm Dubai (newest closed minute bar is 5 min old) - the page shows the last good update; it retries every minute.",
    "price": 3636.62,
    "close_at": "12:50 am",
    "change": 9.49,
@@ -3381,8 +3381,8 @@
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "sell",
    "message": "PAPER SELL day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close.",
-   "price": 161.878,
-   "change_pips": 3.2,
+   "price": 161.88,
+   "change_pips": 3.4,
    "atr_pips": 73.8,
    "entries": [
     {
@@ -5099,7 +5099,7 @@
     ],
     [
      "10:45 pm",
-     161.878,
+     161.88,
      161.869,
      161.883,
      161.868
@@ -10997,7 +10997,7 @@
    "cost_note": "Results are index points per trade after 0.8 points of cost (Capital.com spread + slippage).",
    "net_label": "Net points (v1.12 rules)",
    "state": "buy",
-   "message": "S&P paper update failed at 10:49 pm Dubai (FeedError: newest closed price bar (10:14 pm Dubai) is 34 min old) \u2014 shows the last good update; retries every minute.",
+   "message": "S&P paper update failed at 10:50 pm Dubai (FeedError: newest closed price bar (10:14 pm Dubai) is 35 min old) \u2014 shows the last good update; retries every minute.",
    "price": 7427.3,
    "change": 39.9,
    "entries": [
@@ -16058,7 +16058,7 @@
    "cost_note": "Results are index points for the whole trade at its v1.02 size (sells \u2153, the 25% / 15% part included), after a fixed 1.8-point spread (as in the MT4 test; entry, stop and part levels use it too). Capital.com's live spread is shown for reference only.",
    "net_label": "Net points (v1.02 rules)",
    "state": "sell",
-   "message": "Nasdaq paper update failed at 10:49 pm Dubai (FeedError: newest closed price bar (10:14 pm Dubai) is 34 min old) \u2014 shows the last good update; retries every minute.",
+   "message": "Nasdaq paper update failed at 10:50 pm Dubai (FeedError: newest closed price bar (10:14 pm Dubai) is 35 min old) \u2014 shows the last good update; retries every minute.",
    "price": 27975.0,
    "change": 49.3,
    "entries": [
@@ -19485,8 +19485,8 @@
    "regime": 0.468,
    "gap": 0.094,
    "message": "PAPER BUY at 1.27705 (12:00 pm Dubai). Stop 1.27755, no target - it closes at 1:45 am Dubai. Stop now locked at 1.27755 (entry + 5 pips) since 6:33 pm Dubai. + Second trade closed (5:27 pm Dubai): +13.9 pips (target hit).",
-   "price": 1.27978,
-   "change": 0.0047,
+   "price": 1.27977,
+   "change": 0.00469,
    "entries": [
     {
      "time": "12:00 pm",
@@ -19512,7 +19512,7 @@
      "res": null,
      "res_sized": null,
      "r": null,
-     "live": 25.8,
+     "live": 25.7,
      "spread": 1.5,
      "next": "Hold \u00b7 stop MOVED to 1.27755 (entry + 5 pips, locked) \u00b7 no target \u00b7 closes at 1:45 am Dubai"
     },
@@ -21284,10 +21284,10 @@
     ],
     [
      "10:45 pm",
-     1.27978,
+     1.27977,
      1.27994,
      1.28001,
-     1.27977
+     1.27974
     ]
    ],
    "journal": {
@@ -21336,7 +21336,7 @@
        "res": null,
        "res_sized": null,
        "r": null,
-       "live": 25.8,
+       "live": 25.7,
        "spread": 1.5,
        "next": "Hold \u00b7 stop MOVED to 1.27755 (entry + 5 pips, locked) \u00b7 no target \u00b7 closes at 1:45 am Dubai"
       },
