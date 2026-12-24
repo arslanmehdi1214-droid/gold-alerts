@@ -1,12 +1,5 @@
 [
  {
-  "action": "rest closed on demo",
-  "detail": "US100|2026-12-10|3:50 pm|BUY|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am",
-  "market": "US100",
-  "ok": true,
-  "t": "Thu 10 Dec 5:32 PM"
- },
- {
   "action": "part closed on demo",
   "detail": "USDJPY|2026-12-10|9:00 am|BUY|HAM (Heikin-Ashi, 2nd hour)",
   "market": "USDJPY",
@@ -2798,5 +2791,12 @@
   "market": "GOLD",
   "ok": true,
   "t": "Thu 24 Dec 10:32 PM"
+ },
+ {
+  "action": "close rest",
+  "detail": "BRENT|2026-12-24|9:00 pm|BUY|Rule F \u00b7 day before holiday (buy) (watchdog: past day-end 08:40 PM broker) ",
+  "market": "BRENT",
+  "ok": true,
+  "t": "Thu 24 Dec 10:42 PM"
  }
 ]
