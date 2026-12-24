@@ -1,33 +1,5 @@
 [
  {
-  "action": "OPEN BUY part",
-  "detail": "USDJPY|2026-12-10|5:00 pm|BUY|Squeeze 4pm size 3100.0 at 161.235 stop 161.006 target 161.314 | trade risk 49.75 AED",
-  "market": "USDJPY",
-  "ok": true,
-  "t": "Thu 10 Dec 5:01 PM"
- },
- {
-  "action": "OPEN BUY rest",
-  "detail": "USDJPY|2026-12-10|5:00 pm|BUY|Squeeze 4pm size 7300.0 at 161.235 stop 161.006 | trade risk 49.75 AED",
-  "market": "USDJPY",
-  "ok": true,
-  "t": "Thu 10 Dec 5:01 PM"
- },
- {
-  "action": "part closed on demo",
-  "detail": "US100|2026-12-10|3:50 pm|BUY|REV US+10 H2 round $200 break, close beyond, then retest -> follow, from 4am",
-  "market": "US100",
-  "ok": true,
-  "t": "Thu 10 Dec 5:30 PM"
- },
- {
-  "action": "part closed on demo",
-  "detail": "USDJPY|2026-12-10|5:00 pm|BUY|Squeeze 4pm",
-  "market": "USDJPY",
-  "ok": true,
-  "t": "Thu 10 Dec 5:30 PM"
- },
- {
   "action": "rest closed on demo",
   "detail": "USDJPY|2026-12-10|5:00 pm|BUY|Squeeze 4pm",
   "market": "USDJPY",
@@ -2798,5 +2770,33 @@
   "market": "US100",
   "ok": false,
   "t": "Thu 24 Dec 9:42 PM"
+ },
+ {
+  "action": "close part",
+  "detail": "US100|2026-12-24|6:31 pm|BUY|US+10 F5 round $400 first touch from 7am break (watchdog: past day-end 08:00 PM broker) ",
+  "market": "US100",
+  "ok": true,
+  "t": "Thu 24 Dec 10:02 PM"
+ },
+ {
+  "action": "close rest",
+  "detail": "US100|2026-12-24|6:31 pm|BUY|US+10 F5 round $400 first touch from 7am break (watchdog: past day-end 08:00 PM broker) ",
+  "market": "US100",
+  "ok": true,
+  "t": "Thu 24 Dec 10:02 PM"
+ },
+ {
+  "action": "close rest",
+  "detail": "US500|2026-12-24|6:32 pm|BUY|Nasdaq signal copied (watchdog: past day-end 08:00 PM broker) ",
+  "market": "US500",
+  "ok": true,
+  "t": "Thu 24 Dec 10:02 PM"
+ },
+ {
+  "action": "close rest",
+  "detail": "US500|2026-12-24|6:40 pm|BUY|S&P 9:40 am New York opening move (watchdog: past day-end 08:00 PM broker) ",
+  "market": "US500",
+  "ok": true,
+  "t": "Thu 24 Dec 10:02 PM"
  }
 ]
