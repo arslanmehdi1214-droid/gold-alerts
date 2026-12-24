@@ -61,7 +61,7 @@
    "actions_day": "2026-12-24",
    "feed_error": true,
    "state": "buy",
-   "message": "Price data incomplete at 11:28 pm Dubai (newest closed minute bar is 43 min old) - the page shows the last good update; it retries every minute.",
+   "message": "Price data incomplete at 11:29 pm Dubai (newest closed minute bar is 44 min old) - the page shows the last good update; it retries every minute.",
    "price": 3636.62,
    "close_at": "12:50 am",
    "change": 9.49,
@@ -11053,7 +11053,7 @@
    "cost_note": "Results are index points per trade after 0.8 points of cost (Capital.com spread + slippage).",
    "net_label": "Net points (v1.12 rules)",
    "state": "buy",
-   "message": "S&P paper update failed at 11:28 pm Dubai (FeedError: newest closed price bar (10:14 pm Dubai) is 73 min old) \u2014 shows the last good update; retries every minute.",
+   "message": "S&P paper update failed at 11:29 pm Dubai (FeedError: newest closed price bar (10:14 pm Dubai) is 74 min old) \u2014 shows the last good update; retries every minute.",
    "price": 7427.3,
    "change": 39.9,
    "entries": [
@@ -16114,7 +16114,7 @@
    "cost_note": "Results are index points for the whole trade at its v1.02 size (sells \u2153, the 25% / 15% part included), after a fixed 1.8-point spread (as in the MT4 test; entry, stop and part levels use it too). Capital.com's live spread is shown for reference only.",
    "net_label": "Net points (v1.02 rules)",
    "state": "sell",
-   "message": "Nasdaq paper update failed at 11:28 pm Dubai (FeedError: newest closed price bar (10:14 pm Dubai) is 73 min old) \u2014 shows the last good update; retries every minute.",
+   "message": "Nasdaq paper update failed at 11:29 pm Dubai (FeedError: newest closed price bar (10:14 pm Dubai) is 74 min old) \u2014 shows the last good update; retries every minute.",
    "price": 27975.0,
    "change": 49.3,
    "entries": [
@@ -19541,8 +19541,8 @@
    "regime": 0.468,
    "gap": 0.094,
    "message": "PAPER BUY at 1.27705 (12:00 pm Dubai). Stop 1.27755, no target - it closes at 1:45 am Dubai. Stop now locked at 1.27755 (entry + 5 pips) since 6:33 pm Dubai. + Second trade closed (5:27 pm Dubai): +13.9 pips (target hit).",
-   "price": 1.27964,
-   "change": 0.00456,
+   "price": 1.27966,
+   "change": 0.00458,
    "entries": [
     {
      "time": "12:00 pm",
@@ -19568,7 +19568,7 @@
      "res": null,
      "res_sized": null,
      "r": null,
-     "live": 24.4,
+     "live": 24.6,
      "spread": 1.5,
      "next": "Hold \u00b7 stop MOVED to 1.27755 (entry + 5 pips, locked) \u00b7 no target \u00b7 closes at 1:45 am Dubai"
     },
@@ -21396,7 +21396,7 @@
     ],
     [
      "11:25 pm",
-     1.27964,
+     1.27966,
      1.27963,
      1.27968,
      1.27962
@@ -21448,7 +21448,7 @@
        "res": null,
        "res_sized": null,
        "r": null,
-       "live": 24.4,
+       "live": 24.6,
        "spread": 1.5,
        "next": "Hold \u00b7 stop MOVED to 1.27755 (entry + 5 pips, locked) \u00b7 no target \u00b7 closes at 1:45 am Dubai"
       },
@@ -24181,7 +24181,7 @@
     "source": "MT4 BRENT_WED_HOL_v118.mq4 (md5 133efd7d6bab7f1c8b835d3a46128c57), his run 4 Dec 2026. y1 = 2018-21, y2 = 2022-26. My Python replay of the desk port on his M1 file (not MT4): GF 102 closed trades +$10,785 (2018-21 +$2,566 / 2022-26 +$8,219), W5 103 closed +$4,483."
    },
    "state": "buy",
-   "message": "Brent paper update failed at 11:28 pm Dubai (FeedError: newest closed price bar (10:59 pm Dubai) is 29 min old) \u2014 shows the last good update; retries every minute. (If this persists, the Capital.com epic 'OIL_BRENT' may be wrong - tell the Trading Dashboard chat.)",
+   "message": "Brent paper update failed at 11:29 pm Dubai (FeedError: newest closed price bar (10:59 pm Dubai) is 29 min old) \u2014 shows the last good update; retries every minute. (If this persists, the Capital.com epic 'OIL_BRENT' may be wrong - tell the Trading Dashboard chat.)",
    "price": 88.633,
    "change": 0.44,
    "entries": [
