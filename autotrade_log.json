@@ -1,26 +1,5 @@
 [
  {
-  "action": "part closed on demo",
-  "detail": "US100|2026-12-09|2:13 pm|BUY|REV H2 round $400 break, close beyond, then retest -> follow, from 1pm",
-  "market": "US100",
-  "ok": true,
-  "t": "Wed 9 Dec 4:40 PM"
- },
- {
-  "action": "stop moved",
-  "detail": "US100|2026-12-09|2:13 pm|BUY|REV H2 round $400 break, close beyond, then retest -> follow, from 1pm to 26401.8 (stop to entry: each position at its own fill price)",
-  "market": "US100",
-  "ok": true,
-  "t": "Wed 9 Dec 4:40 PM"
- },
- {
-  "action": "OPEN SELL part",
-  "detail": "USDJPY|2026-12-09|5:00 pm|SELL|Squeeze 4pm size 3000.0 at 161.176 stop 161.378 target 161.077 | trade risk 49.97 AED",
-  "market": "USDJPY",
-  "ok": true,
-  "t": "Wed 9 Dec 5:01 PM"
- },
- {
   "action": "OPEN SELL rest",
   "detail": "USDJPY|2026-12-09|5:00 pm|SELL|Squeeze 4pm size 7200.0 at 161.176 stop 161.378 | trade risk 49.97 AED",
   "market": "USDJPY",
@@ -2798,5 +2777,26 @@
   "market": "GOLD",
   "ok": true,
   "t": "Thu 24 Dec 3:01 AM"
+ },
+ {
+  "action": "OPEN BUY rest",
+  "detail": "GOLD|2026-12-24|8:00 am|BUY|G2 calm3ys size 0.29 at 3637.35 stop 3588.97 | trade risk 49.73 AED",
+  "market": "GOLD",
+  "ok": true,
+  "t": "Thu 24 Dec 8:01 AM"
+ },
+ {
+  "action": "OPEN SELL part",
+  "detail": "USDJPY|2026-12-24|8:00 am|SELL|Heikin-Ashi 7am size 1300.0 at 161.783 stop 162.345 target 161.499 | trade risk 16.64 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Thu 24 Dec 8:01 AM"
+ },
+ {
+  "action": "target moved to fill + desk distance",
+  "detail": "USDJPY|2026-12-24|8:00 am|SELL|Heikin-Ashi 7am 161.499 -> 161.501 ",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Thu 24 Dec 8:01 AM"
  }
 ]
