@@ -1,5 +1,5 @@
 {
- "updated": "Thu 24 Dec \u00b7 10:19 pm",
+ "updated": "Thu 24 Dec \u00b7 10:20 pm",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -62,9 +62,9 @@
    "feed_error": false,
    "state": "buy",
    "message": "BUY day \u2014 up to 2 BUY trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3633.81,
+   "price": 3633.68,
    "close_at": "12:50 am",
-   "change": 6.68,
+   "change": 6.55,
    "size": 0.1,
    "datr": 92.38,
    "open_now": 2,
@@ -1734,9 +1734,9 @@
     ],
     [
      "10:15 pm",
-     3633.81,
+     3633.68,
      3632.5,
-     3633.99,
+     3634.04,
      3632.02
     ]
    ],
@@ -3346,8 +3346,8 @@
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "sell",
    "message": "PAPER SELL day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close.",
-   "price": 161.854,
-   "change_pips": 0.8,
+   "price": 161.853,
+   "change_pips": 0.7,
    "atr_pips": 73.8,
    "entries": [
     {
@@ -5022,7 +5022,7 @@
     ],
     [
      "10:15 pm",
-     161.854,
+     161.853,
      161.84,
      161.854,
      161.833
@@ -7906,8 +7906,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "sell",
    "message": "PAPER SELL day \u2014 later signals today are SELL only. Close 35% at the part level, then move the stop to entry; everything closes at 11:00 pm Dubai. No new trades after 5:30 pm (one late first trade allowed).",
-   "price": 80.322,
-   "change": -0.64,
+   "price": 80.312,
+   "change": -0.66,
    "entries": [
     {
      "time": "10:03 am",
@@ -9574,7 +9574,7 @@
     ],
     [
      "10:15 pm",
-     80.32,
+     80.31,
      80.31,
      80.39,
      80.27
@@ -10885,7 +10885,7 @@
    "cost_note": "Results are index points per trade after 0.8 points of cost (Capital.com spread + slippage).",
    "net_label": "Net points (v1.12 rules)",
    "state": "buy",
-   "message": "S&P paper update failed at 10:19 pm Dubai (FeedError: newest closed price bar (10:14 pm Dubai) is 4 min old) \u2014 shows the last good update; retries every minute.",
+   "message": "S&P paper update failed at 10:20 pm Dubai (FeedError: newest closed price bar (10:14 pm Dubai) is 5 min old) \u2014 shows the last good update; retries every minute.",
    "price": 7427.3,
    "change": 39.9,
    "entries": [
@@ -15946,7 +15946,7 @@
    "cost_note": "Results are index points for the whole trade at its v1.02 size (sells \u2153, the 25% / 15% part included), after a fixed 1.8-point spread (as in the MT4 test; entry, stop and part levels use it too). Capital.com's live spread is shown for reference only.",
    "net_label": "Net points (v1.02 rules)",
    "state": "sell",
-   "message": "Nasdaq paper update failed at 10:19 pm Dubai (FeedError: newest closed price bar (10:14 pm Dubai) is 4 min old) \u2014 shows the last good update; retries every minute.",
+   "message": "Nasdaq paper update failed at 10:20 pm Dubai (FeedError: newest closed price bar (10:14 pm Dubai) is 5 min old) \u2014 shows the last good update; retries every minute.",
    "price": 27975.0,
    "change": 49.3,
    "entries": [
@@ -19373,8 +19373,8 @@
    "regime": 0.468,
    "gap": 0.094,
    "message": "PAPER BUY at 1.27705 (12:00 pm Dubai). Stop 1.27755, no target - it closes at 1:45 am Dubai. Stop now locked at 1.27755 (entry + 5 pips) since 6:33 pm Dubai. + Second trade closed (5:27 pm Dubai): +13.9 pips (target hit).",
-   "price": 1.28035,
-   "change": 0.00527,
+   "price": 1.2804,
+   "change": 0.00532,
    "entries": [
     {
      "time": "12:00 pm",
@@ -19400,7 +19400,7 @@
      "res": null,
      "res_sized": null,
      "r": null,
-     "live": 31.5,
+     "live": 32.0,
      "spread": 1.5,
      "next": "Hold \u00b7 stop MOVED to 1.27755 (entry + 5 pips, locked) \u00b7 no target \u00b7 closes at 1:45 am Dubai"
     },
@@ -21130,7 +21130,7 @@
     ],
     [
      "10:15 pm",
-     1.28035,
+     1.2804,
      1.28027,
      1.28047,
      1.28027
@@ -21182,7 +21182,7 @@
        "res": null,
        "res_sized": null,
        "r": null,
-       "live": 31.5,
+       "live": 32.0,
        "spread": 1.5,
        "next": "Hold \u00b7 stop MOVED to 1.27755 (entry + 5 pips, locked) \u00b7 no target \u00b7 closes at 1:45 am Dubai"
       },
@@ -23916,7 +23916,7 @@
    },
    "state": "buy",
    "message": "Today's signals: BUY (F). Stop 1.0x the 20-day range (rule C, MGAP and GF: 2.0x), no target; closes 11:30 pm Dubai if not stopped first.",
-   "price": 88.298,
+   "price": 88.303,
    "change": 0.11,
    "entries": [
     {
