@@ -11,8 +11,8 @@
    "actions": [],
    "actions_day": "2026-12-25",
    "feed_error": false,
-   "state": "none",
-   "message": "No trade today \u2014 no signal (new signals stop at 9:00 pm Dubai).",
+   "state": "closed",
+   "message": "Market closed for the weekend",
    "price": null,
    "close_at": "12:50 am",
    "change": null,
@@ -1625,8 +1625,8 @@
    "what_note": "This page tracks whether live USD/JPY signals do as well as the v1.08 backtest. Decision after about 3 months.",
    "cost_note": "Pips are for the whole trade (\u2153-size trades count one third), after a fixed 1.0-pip spread (as in the MT4 test; fixed so shown levels never change). $ = at $100 risk per full-size trade, like the MT4 test.",
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
-   "state": "none",
-   "message": "No paper trade today (new signals stop at 4:00 pm Dubai).",
+   "state": "closed",
+   "message": "Market closed for the weekend.",
    "price": null,
    "change_pips": null,
    "atr_pips": 70.4,
@@ -4398,7 +4398,6 @@
    "symbol": "WTI \u00b7 Capital.com US Crude",
    "live": false,
    "paper": true,
-   "status": "Paper",
    "version": "v1.21",
    "unit": "usd",
    "dp": 2,
@@ -4416,12 +4415,12 @@
     "pf": 1.1,
     "months": 3
    },
-   "day_note": "14-day range $2.71 \u00b7 stop: buys 1 range, sells \u00be range \u00b7 close 25% at +0.05 (buys) / +0.15 (sells) x risk, then stop to entry (sells on supply days: only the first sell part-closes, later sells hold to stop / day end) \u00b7 day lock +2R/+1R \u00b7 no new trades after 4:30 pm broker (v1.16: 3:30 pm; one late first trade to 7:00 pm) \u00b7 option-expiry day: first trade only \u00b7 a buy only as the first trade (later buy signals skipped) \u00b7 v1.08: the weakest third of entries (by a fixed score) trade at half size \u00b7 v1.10: SIDE SELL at 7:00 am broker time if yesterday closed in the bottom 20% of its range and nothing has traded yet, \u00bc size, own stop \u00b7 v1.11: a ladder trade with no part-close 90 min after entry gets a lower part-close level (sells 0.05, buys 0.02 of its risk) \u00b7 v1.12: a ladder SELL entered while the day is not falling (5-minute down-vs-up move flow at or below 0.212) gets its part-close level at 0.10 of its risk from the start \u00b7 close 8:00 pm broker = 9:00 pm Dubai, 10:00 pm in winter (v1.16: 9:00 pm broker) \u00b7 size: first trade and buys \u2153, later sells full while the day is in profit \u00b7 v1.16: buys part-close at +0.03, first sell at +0.06, decay after 120 min, last entry 3:30 pm, close 9:00 pm broker = 10:00 pm Dubai (11:00 pm in winter) \u00b7 v1.21: part-close share 35% (was 25%), first sell part-closes at +0.045 (was +0.06), the 7:00 side sell part-closes at +0.03 of its risk (was +0.15) \u00b7 v1.08: weakest-third entries at half of that \u00b7 v1.05: First sell today: 1/3 size (Cushing data stale - newest EIA report over 8 days old, 5-day move down) \u00b7 EIA week 2026-12-11: -257k bbl \u00b7 v1.07: later buys off \u00b7 v1.06: not an option-expiry day \u00b7 sells today: normal part-close (production data stale/missing, oil below 50-day avg) \u00b7 EIA production week 2026-12-11: -13k b/d",
+   "day_note": "14-day range \u2014 \u00b7 stop: buys 1 range, sells \u00be range \u00b7 close 25% at +0.05 (buys) / +0.15 (sells) x risk, then stop to entry (sells on supply days: only the first sell part-closes, later sells hold to stop / day end) \u00b7 day lock +2R/+1R \u00b7 no new trades after 4:30 pm broker (v1.16: 3:30 pm; one late first trade to 7:00 pm) \u00b7 option-expiry day: first trade only \u00b7 a buy only as the first trade (later buy signals skipped) \u00b7 v1.08: the weakest third of entries (by a fixed score) trade at half size \u00b7 v1.10: SIDE SELL at 7:00 am broker time if yesterday closed in the bottom 20% of its range and nothing has traded yet, \u00bc size, own stop \u00b7 v1.11: a ladder trade with no part-close 90 min after entry gets a lower part-close level (sells 0.05, buys 0.02 of its risk) \u00b7 v1.12: a ladder SELL entered while the day is not falling (5-minute down-vs-up move flow at or below 0.212) gets its part-close level at 0.10 of its risk from the start \u00b7 close 8:00 pm broker = 9:00 pm Dubai, 10:00 pm in winter (v1.16: 9:00 pm broker) \u00b7 size: first trade and buys \u2153, later sells full while the day is in profit \u00b7 v1.16: buys part-close at +0.03, first sell at +0.06, decay after 120 min, last entry 3:30 pm, close 9:00 pm broker = 10:00 pm Dubai (11:00 pm in winter) \u00b7 v1.21: part-close share 35% (was 25%), first sell part-closes at +0.045 (was +0.06), the 7:00 side sell part-closes at +0.03 of its risk (was +0.15) \u00b7 v1.08: weakest-third entries at half of that",
    "what_note": "This page tracks whether live WTI signals do as well as the backtest. Decision after about 3 months.",
    "cost_note": "Results are $ per barrel (sizes: full or \u2153), from the signal price with the backtest's slip, after a fixed 4-cent spread (the MT4 test's spread and Capital.com's usual; fixed so shown levels never change).",
    "net_label": "Net $ per barrel (v1.21)",
-   "state": "none",
-   "message": "No paper trade today.",
+   "state": "closed",
+   "message": "Market closed for the weekend.",
    "price": null,
    "change": null,
    "entries": [],
@@ -5677,7 +5676,8 @@
    "feed_error": false,
    "epic": "OIL_CRUDE",
    "live_spread": null,
-   "history_note": "history to 2026-12-24 (60 days)"
+   "history_note": "history to 2026-12-24 (60 days)",
+   "status": "Paper"
   },
   "US500": {
    "code": "US500",
@@ -5685,7 +5685,6 @@
    "symbol": "US500 \u00b7 Capital.com US 500",
    "live": false,
    "paper": true,
-   "status": "Paper",
    "version": "v1.27",
    "unit": "pts",
    "dp": 1,
@@ -5703,12 +5702,12 @@
     "pf": 1.15,
     "months": 3
    },
-   "day_note": "14-day range 139 pts \u00b7 stop 0.75 x range (= 104 pts) \u00b7 no half-close \u00b7 the day's first signal sets BUY or SELL, later signals the same way add (max 3 trades) \u00b7 v1.04: no 2nd/3rd trade from 11:00 am New York or once the day is up half a stop \u00b7 signals: Nasdaq desk signals copied in US hours + S&P 9:40 am New York move, yesterday high/low sweep, big move by 10 am New York \u00b7 close 3:30 pm New York \u00b7 NIGHT trade on high-fear nights (VIX above VIX3M, or VIX / VVIX in their 1-year top 10%): BUY 6:01 pm New York (v1.07: Mon/Tue/Wed broker-days only), stop 1 x range (v1.07, was 2x), close 10:00 am New York \u00b7 v1.07 TURN-OF-MONTH: on the last broker weekday of the month and the first 3 of the next, BUY 9:30 am New York, stop 0.75 x range, close 3:30 pm New York - only on a day with no other S&P trade \u00b7 v1.08 NIGHT V3: a 2nd, independent night trigger (only fires when the night trade above does not - never both), broker-day Wed/Thu/Fri only, on a gold+WTI combined overnight shock (the smaller of gold's and WTI's own 252-day-percentile |daily move|, from 2 days before, >= 0.70): BUY 6:01 pm New York, stop 1 x range, close 10:00 am New York - same mechanics as the night leg above \u00b7 v1.09 NIGHT V4: a 3rd, independent night trigger (only fires when the two night trades above do not - never more than one a night), no weekday restriction, on a weak last-hour close (252-day percentile of the 15:00-16:00 New York return <= 0.30) combined with a last-hour volume spike (z-score vs its own trailing 20-day average >= 2.0): BUY 6:01 pm New York, stop 1 x range, close 10:00 am New York - same mechanics as the other night trades. WATCH ITEM (only 25 historical occurrences, mostly overlapping the VIX night trade above) - needs ~2-4 weeks of its own live volume history before it can fire at all \u00b7 v1.10 NIGHT V5: a 4th, independent night trigger (only fires when the three night trades above do not - never more than one a night), no weekday restriction, on the US Dollar Index weakening over 5 days (252-day percentile of the 5-day % change <= 0.20) combined with the market narrowing on both a 10-day AND a 20-day horizon (252-day percentile of the RSP/SPY equal-weight/cap-weight ratio's 10-day and 20-day % change, both <= 0.20): BUY 6:01 pm New York, stop 1 x range, close 10:00 am New York - same mechanics as the other night trades. WATCH ITEM (20 historical Python occurrences, 18 confirmed in MT4) - unlike Night V4, this data is available from day one, no live warm-up needed \u00b7 v1.11 NIGHT V6: a 5th, independent night trigger (only fires when the four night trades above do not - never more than one a night), no weekday restriction, on the broad trade-weighted US Dollar index (FRED DTWEXBGS, 26-currency basket) being broadly weak (252-day percentile of its level <= 0.15) combined with the pan-European STOXX50E index having a shock move the prior session (252-day percentile of its |daily % close move| >= 0.85): BUY 6:01 pm New York, stop 1 x range, close 10:00 am New York - same mechanics as the other night trades. WATCH ITEM (24 historical Python occurrences, 14 confirmed in MT4) - like Night V5, this data is available from day one, no live warm-up needed \u00b7 v1.12 NIGHT V7: a 6th, independent night trigger (only fires when the five night trades above do not - never more than one a night), no weekday restriction, on the materials sector (XLB) being relatively weak vs SPY (252-day percentile of the XLB/SPY ratio level <= 0.30) combined with the communications-services sector (XLC) rallying sharply vs SPY (252-day percentile of the 10-day % change in the XLC/SPY ratio >= 0.85): BUY 6:01 pm New York, stop 1 x range, close 10:00 am New York - same mechanics as the other night trades. WATCH ITEM (93 historical Python occurrences, the biggest sample of any night trigger this project; 78 confirmed in MT4) - like Night V5/V6, this data is available from day one, no live warm-up needed",
+   "day_note": "14-day range \u2014 \u00b7 stop 0.75 x range \u00b7 no half-close \u00b7 the day's first signal sets BUY or SELL, later signals the same way add (max 3 trades) \u00b7 v1.04: no 2nd/3rd trade from 11:00 am New York or once the day is up half a stop \u00b7 signals: Nasdaq desk signals copied in US hours + S&P 9:40 am New York move, yesterday high/low sweep, big move by 10 am New York \u00b7 close 3:30 pm New York \u00b7 NIGHT trade on high-fear nights (VIX above VIX3M, or VIX / VVIX in their 1-year top 10%): BUY 6:01 pm New York (v1.07: Mon/Tue/Wed broker-days only), stop 1 x range (v1.07, was 2x), close 10:00 am New York \u00b7 v1.07 TURN-OF-MONTH: on the last broker weekday of the month and the first 3 of the next, BUY 9:30 am New York, stop 0.75 x range, close 3:30 pm New York - only on a day with no other S&P trade \u00b7 v1.08 NIGHT V3: a 2nd, independent night trigger (only fires when the night trade above does not - never both), broker-day Wed/Thu/Fri only, on a gold+WTI combined overnight shock (the smaller of gold's and WTI's own 252-day-percentile |daily move|, from 2 days before, >= 0.70): BUY 6:01 pm New York, stop 1 x range, close 10:00 am New York - same mechanics as the night leg above \u00b7 v1.09 NIGHT V4: a 3rd, independent night trigger (only fires when the two night trades above do not - never more than one a night), no weekday restriction, on a weak last-hour close (252-day percentile of the 15:00-16:00 New York return <= 0.30) combined with a last-hour volume spike (z-score vs its own trailing 20-day average >= 2.0): BUY 6:01 pm New York, stop 1 x range, close 10:00 am New York - same mechanics as the other night trades. WATCH ITEM (only 25 historical occurrences, mostly overlapping the VIX night trade above) - needs ~2-4 weeks of its own live volume history before it can fire at all \u00b7 v1.10 NIGHT V5: a 4th, independent night trigger (only fires when the three night trades above do not - never more than one a night), no weekday restriction, on the US Dollar Index weakening over 5 days (252-day percentile of the 5-day % change <= 0.20) combined with the market narrowing on both a 10-day AND a 20-day horizon (252-day percentile of the RSP/SPY equal-weight/cap-weight ratio's 10-day and 20-day % change, both <= 0.20): BUY 6:01 pm New York, stop 1 x range, close 10:00 am New York - same mechanics as the other night trades. WATCH ITEM (20 historical Python occurrences, 18 confirmed in MT4) - unlike Night V4, this data is available from day one, no live warm-up needed \u00b7 v1.11 NIGHT V6: a 5th, independent night trigger (only fires when the four night trades above do not - never more than one a night), no weekday restriction, on the broad trade-weighted US Dollar index (FRED DTWEXBGS, 26-currency basket) being broadly weak (252-day percentile of its level <= 0.15) combined with the pan-European STOXX50E index having a shock move the prior session (252-day percentile of its |daily % close move| >= 0.85): BUY 6:01 pm New York, stop 1 x range, close 10:00 am New York - same mechanics as the other night trades. WATCH ITEM (24 historical Python occurrences, 14 confirmed in MT4) - like Night V5, this data is available from day one, no live warm-up needed \u00b7 v1.12 NIGHT V7: a 6th, independent night trigger (only fires when the five night trades above do not - never more than one a night), no weekday restriction, on the materials sector (XLB) being relatively weak vs SPY (252-day percentile of the XLB/SPY ratio level <= 0.30) combined with the communications-services sector (XLC) rallying sharply vs SPY (252-day percentile of the 10-day % change in the XLC/SPY ratio >= 0.85): BUY 6:01 pm New York, stop 1 x range, close 10:00 am New York - same mechanics as the other night trades. WATCH ITEM (93 historical Python occurrences, the biggest sample of any night trigger this project; 78 confirmed in MT4) - like Night V5/V6, this data is available from day one, no live warm-up needed",
    "what_note": "Tracks whether live S&P signals do as well as the v1.12 MT4 test (500109 + Night V3 + Night V4 + Night V5 + Night V6 + Night V7). Decision after about 3 months.",
    "cost_note": "Results are index points per trade after 0.8 points of cost (Capital.com spread + slippage).",
    "net_label": "Net points (v1.12 rules)",
-   "state": "none",
-   "message": "No paper day trade today. No night trade today (not a high-fear night, no gold+WTI shock, no weak-close + volume spike, no dollar-weak + breadth-narrow, no dollar-basket-weak + Europe-shock, no materials-weak + communications-rally, no credit-de-risking + industrials-weak, no duration-curve-steepening + tech-weak, no bank-loan-weak + E-mini COT net-long, no DJIA-COT-bullish-fast + crypto-risk-off, no MSCI-EM-COT-extreme-long + communications-weak, no Brazilian-Real-COT-bullish-fast + UST-2yr-COT-falling-fast, no UST5yr-COT-falling-fast + credit-de-risking, no Micro-Bitcoin-COT-slow + nat-gas-vs-WTI-divergence, no Ultra-T-Bond-COT-extreme-long + MSCI-EM-COT-extreme-long, no ES-asset-manager-COT-fast-bullish + staples-weak, no VIX-other-reportables-COT-fast-long-vol + CHF-COT-fast-bearish, no UST2yr-retail-COT-falling-fast + MSCI-EM-COT-falling-fast, no Utilities-retail-COT-falling-fast + transports-weak, no Sugar-COT-net-long + financials-weak, no Feeder-Cattle-COT-rising-fast + credit-de-risking, no VIX-Legacy-commercial-COT-fast-long-vol + Dollar-Index-COT-fast-bullish, no EURJPY-Legacy-noncommercial-COT-falling-fast + Bitcoin-rising-fast, no jobless-claims-falling-flat + EURJPY-Legacy-noncommercial-COT-falling-fast, no VVIX-vol-of-vol-falling-flat + defense-aerospace-vs-market-falling, no SPY-RSP-mega-cap-concentration-rising-fast + EURJPY-Legacy-noncommercial-COT-falling-fast, no TLT-SPY-flight-to-safety-rising-fast + AUD-Other-Reportables-COT-falling-fast, no XLE-SPY-energy-underperforming + CAD-leveraged-money-COT-falling-fast, no IWM-SPY-small-cap-breadth-weak + 3mo-T-bill-yield-falling-fast, no MTUM-SPY-momentum-running-hot + MXN-Other-Reportables-COT-falling-fast).",
+   "state": "closed",
+   "message": "Market closed for the weekend.",
    "price": null,
    "change": null,
    "entries": [],
@@ -8953,7 +8952,8 @@
    "picks_stale": false,
    "epic": "US500",
    "close_at": "12:30 am",
-   "history_note": "history to 2026-12-24 (66 days)"
+   "history_note": "history to 2026-12-24 (66 days)",
+   "status": "Paper"
   },
   "US100": {
    "code": "US100",
@@ -8961,7 +8961,6 @@
    "symbol": "US100 \u00b7 Capital.com US Tech 100",
    "live": false,
    "paper": true,
-   "status": "Paper",
    "version": "2026.1",
    "unit": "pts",
    "dp": 1,
@@ -8983,8 +8982,8 @@
    "what_note": "Tracks whether live Nasdaq signals do as well as the v1.02 backtest. Decision after about 3 months.",
    "cost_note": "Results are index points for the whole trade at its v1.02 size (sells \u2153, the 25% / 15% part included), after a fixed 1.8-point spread (as in the MT4 test; entry, stop and part levels use it too). Capital.com's live spread is shown for reference only.",
    "net_label": "Net points (v1.02 rules)",
-   "state": "none",
-   "message": "No paper trade today.",
+   "state": "closed",
+   "message": "Market closed for the weekend.",
    "price": null,
    "change": null,
    "entries": [],
@@ -10566,7 +10565,8 @@
     "pts": -235.4,
     "r": 235.41,
     "note": "NDX-vs-WTI Continuation, LIVE (2026-12-17): hit stop, -235.4 pts. Waits for NDX to beat WTI over 5 days (rel > 0.0453)."
-   }
+   },
+   "status": "Paper"
   },
   "GBPUSD": {
    "code": "GBPUSD",
@@ -10574,7 +10574,6 @@
    "symbol": "GBPUSD \u00b7 Capital.com GBP/USD",
    "live": false,
    "paper": true,
-   "status": "Paper",
    "version": "v1.14",
    "unit": "pips",
    "dp": 5,
@@ -10591,15 +10590,15 @@
     "pf": 1.1,
     "months": 3
    },
-   "day_note": "Today: BUY \u00b7 layer 1 (hedge funds crowded) \u00b7 CFTC report of Wed 16 Dec \u00b7 14-day range 76 pips \u00b7 market CALM (range at 40% of its last 250 days) \u00b7 CALM rules: stop 1.0 x range, NO target (closes at the day end), move the stop to entry + 5 pips once +0.25 x stop in profit; side set at 10:00 against any big overnight GBP-vs-EUR gap, then by a big 1-week move of AUD hedge funds (v1.09), else by the 10:00 price vote (v1.12) \u00b7 main trade + a SECOND trade (same side, stop 1.0 x range, target 0.2 x stop, no stop move) at 10:00 broker (11:00 am Dubai in summer, 12:00 pm in winter) \u00b7 everything closes at 23:45 broker (12:45 am Dubai in summer, 1:45 am in winter)",
+   "day_note": "Today: BUY \u00b7 layer 1 (hedge funds crowded) \u00b7 CFTC report of Mon 21 Dec \u00b7 14-day range \u2014 \u00b7 stop 1.0 x range, target 1.0 x stop (close the whole trade there), no half-close \u00b7 main trade + a SECOND trade (same side, stop 1.0 x range, target 0.2 x stop, no stop move) at 10:00 broker (11:00 am Dubai in summer, 12:00 pm in winter) \u00b7 everything closes at 23:45 broker (12:45 am Dubai in summer, 1:45 am in winter)",
    "what_note": "Tracks whether live GBP/USD signals do as well as the v1.14 MT4 test (his run 16). The auto-trader places each trade on the Capital.com demo (from 27 Oct). Decision after about 3 months.",
    "cost_note": "Results are pips per trade after the spread (at least 1.5 pips). 0.01 lot = 1,000 units = $0.10 per pip.",
    "net_label": "Net pips (v1.14 rules: main + second trade; holiday sell half size, FOMC buy full size)",
-   "state": "none",
+   "state": "closed",
    "mode": "calm",
    "regime": 0.404,
    "gap": null,
-   "message": "No trade today: no price bar between 12:00 pm and 12:05 pm Dubai.",
+   "message": "Market closed for the weekend. Next week: BUY days (pound crowd layers) (CFTC report of 21 Dec).",
    "price": null,
    "change": null,
    "entries": [],
@@ -12952,7 +12951,8 @@
     "vote_flip": false,
     "nonews": null
    },
-   "eurgbp_z": null
+   "eurgbp_z": null,
+   "status": "Paper"
   },
   "BRENT": {
    "code": "BRENT",
@@ -12960,7 +12960,6 @@
    "symbol": "BRENT \u00b7 Capital.com Brent Oil Future",
    "live": false,
    "paper": true,
-   "status": "Paper",
    "version": "v1.18",
    "live_rules": "v1.18",
    "unit": "usd",
@@ -13354,8 +13353,8 @@
     ],
     "source": "MT4 BRENT_WED_HOL_v118.mq4 (md5 133efd7d6bab7f1c8b835d3a46128c57), his run 4 Dec 2026. y1 = 2018-21, y2 = 2022-26. My Python replay of the desk port on his M1 file (not MT4): GF 102 closed trades +$10,785 (2018-21 +$2,566 / 2022-26 +$8,219), W5 103 closed +$4,483."
    },
-   "state": "none",
-   "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break).",
+   "state": "closed",
+   "message": "Market closed for the weekend.",
    "price": 88.218,
    "change": 0.0,
    "entries": [],
@@ -14257,7 +14256,8 @@
     "ruleD_sell": false,
     "ruleE": false,
     "ruleF": false
-   }
+   },
+   "status": "Paper"
   }
  }
 }
