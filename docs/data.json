@@ -1,5 +1,5 @@
 {
- "updated": "Sat 26 Dec \u00b7 1:48 am",
+ "updated": "Sat 26 Dec \u00b7 1:59 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -1625,8 +1625,8 @@
    "what_note": "This page tracks whether live USD/JPY signals do as well as the v1.08 backtest. Decision after about 3 months.",
    "cost_note": "Pips are for the whole trade (\u2153-size trades count one third), after a fixed 1.0-pip spread (as in the MT4 test; fixed so shown levels never change). $ = at $100 risk per full-size trade, like the MT4 test.",
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
-   "state": "waiting",
-   "message": "USDJPY prices not complete at 1:48 am Dubai (no USDJPY prices yet today (market closed?)) \u2014 shows the last good update; checks again next minute.",
+   "state": "none",
+   "message": "No paper trade today (new signals stop at 4:00 pm Dubai).",
    "price": null,
    "change_pips": null,
    "atr_pips": 70.4,
@@ -1659,7 +1659,7 @@
      "side": null,
      "trades": [],
      "atr_pips": 70.4,
-     "final": false
+     "final": true
     },
     {
      "date": "2026-12-24",
@@ -4388,7 +4388,7 @@
      "final": true
     }
    ],
-   "feed_error": true,
+   "feed_error": false,
    "live_spread_pips": null,
    "history_note": "history to 2026-12-24 (300 days)"
   },
