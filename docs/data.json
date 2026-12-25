@@ -1,5 +1,5 @@
 {
- "updated": "Sat 26 Dec \u00b7 1:26 am",
+ "updated": "Sat 26 Dec \u00b7 1:37 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -1626,7 +1626,7 @@
    "cost_note": "Pips are for the whole trade (\u2153-size trades count one third), after a fixed 1.0-pip spread (as in the MT4 test; fixed so shown levels never change). $ = at $100 risk per full-size trade, like the MT4 test.",
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "waiting",
-   "message": "USDJPY prices not complete at 1:26 am Dubai (no USDJPY prices yet today (market closed?)) \u2014 shows the last good update; checks again next minute.",
+   "message": "USDJPY prices not complete at 1:37 am Dubai (no USDJPY prices yet today (market closed?)) \u2014 shows the last good update; checks again next minute.",
    "price": null,
    "change_pips": null,
    "atr_pips": 70.4,
@@ -10595,11 +10595,11 @@
    "what_note": "Tracks whether live GBP/USD signals do as well as the v1.14 MT4 test (his run 16). The auto-trader places each trade on the Capital.com demo (from 27 Oct). Decision after about 3 months.",
    "cost_note": "Results are pips per trade after the spread (at least 1.5 pips). 0.01 lot = 1,000 units = $0.10 per pip.",
    "net_label": "Net pips (v1.14 rules: main + second trade; holiday sell half size, FOMC buy full size)",
-   "state": "waiting",
+   "state": "none",
    "mode": "calm",
    "regime": 0.404,
    "gap": null,
-   "message": "GBP/USD paper update failed at 1:26 am Dubai (FeedError: no price bars received for today) \u2014 shows the last good update; retries every minute.",
+   "message": "No trade today: no price bar between 12:00 pm and 12:05 pm Dubai.",
    "price": null,
    "change": null,
    "entries": [],
@@ -10626,7 +10626,7 @@
      "label": "Fri 25 Dec",
      "side": null,
      "trades": [],
-     "final": false,
+     "final": true,
      "code": 1,
      "report": "2026-12-16",
      "mode": "calm",
@@ -12924,7 +12924,7 @@
      }
     }
    ],
-   "feed_error": true,
+   "feed_error": false,
    "epic": "GBPUSD",
    "close_at": "1:45 am",
    "open_at": "12:00 pm",
@@ -13355,7 +13355,7 @@
     "source": "MT4 BRENT_WED_HOL_v118.mq4 (md5 133efd7d6bab7f1c8b835d3a46128c57), his run 4 Dec 2026. y1 = 2018-21, y2 = 2022-26. My Python replay of the desk port on his M1 file (not MT4): GF 102 closed trades +$10,785 (2018-21 +$2,566 / 2022-26 +$8,219), W5 103 closed +$4,483."
    },
    "state": "none",
-   "message": "Brent paper update failed at 1:26 am Dubai (FeedError: newest closed price bar (2:59 am Dubai) is 1346 min old) \u2014 shows the last good update; retries every minute. (If this persists, the Capital.com epic 'OIL_BRENT' may be wrong - tell the Trading Dashboard chat.)",
+   "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break).",
    "price": 88.218,
    "change": 0.0,
    "entries": [],
@@ -14117,7 +14117,7 @@
      "wed": false
     }
    ],
-   "feed_error": true,
+   "feed_error": false,
    "epic": "OIL_BRENT",
    "watch": {
     "version": "v1.13W",
