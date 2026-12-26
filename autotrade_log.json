@@ -1,12 +1,5 @@
 [
  {
-  "action": "OPEN BUY part",
-  "detail": "USDJPY|2026-12-10|6:33 pm|BUY|Last-week break size 1000.0 at 161.472 stop 160.842 target 161.527 | trade risk 48.72 AED",
-  "market": "USDJPY",
-  "ok": true,
-  "t": "Thu 10 Dec 6:34 PM"
- },
- {
   "action": "OPEN BUY rest",
   "detail": "USDJPY|2026-12-10|6:33 pm|BUY|Last-week break size 2400.0 at 161.471 stop 160.842 | trade risk 48.72 AED",
   "market": "USDJPY",
@@ -2798,5 +2791,12 @@
   "market": "GBPUSD",
   "ok": true,
   "t": "Fri 25 Dec 1:46 AM"
+ },
+ {
+  "action": "error",
+  "detail": "HTTPError: 429 Client Error:  for url: https://demo-api-capital.backend-capital.com/api/v1/session",
+  "market": "ALL",
+  "ok": false,
+  "t": "Sat 26 Dec 5:13 PM"
  }
 ]
