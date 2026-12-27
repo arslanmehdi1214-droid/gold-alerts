@@ -1,5 +1,5 @@
 {
- "updated": "Sat 26 Dec \u00b7 1:59 am",
+ "updated": "Mon 28 Dec \u00b7 2:00 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -9,10 +9,10 @@
    "live": true,
    "version": "v2.24",
    "actions": [],
-   "actions_day": "2026-12-25",
+   "actions_day": "2026-12-28",
    "feed_error": false,
-   "state": "closed",
-   "message": "Market closed for the weekend",
+   "state": "waiting",
+   "message": "Waiting for the first signal (signals can come until 9:00 pm Dubai).",
    "price": null,
    "close_at": "12:50 am",
    "change": null,
@@ -22,6 +22,18 @@
    "entries": [],
    "spark": [],
    "history": [
+    {
+     "date": "2026-12-28",
+     "label": "Mon 28 Dec",
+     "state": "none",
+     "entries": 0,
+     "stopped": 0,
+     "eod": 0,
+     "running": 0,
+     "rw": 0,
+     "rd": 0,
+     "pnl": null
+    },
     {
      "date": "2026-12-25",
      "label": "Fri 25 Dec",
@@ -189,18 +201,6 @@
      "rw": 0,
      "rd": 0,
      "pnl": -23.35
-    },
-    {
-     "date": "2026-12-07",
-     "label": "Mon 07 Dec",
-     "state": "buy",
-     "entries": 1,
-     "stopped": 0,
-     "eod": 1,
-     "running": 0,
-     "rw": 0,
-     "rd": 0,
-     "pnl": 14.64
     }
    ],
    "inputs": {
@@ -208,9 +208,9 @@
     "dollar_5d": "rose",
     "vix_5d": "fell",
     "tnx_5d": "rose",
-    "dollar_driven": false,
-    "corr": -0.598,
-    "low_attention": false,
+    "dollar_driven": null,
+    "corr": null,
+    "low_attention": true,
     "missing": [],
     "notes": []
    },
@@ -227,8 +227,8 @@
     "trades": 96,
     "direction": 37.5,
     "decided": 16,
-    "days": 96.7,
-    "perday": 1.6,
+    "days": 95.1,
+    "perday": 1.57,
     "avg_pnl": 5.21,
     "closed": 96,
     "total_pnl_01": 50.04
@@ -1626,7 +1626,7 @@
    "cost_note": "Pips are for the whole trade (\u2153-size trades count one third), after a fixed 1.0-pip spread (as in the MT4 test; fixed so shown levels never change). $ = at $100 risk per full-size trade, like the MT4 test.",
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "closed",
-   "message": "Market closed for the weekend.",
+   "message": "USDJPY prices not complete at 2:00 am Dubai (history not complete: 2026-12-25: 0 of ~1373 minutes so far - retrying (try 1 of 3)) \u2014 shows the last good update; checks again next minute.",
    "price": null,
    "change_pips": null,
    "atr_pips": 70.4,
@@ -4388,7 +4388,7 @@
      "final": true
     }
    ],
-   "feed_error": false,
+   "feed_error": true,
    "live_spread_pips": null,
    "history_note": "history to 2026-12-24 (300 days)"
   },
@@ -4420,7 +4420,7 @@
    "cost_note": "Results are $ per barrel (sizes: full or \u2153), from the signal price with the backtest's slip, after a fixed 4-cent spread (the MT4 test's spread and Capital.com's usual; fixed so shown levels never change).",
    "net_label": "Net $ per barrel (v1.21)",
    "state": "closed",
-   "message": "Market closed for the weekend.",
+   "message": "Oil prices not complete at 2:00 am Dubai (history not complete: 2026-12-25: 1 of ~1378 minutes, no settlement bar so far - retrying (try 1 of 3)) \u2014 shows the last good update; checks again next minute.",
    "price": null,
    "change": null,
    "entries": [],
@@ -5673,7 +5673,7 @@
      "final": true
     }
    ],
-   "feed_error": false,
+   "feed_error": true,
    "epic": "OIL_CRUDE",
    "live_spread": null,
    "history_note": "history to 2026-12-24 (60 days)",
@@ -5707,7 +5707,7 @@
    "cost_note": "Results are index points per trade after 0.8 points of cost (Capital.com spread + slippage).",
    "net_label": "Net points (v1.12 rules)",
    "state": "closed",
-   "message": "Market closed for the weekend.",
+   "message": "S&P paper update failed at 2:00 am Dubai (FeedError: minute history not complete yet (2026-12-25: 0 of ~1432 minute bars so far - retrying)) \u2014 shows the last good update; retries every minute.",
    "price": null,
    "change": null,
    "entries": [],
@@ -8948,7 +8948,7 @@
      "final": true
     }
    ],
-   "feed_error": false,
+   "feed_error": true,
    "picks_stale": false,
    "epic": "US500",
    "close_at": "12:30 am",
@@ -8983,7 +8983,7 @@
    "cost_note": "Results are index points for the whole trade at its v1.02 size (sells \u2153, the 25% / 15% part included), after a fixed 1.8-point spread (as in the MT4 test; entry, stop and part levels use it too). Capital.com's live spread is shown for reference only.",
    "net_label": "Net points (v1.02 rules)",
    "state": "closed",
-   "message": "Market closed for the weekend.",
+   "message": "Nasdaq paper update failed at 2:00 am Dubai (FeedError: minute history not complete yet (2026-12-25: 0 of ~1435 minute bars so far - retrying)) \u2014 shows the last good update; retries every minute.",
    "price": null,
    "change": null,
    "entries": [],
@@ -10479,7 +10479,7 @@
      "final": true
     }
    ],
-   "feed_error": false,
+   "feed_error": true,
    "epic": "US100",
    "close_at": "12:50 am",
    "history_note": "history to 2026-12-24 (406 days)",
@@ -10574,6 +10574,7 @@
    "symbol": "GBPUSD \u00b7 Capital.com GBP/USD",
    "live": false,
    "paper": true,
+   "status": "Paper",
    "version": "v1.14",
    "unit": "pips",
    "dp": 5,
@@ -10590,25 +10591,25 @@
     "pf": 1.1,
     "months": 3
    },
-   "day_note": "Today: BUY \u00b7 layer 1 (hedge funds crowded) \u00b7 CFTC report of Mon 21 Dec \u00b7 14-day range \u2014 \u00b7 stop 1.0 x range, target 1.0 x stop (close the whole trade there), no half-close \u00b7 main trade + a SECOND trade (same side, stop 1.0 x range, target 0.2 x stop, no stop move) at 10:00 broker (11:00 am Dubai in summer, 12:00 pm in winter) \u00b7 everything closes at 23:45 broker (12:45 am Dubai in summer, 1:45 am in winter)",
+   "day_note": "Today: BUY \u00b7 layer 1 (hedge funds crowded) \u00b7 CFTC report of Mon 21 Dec \u00b7 14-day range 76 pips \u00b7 market CALM (range at 40% of its last 250 days) \u00b7 CALM rules: stop 1.0 x range, NO target (closes at the day end), move the stop to entry + 5 pips once +0.25 x stop in profit; side set at 10:00 against any big overnight GBP-vs-EUR gap, then by a big 1-week move of AUD hedge funds (v1.09), else by the 10:00 price vote (v1.12) \u00b7 main trade + a SECOND trade (same side, stop 1.0 x range, target 0.2 x stop, no stop move) at 10:00 broker (11:00 am Dubai in summer, 12:00 pm in winter) \u00b7 everything closes at 23:45 broker (12:45 am Dubai in summer, 1:45 am in winter)",
    "what_note": "Tracks whether live GBP/USD signals do as well as the v1.14 MT4 test (his run 16). The auto-trader places each trade on the Capital.com demo (from 27 Oct). Decision after about 3 months.",
    "cost_note": "Results are pips per trade after the spread (at least 1.5 pips). 0.01 lot = 1,000 units = $0.10 per pip.",
    "net_label": "Net pips (v1.14 rules: main + second trade; holiday sell half size, FOMC buy full size)",
-   "state": "closed",
+   "state": "waiting",
    "mode": "calm",
    "regime": 0.404,
    "gap": null,
-   "message": "Market closed for the weekend. Next week: BUY days (pound crowd layers) (CFTC report of 21 Dec).",
+   "message": "Today is a BUY day (hedge funds crowded). Two trades open at 12:00 pm Dubai (10:00 broker): the main trade + a SECOND trade (same side, small target 0.2 x stop). CALM market: at 10:00 the side can switch if GBP runs away from EUR overnight, or by the v1.12 price vote; no target; stop moves to entry + 5 pips once +0.25 x stop in profit.",
    "price": null,
    "change": null,
    "entries": [],
    "spark": [],
    "journal": {
     "since": "04 Dec 2026",
-    "weekdays": 16,
+    "weekdays": 17,
     "trades": 31,
-    "days": 93.8,
-    "perday": 1.94,
+    "days": 88.2,
+    "perday": 1.82,
     "closed": 28,
     "win": 42.9,
     "inprofit": 82.1,
@@ -10616,9 +10617,33 @@
     "net": 169.1,
     "rules": "v1.14",
     "direction": null,
-    "green": 75.0
+    "green": 70.6
    },
    "jdays": [
+    {
+     "date": "2026-12-28",
+     "rules": "v1.14",
+     "label": "Mon 28 Dec",
+     "side": null,
+     "trades": [],
+     "final": false,
+     "code": 1,
+     "report": "2026-12-21",
+     "mode": "calm",
+     "regime": 0.404,
+     "gap": null,
+     "code_before_gap": 1,
+     "aud_code": 0,
+     "aud_flip": false,
+     "vote": 0,
+     "vote_parts": [
+      0,
+      0,
+      0
+     ],
+     "vote_flip": false,
+     "nonews": null
+    },
     {
      "date": "2026-12-25",
      "rules": "v1.14",
@@ -12869,58 +12894,6 @@
       "mode": "normal",
       "la": 0.2
      }
-    },
-    {
-     "date": "2026-11-16",
-     "rules": "v1.08",
-     "label": "Mon 16 Nov",
-     "side": "SELL",
-     "trades": [
-      {
-       "time": "12:00 pm",
-       "side": "SELL",
-       "name": "Layer 5 \u00b7 euro hedge funds trend",
-       "layer": 5,
-       "price": 1.32025,
-       "entry": 1.32025,
-       "stop": 1.32809,
-       "stop0": 1.32809,
-       "stop_pips": 78.4,
-       "mode": "normal",
-       "lock_px": null,
-       "locked": false,
-       "half_px": 1.31241,
-       "half": false,
-       "part": 1.0,
-       "size": "full",
-       "status": "eod",
-       "exit": 1.31829,
-       "exit_time": "1:45 am",
-       "pips": 18.1,
-       "res": 18.1,
-       "res_sized": 18.1,
-       "r": 0.231,
-       "live": null,
-       "spread": 1.5,
-       "next": null
-      }
-     ],
-     "final": true,
-     "code": -5,
-     "report": "2026-11-10",
-     "mode": "normal",
-     "regime": 0.528,
-     "gap": null,
-     "code_before_gap": 2,
-     "frozen": {
-      "code": -5,
-      "A": 0.007837142857142845,
-      "k": 1.0,
-      "t": 1.0,
-      "lock": false,
-      "mode": "normal",
-      "la": 0.25
-     }
     }
    ],
    "feed_error": false,
@@ -12930,16 +12903,16 @@
    "signal": "BUY",
    "layer": 1,
    "cftc_note": null,
-   "report": "2026-12-16",
+   "report": "2026-12-21",
    "range_pips": 75.7,
    "cftc": {
-    "levp": 0.058,
-    "nrp": 0.019,
-    "nrcp": 0.135,
+    "levp": 0.038,
+    "nrp": 0.135,
+    "nrcp": 0.808,
     "eur_levp": 0.019,
-    "eur_amcp": 0.942,
+    "eur_amcp": 0.635,
     "gbp_orp": 0.0,
-    "aud_chgp": 0.885,
+    "aud_chgp": 0.538,
     "aud_code": 0,
     "aud_flip": false,
     "vote": 0,
@@ -12951,8 +12924,7 @@
     "vote_flip": false,
     "nonews": null
    },
-   "eurgbp_z": null,
-   "status": "Paper"
+   "eurgbp_z": null
   },
   "BRENT": {
    "code": "BRENT",
@@ -12960,6 +12932,7 @@
    "symbol": "BRENT \u00b7 Capital.com Brent Oil Future",
    "live": false,
    "paper": true,
+   "status": "Paper",
    "version": "v1.18",
    "live_rules": "v1.18",
    "unit": "usd",
@@ -13353,35 +13326,43 @@
     ],
     "source": "MT4 BRENT_WED_HOL_v118.mq4 (md5 133efd7d6bab7f1c8b835d3a46128c57), his run 4 Dec 2026. y1 = 2018-21, y2 = 2022-26. My Python replay of the desk port on his M1 file (not MT4): GF 102 closed trades +$10,785 (2018-21 +$2,566 / 2022-26 +$8,219), W5 103 closed +$4,483."
    },
-   "state": "closed",
-   "message": "Market closed for the weekend.",
-   "price": 88.218,
-   "change": 0.0,
+   "state": "none",
+   "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break). v1.16 Monday gap check: runs at 10:00 broker.",
+   "price": null,
+   "change": null,
    "entries": [],
-   "spark": [
-    [
-     "2:55 am",
-     88.22,
-     88.22,
-     88.22,
-     88.22
-    ]
-   ],
+   "spark": [],
    "journal": {
     "since": "30 Nov 2026",
-    "weekdays": 20,
+    "weekdays": 21,
     "trades": 6,
-    "days": 25.0,
-    "perday": 0.3,
+    "days": 23.8,
+    "perday": 0.29,
     "closed": 5,
     "win": 60.0,
     "pf": 1.42,
     "net": 0.68,
     "rules": "v1.18",
     "direction": null,
-    "green": 10.0
+    "green": 9.5
    },
    "jdays": [
+    {
+     "date": "2026-12-28",
+     "rules": "v1.18",
+     "label": "Mon 28 Dec",
+     "side": null,
+     "trades": [],
+     "range_usd": 2.82,
+     "ruleB": true,
+     "ruleD_buy": false,
+     "ruleD_sell": false,
+     "ruleE": false,
+     "ruleF": false,
+     "wed": false,
+     "mid_pos": 0.523,
+     "mid_skip": true
+    },
     {
      "date": "2026-12-25",
      "rules": "v1.18",
@@ -14100,20 +14081,6 @@
      "ruleE": false,
      "ruleF": false,
      "wed": false
-    },
-    {
-     "date": "2026-11-13",
-     "rules": "v1.10",
-     "label": "Fri 13 Nov",
-     "side": null,
-     "trades": [],
-     "range_usd": 5.02,
-     "ruleB": false,
-     "ruleD_buy": false,
-     "ruleD_sell": false,
-     "ruleE": false,
-     "ruleF": false,
-     "wed": false
     }
    ],
    "feed_error": false,
@@ -14162,14 +14129,14 @@
     "next": [],
     "w4": {
      "ready": true,
-     "have": 283,
+     "have": 281,
      "need": 152,
      "missing": 0,
-     "empty": 0
+     "empty": 1
     },
     "close": "11:30 pm"
    },
-   "range_usd": 3.04,
+   "range_usd": 2.82,
    "v118": {
     "live_from": "2026-12-07",
     "active": true,
@@ -14241,7 +14208,7 @@
     "mid": {
      "pos": 0.523,
      "skip": true,
-     "closes": 283,
+     "closes": 281,
      "fresh": true,
      "window": 250,
      "low": 0.33,
@@ -14251,13 +14218,12 @@
    },
    "rule_today": {
     "wed": false,
-    "ruleB": false,
+    "ruleB": true,
     "ruleD_buy": false,
     "ruleD_sell": false,
     "ruleE": false,
     "ruleF": false
-   },
-   "status": "Paper"
+   }
   }
  }
 }
