@@ -1,5 +1,5 @@
 {
- "updated": "Mon 28 Dec \u00b7 2:00 am",
+ "updated": "Mon 28 Dec \u00b7 2:11 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -1626,7 +1626,7 @@
    "cost_note": "Pips are for the whole trade (\u2153-size trades count one third), after a fixed 1.0-pip spread (as in the MT4 test; fixed so shown levels never change). $ = at $100 risk per full-size trade, like the MT4 test.",
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "closed",
-   "message": "USDJPY prices not complete at 2:00 am Dubai (history not complete: 2026-12-25: 0 of ~1373 minutes so far - retrying (try 1 of 3)) \u2014 shows the last good update; checks again next minute.",
+   "message": "USDJPY prices not complete at 2:11 am Dubai (history not complete: 2026-12-25: 0 of ~1373 minutes so far - retrying (try 12 of 3)) \u2014 shows the last good update; checks again next minute.",
    "price": null,
    "change_pips": null,
    "atr_pips": 70.4,
@@ -4420,7 +4420,7 @@
    "cost_note": "Results are $ per barrel (sizes: full or \u2153), from the signal price with the backtest's slip, after a fixed 4-cent spread (the MT4 test's spread and Capital.com's usual; fixed so shown levels never change).",
    "net_label": "Net $ per barrel (v1.21)",
    "state": "closed",
-   "message": "Oil prices not complete at 2:00 am Dubai (history not complete: 2026-12-25: 1 of ~1378 minutes, no settlement bar so far - retrying (try 1 of 3)) \u2014 shows the last good update; checks again next minute.",
+   "message": "Oil prices not complete at 2:11 am Dubai (history not complete: 2026-12-25: 1 of ~1378 minutes, no settlement bar so far - retrying (try 12 of 3)) \u2014 shows the last good update; checks again next minute.",
    "price": null,
    "change": null,
    "entries": [],
@@ -5707,7 +5707,7 @@
    "cost_note": "Results are index points per trade after 0.8 points of cost (Capital.com spread + slippage).",
    "net_label": "Net points (v1.12 rules)",
    "state": "closed",
-   "message": "S&P paper update failed at 2:00 am Dubai (FeedError: minute history not complete yet (2026-12-25: 0 of ~1432 minute bars so far - retrying)) \u2014 shows the last good update; retries every minute.",
+   "message": "S&P paper update failed at 2:11 am Dubai (FeedError: minute history not complete yet (2026-12-25: 0 of ~1432 minute bars so far - retrying)) \u2014 shows the last good update; retries every minute.",
    "price": null,
    "change": null,
    "entries": [],
@@ -8983,7 +8983,7 @@
    "cost_note": "Results are index points for the whole trade at its v1.02 size (sells \u2153, the 25% / 15% part included), after a fixed 1.8-point spread (as in the MT4 test; entry, stop and part levels use it too). Capital.com's live spread is shown for reference only.",
    "net_label": "Net points (v1.02 rules)",
    "state": "closed",
-   "message": "Nasdaq paper update failed at 2:00 am Dubai (FeedError: minute history not complete yet (2026-12-25: 0 of ~1435 minute bars so far - retrying)) \u2014 shows the last good update; retries every minute.",
+   "message": "Nasdaq paper update failed at 2:11 am Dubai (FeedError: minute history not complete yet (2026-12-25: 0 of ~1435 minute bars so far - retrying)) \u2014 shows the last good update; retries every minute.",
    "price": null,
    "change": null,
    "entries": [],
@@ -10600,10 +10600,32 @@
    "regime": 0.404,
    "gap": null,
    "message": "Today is a BUY day (hedge funds crowded). Two trades open at 12:00 pm Dubai (10:00 broker): the main trade + a SECOND trade (same side, small target 0.2 x stop). CALM market: at 10:00 the side can switch if GBP runs away from EUR overnight, or by the v1.12 price vote; no target; stop moves to entry + 5 pips once +0.25 x stop in profit.",
-   "price": null,
-   "change": null,
+   "price": 1.27864,
+   "change": 0.00174,
    "entries": [],
-   "spark": [],
+   "spark": [
+    [
+     "2:00 am",
+     1.27722,
+     1.2769,
+     1.27722,
+     1.2769
+    ],
+    [
+     "2:05 am",
+     1.27857,
+     1.27834,
+     1.27863,
+     1.27806
+    ],
+    [
+     "2:10 am",
+     1.27864,
+     1.27858,
+     1.27889,
+     1.27858
+    ]
+   ],
    "journal": {
     "since": "04 Dec 2026",
     "weekdays": 17,
