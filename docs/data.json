@@ -1,5 +1,5 @@
 {
- "updated": "Mon 28 Dec \u00b7 12:45 pm",
+ "updated": "Mon 28 Dec \u00b7 12:46 pm",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -26,9 +26,9 @@
    "feed_error": false,
    "state": "sell",
    "message": "SELL day \u2014 up to 2 SELL trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3603.72,
+   "price": 3605.1,
    "close_at": "12:50 am",
-   "change": -32.26,
+   "change": -30.88,
    "size": 0.1,
    "datr": 84.57,
    "open_now": 1,
@@ -871,10 +871,17 @@
     ],
     [
      "12:40 pm",
-     3603.72,
+     3603.79,
      3598.64,
      3605.19,
      3598.62
+    ],
+    [
+     "12:45 pm",
+     3605.1,
+     3603.88,
+     3605.39,
+     3603.88
     ]
    ],
    "history": [
@@ -2483,8 +2490,8 @@
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "buy",
    "message": "PAPER BUY day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close. Day lock hit: no more trades today.",
-   "price": 162.857,
-   "change_pips": 95.3,
+   "price": 162.855,
+   "change_pips": 95.1,
    "atr_pips": 70.4,
    "entries": [
     {
@@ -3325,10 +3332,17 @@
     ],
     [
      "12:40 pm",
-     162.857,
+     162.86,
      162.834,
      162.862,
      162.827
+    ],
+    [
+     "12:45 pm",
+     162.855,
+     162.861,
+     162.87,
+     162.848
     ]
    ],
    "journal": {
@@ -6030,7 +6044,7 @@
     }
    ],
    "feed_error": false,
-   "live_spread_pips": 1.2,
+   "live_spread_pips": 1.0,
    "history_note": "history to 2026-12-27 (300 days)"
   },
   "OIL": {
@@ -6063,8 +6077,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "none",
    "message": "No trading today (not enough history or the day after a long break - same rule as the EA).",
-   "price": 80.775,
-   "change": 0.23,
+   "price": 80.705,
+   "change": 0.16,
    "entries": [],
    "spark": [
     [
@@ -6885,6 +6899,13 @@
      80.82,
      80.83,
      80.61
+    ],
+    [
+     "12:45 pm",
+     80.7,
+     80.77,
+     80.78,
+     80.67
     ]
    ],
    "journal": {
@@ -8125,8 +8146,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": 7399.0,
-   "change": -30.5,
+   "price": 7402.0,
+   "change": -27.5,
    "entries": [],
    "spark": [
     [
@@ -8947,6 +8968,13 @@
      7395.0,
      7400.6,
      7395.0
+    ],
+    [
+     "12:45 pm",
+     7402.0,
+     7399.1,
+     7402.7,
+     7399.1
     ]
    ],
    "journal": {
@@ -12195,8 +12223,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27746.1,
-   "change": -217.6,
+   "price": 27753.4,
+   "change": -210.3,
    "entries": [],
    "spark": [
     [
@@ -13017,6 +13045,13 @@
      27724.2,
      27761.7,
      27721.6
+    ],
+    [
+     "12:45 pm",
+     27753.4,
+     27745.6,
+     27761.7,
+     27745.6
     ]
    ],
    "journal": {
@@ -14601,8 +14636,8 @@
    "regime": 0.404,
    "gap": 0.093,
    "message": "PAPER BUY at 1.27603 (12:00 pm Dubai). Stop 1.26846, no target - it closes at 1:45 am Dubai. CALM day: when price reaches 1.27792, move the stop to 1.27653 (entry + 5 pips). + SECOND BUY (full size) at 1.27603 (12:00 pm Dubai), stop 1.26846, small target 1.27754, closes 1:45 am Dubai.",
-   "price": 1.27598,
-   "change": -0.00092,
+   "price": 1.27624,
+   "change": -0.00066,
    "entries": [
     {
      "time": "12:00 pm",
@@ -14628,7 +14663,7 @@
      "res": null,
      "res_sized": null,
      "r": null,
-     "live": -2.0,
+     "live": 0.6,
      "spread": 1.5,
      "next": "Hold \u00b7 stop 1.26846 \u00b7 no target \u00b7 when price reaches 1.27792, MOVE THE STOP to 1.27653 (entry + 5 pips) \u00b7 no half-close \u00b7 closes at 1:45 am Dubai"
     },
@@ -14656,7 +14691,7 @@
      "res": null,
      "res_sized": null,
      "r": null,
-     "live": -2.0,
+     "live": 0.6,
      "spread": 1.5,
      "next": "Hold \u00b7 SECOND trade \u00b7 stop 1.26846 \u00b7 small target 1.27754 (close it there) \u00b7 no stop move \u00b7 closes at 1:45 am Dubai"
     }
@@ -15564,6 +15599,13 @@
      1.27611,
      1.27644,
      1.27596
+    ],
+    [
+     "12:45 pm",
+     1.27624,
+     1.27599,
+     1.27628,
+     1.27595
     ]
    ],
    "journal": {
@@ -15612,7 +15654,7 @@
        "res": null,
        "res_sized": null,
        "r": null,
-       "live": -2.0,
+       "live": 0.6,
        "spread": 1.5,
        "next": "Hold \u00b7 stop 1.26846 \u00b7 no target \u00b7 when price reaches 1.27792, MOVE THE STOP to 1.27653 (entry + 5 pips) \u00b7 no half-close \u00b7 closes at 1:45 am Dubai"
       },
@@ -15640,7 +15682,7 @@
        "res": null,
        "res_sized": null,
        "r": null,
-       "live": -2.0,
+       "live": 0.6,
        "spread": 1.5,
        "next": "Hold \u00b7 SECOND trade \u00b7 stop 1.26846 \u00b7 small target 1.27754 (close it there) \u00b7 no stop move \u00b7 closes at 1:45 am Dubai"
       }
@@ -18358,8 +18400,8 @@
    },
    "state": "none",
    "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break). v1.16 Monday gap check: no gap trade (the 10:00 gap was not bigger than 0.5x the range).",
-   "price": 88.18,
-   "change": 0.02,
+   "price": 88.063,
+   "change": -0.1,
    "entries": [],
    "spark": [
     [
@@ -19180,6 +19222,13 @@
      88.22,
      88.23,
      88.02
+    ],
+    [
+     "12:45 pm",
+     88.06,
+     88.19,
+     88.19,
+     88.03
     ]
    ],
    "journal": {
