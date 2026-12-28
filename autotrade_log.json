@@ -1,12 +1,5 @@
 [
  {
-  "action": "rest closed on demo",
-  "detail": "US500|2026-12-10|6:40 pm|BUY|S&P 9:40 am New York opening move",
-  "market": "US500",
-  "ok": true,
-  "t": "Thu 10 Dec 7:59 PM"
- },
- {
   "action": "close part",
   "detail": "USDJPY|2026-12-10|6:38 pm|BUY|Week-so-far break (desk: close_now) ",
   "market": "USDJPY",
@@ -2798,5 +2791,12 @@
   "market": "GBPUSD",
   "ok": true,
   "t": "Mon 28 Dec 4:59 PM"
+ },
+ {
+  "action": "skip",
+  "detail": "BRENT|2026-12-28|5:00 pm|BUY|WM4: opposite trade still open (BRENT|2026-12-28|1:00 pm|SELL|Rule B \u00b7 day after US holiday) - no BUY and SELL at the same time",
+  "market": "BRENT",
+  "ok": false,
+  "t": "Mon 28 Dec 5:01 PM"
  }
 ]
