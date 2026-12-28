@@ -1,5 +1,5 @@
 {
- "updated": "Mon 28 Dec \u00b7 11:18 am",
+ "updated": "Mon 28 Dec \u00b7 11:19 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -26,9 +26,9 @@
    "feed_error": false,
    "state": "sell",
    "message": "SELL day \u2014 up to 2 SELL trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3599.86,
+   "price": 3599.55,
    "close_at": "12:50 am",
-   "change": -36.12,
+   "change": -36.43,
    "size": 0.1,
    "datr": 84.57,
    "open_now": 1,
@@ -752,7 +752,7 @@
     ],
     [
      "11:15 am",
-     3599.86,
+     3599.55,
      3601.86,
      3601.9,
      3598.9
@@ -2364,8 +2364,8 @@
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "buy",
    "message": "PAPER BUY day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close. Day lock hit: no more trades today.",
-   "price": 162.484,
-   "change_pips": 58.0,
+   "price": 162.47,
+   "change_pips": 56.6,
    "atr_pips": 70.4,
    "entries": [
     {
@@ -3087,10 +3087,10 @@
     ],
     [
      "11:15 am",
-     162.484,
+     162.47,
      162.516,
      162.541,
-     162.484
+     162.468
     ]
    ],
    "journal": {
@@ -5825,8 +5825,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "none",
    "message": "No trading today (not enough history or the day after a long break - same rule as the EA).",
-   "price": 80.805,
-   "change": 0.26,
+   "price": 80.695,
+   "change": 0.15,
    "entries": [],
    "spark": [
     [
@@ -6524,10 +6524,10 @@
     ],
     [
      "11:15 am",
-     80.81,
+     80.69,
      80.92,
      80.94,
-     80.8
+     80.64
     ]
    ],
    "journal": {
@@ -7768,8 +7768,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": 7389.1,
-   "change": -40.4,
+   "price": 7388.3,
+   "change": -41.2,
    "entries": [],
    "spark": [
     [
@@ -8467,10 +8467,10 @@
     ],
     [
      "11:15 am",
-     7389.1,
+     7388.3,
      7393.1,
      7395.6,
-     7389.0
+     7388.1
     ]
    ],
    "journal": {
@@ -11719,8 +11719,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27683.7,
-   "change": -280.0,
+   "price": 27674.9,
+   "change": -288.8,
    "entries": [],
    "spark": [
     [
@@ -12418,10 +12418,10 @@
     ],
     [
      "11:15 am",
-     27683.7,
+     27674.9,
      27719.7,
      27730.6,
-     27683.0
+     27673.0
     ]
    ],
    "journal": {
@@ -14006,8 +14006,8 @@
    "regime": 0.404,
    "gap": null,
    "message": "Today is a BUY day (hedge funds crowded). Two trades open at 12:00 pm Dubai (10:00 broker): the main trade + a SECOND trade (same side, small target 0.2 x stop). CALM market: at 10:00 the side can switch if GBP runs away from EUR overnight, or by the v1.12 price vote; no target; stop moves to entry + 5 pips once +0.25 x stop in profit.",
-   "price": 1.27612,
-   "change": -0.00078,
+   "price": 1.27608,
+   "change": -0.00082,
    "entries": [],
    "spark": [
     [
@@ -14789,7 +14789,7 @@
     ],
     [
      "11:15 am",
-     1.27612,
+     1.27608,
      1.2763,
      1.27635,
      1.27568
@@ -17519,8 +17519,8 @@
    },
    "state": "none",
    "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break). v1.16 Monday gap check: runs at 10:00 broker.",
-   "price": 88.223,
-   "change": 0.06,
+   "price": 88.073,
+   "change": -0.09,
    "entries": [],
    "spark": [
     [
@@ -18218,10 +18218,10 @@
     ],
     [
      "11:15 am",
-     88.22,
+     88.07,
      88.33,
      88.33,
-     88.19
+     88.03
     ]
    ],
    "journal": {
