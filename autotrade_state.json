@@ -9,8 +9,8 @@
   "start_equity": 1908.44,
   "stopped": false
  },
- "open_positions": 0,
- "open_risk_aed": 0,
+ "open_positions": 2,
+ "open_risk_aed": 49.86,
  "risk_usd": 13.614703880190607,
  "trades": {
   "BRENT|2026-12-24|9:00 pm|BUY|Rule F \u00b7 day before holiday (buy)": {
@@ -286,6 +286,33 @@
    "side": "SELL",
    "state": "closed",
    "stop": 162.345
+  },
+  "USDJPY|2026-12-28|5:10 am|BUY|Inside-week break": {
+   "desk_price": 162.029,
+   "market": "USDJPY",
+   "opened_at": "Mon 28 Dec 5:11 AM",
+   "overnight": false,
+   "part": {
+    "id": "00000000-7d63-5547-0495-7fc60004511e",
+    "level": 162.03,
+    "open": true,
+    "size": 3700.0,
+    "tp": 162.113
+   },
+   "part_x": 0.3,
+   "px_adj": 0.0,
+   "rest": {
+    "id": "00000000-7d63-5556-0495-7fc60004511e",
+    "level": 162.03,
+    "open": true,
+    "size": 8800.0,
+    "tp": null
+   },
+   "risk_aed": 49.86,
+   "risk_usd": 13.61,
+   "side": "BUY",
+   "state": "open",
+   "stop": 161.853
   }
  },
  "untracked_seen": {}
