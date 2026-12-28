@@ -1,5 +1,5 @@
 {
- "updated": "Mon 28 Dec \u00b7 4:19 pm",
+ "updated": "Mon 28 Dec \u00b7 4:20 pm",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -26,9 +26,9 @@
    "feed_error": false,
    "state": "sell",
    "message": "SELL day \u2014 up to 2 SELL trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3593.43,
+   "price": 3592.67,
    "close_at": "12:50 am",
-   "change": -42.55,
+   "change": -43.31,
    "size": 0.1,
    "datr": 84.57,
    "open_now": 1,
@@ -1172,7 +1172,7 @@
     ],
     [
      "4:15 pm",
-     3593.43,
+     3592.67,
      3594.38,
      3594.44,
      3590.95
@@ -6632,7 +6632,7 @@
     }
    ],
    "feed_error": false,
-   "live_spread_pips": 1.3,
+   "live_spread_pips": 1.2,
    "history_note": "history to 2026-12-27 (300 days)"
   },
   "OIL": {
@@ -6665,8 +6665,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "none",
    "message": "No trading today (not enough history or the day after a long break - same rule as the EA).",
-   "price": 80.64,
-   "change": 0.09,
+   "price": 80.725,
+   "change": 0.18,
    "entries": [],
    "spark": [
     [
@@ -7784,9 +7784,9 @@
     ],
     [
      "4:15 pm",
-     80.64,
+     80.72,
      80.55,
-     80.7,
+     80.72,
      80.53
     ]
    ],
@@ -9028,8 +9028,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": 7387.0,
-   "change": -42.5,
+   "price": 7386.7,
+   "change": -42.8,
    "entries": [],
    "spark": [
     [
@@ -10147,7 +10147,7 @@
     ],
     [
      "4:15 pm",
-     7387.0,
+     7386.7,
      7386.8,
      7387.2,
      7385.6
@@ -13399,8 +13399,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27690.4,
-   "change": -273.3,
+   "price": 27684.4,
+   "change": -279.3,
    "entries": [],
    "spark": [
     [
@@ -14518,7 +14518,7 @@
     ],
     [
      "4:15 pm",
-     27690.4,
+     27684.4,
      27698.4,
      27699.1,
      27682.4
@@ -16106,8 +16106,8 @@
    "regime": 0.404,
    "gap": 0.093,
    "message": "PAPER BUY at 1.27603 (12:00 pm Dubai). Stop 1.26846, no target - it closes at 1:45 am Dubai. CALM day: when price reaches 1.27792, move the stop to 1.27653 (entry + 5 pips). + Second trade closed (2:24 pm Dubai): +13.6 pips (target hit).",
-   "price": 1.27607,
-   "change": -0.00083,
+   "price": 1.27608,
+   "change": -0.00082,
    "entries": [
     {
      "time": "12:00 pm",
@@ -16133,7 +16133,7 @@
      "res": null,
      "res_sized": null,
      "r": null,
-     "live": -1.1,
+     "live": -1.0,
      "spread": 1.5,
      "next": "Hold \u00b7 stop 1.26846 \u00b7 no target \u00b7 when price reaches 1.27792, MOVE THE STOP to 1.27653 (entry + 5 pips) \u00b7 no half-close \u00b7 closes at 1:45 am Dubai"
     },
@@ -17366,9 +17366,9 @@
     ],
     [
      "4:15 pm",
-     1.27607,
+     1.27608,
      1.276,
-     1.27612,
+     1.27618,
      1.27582
     ]
    ],
@@ -17418,7 +17418,7 @@
        "res": null,
        "res_sized": null,
        "r": null,
-       "live": -1.1,
+       "live": -1.0,
        "spread": 1.5,
        "next": "Hold \u00b7 stop 1.26846 \u00b7 no target \u00b7 when price reaches 1.27792, MOVE THE STOP to 1.27653 (entry + 5 pips) \u00b7 no half-close \u00b7 closes at 1:45 am Dubai"
       },
@@ -20164,8 +20164,8 @@
    },
    "state": "sell",
    "message": "Today's signals: SELL (B). Stop 1.0x the 20-day range (rule C, MGAP and GF: 2.0x), no target; closes 11:30 pm Dubai if not stopped first. v1.16 Monday gap check: no gap trade (the 10:00 gap was not bigger than 0.5x the range).",
-   "price": 88.05,
-   "change": -0.11,
+   "price": 88.133,
+   "change": -0.03,
    "entries": [
     {
      "time": "1:00 pm",
@@ -21304,7 +21304,7 @@
     ],
     [
      "4:15 pm",
-     88.05,
+     88.13,
      87.99,
      88.13,
      87.95
