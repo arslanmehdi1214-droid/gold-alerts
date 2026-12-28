@@ -1,5 +1,5 @@
 {
- "updated": "Mon 28 Dec \u00b7 9:51 pm",
+ "updated": "Mon 28 Dec \u00b7 9:52 pm",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -32,9 +32,9 @@
    "feed_error": false,
    "state": "sell",
    "message": "SELL day \u2014 up to 2 SELL trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3589.01,
+   "price": 3589.0,
    "close_at": "12:50 am",
-   "change": -46.97,
+   "change": -46.98,
    "size": 0.1,
    "datr": 84.57,
    "open_now": 2,
@@ -1669,10 +1669,10 @@
     ],
     [
      "9:50 pm",
-     3589.01,
+     3589.0,
      3589.18,
      3589.65,
-     3588.87
+     3588.59
     ]
    ],
    "history": [
@@ -3281,8 +3281,8 @@
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "buy",
    "message": "PAPER BUY day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close. Day lock hit: no more trades today.",
-   "price": 162.668,
-   "change_pips": 76.4,
+   "price": 162.669,
+   "change_pips": 76.5,
    "atr_pips": 70.4,
    "entries": [
     {
@@ -4893,7 +4893,7 @@
     ],
     [
      "9:50 pm",
-     162.668,
+     162.669,
      162.669,
      162.67,
      162.666
@@ -9221,7 +9221,7 @@
      "9:50 pm",
      79.19,
      79.16,
-     79.2,
+     79.22,
      79.16
     ]
    ],
@@ -10463,8 +10463,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "sell",
    "message": "PAPER SELL day: 1 trade today (1 running). Only SELL signals count today (max 3; no 2nd/3rd trade from 11:00 am New York or once the day is up half a stop). Each trade keeps its stop, no half-close; everything closes at 12:30 am Dubai (3:30 pm New York). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": 7404.0,
-   "change": -25.5,
+   "price": 7402.2,
+   "change": -27.3,
    "entries": [
     {
      "time": "6:40 pm",
@@ -10488,7 +10488,7 @@
      "res_sized": null,
      "r": null,
      "r_sized": null,
-     "live": -18.8,
+     "live": -17.0,
      "spread": 0.8
     }
    ],
@@ -12077,10 +12077,10 @@
     ],
     [
      "9:50 pm",
-     7404.0,
+     7402.2,
      7405.5,
      7405.5,
-     7403.7
+     7401.7
     ]
    ],
    "journal": {
@@ -12141,7 +12141,7 @@
        "res_sized": null,
        "r": null,
        "r_sized": null,
-       "live": -18.8,
+       "live": -17.0,
        "spread": 0.8
       }
      ],
@@ -15368,8 +15368,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "sell",
    "message": "2 paper trades today (1 running). Each closes 25% (buys) / 15% (sells) at its part level, then the stop goes to the entry and trails 0.45 x range behind the best price; everything closes at the 1:00 am Dubai close. At most 2 trades a day.",
-   "price": 27789.0,
-   "change": -174.7,
+   "price": 27780.3,
+   "change": -183.4,
    "entries": [
     {
      "time": "5:36 pm",
@@ -15422,7 +15422,7 @@
      "res_sized": null,
      "r": null,
      "r_sized": null,
-     "live": 2.7,
+     "live": 5.6,
      "rwf": null,
      "spread": 1.8,
      "spread_live": 1.8
@@ -17013,10 +17013,10 @@
     ],
     [
      "9:50 pm",
-     27789.0,
+     27780.3,
      27798.7,
      27798.9,
-     27788.0
+     27778.2
     ]
    ],
    "journal": {
@@ -17092,7 +17092,7 @@
        "res_sized": null,
        "r": null,
        "r_sized": null,
-       "live": 2.7,
+       "live": 5.6,
        "rwf": null,
        "spread": 1.8,
        "spread_live": 1.8
@@ -20389,7 +20389,7 @@
      "9:50 pm",
      1.27571,
      1.27563,
-     1.27573,
+     1.27574,
      1.27562
     ]
    ],
@@ -23185,8 +23185,8 @@
    },
    "state": "mixed",
    "message": "Today's signals: SELL (B), BUY (WM4). Stop 1.0x the 20-day range (rule C, MGAP and GF: 2.0x), no target; closes 11:30 pm Dubai if not stopped first. v1.16 Monday gap check: no gap trade (the 10:00 gap was not bigger than 0.5x the range). v1.17: BUY (WM4) = W rule(s) now LIVE.",
-   "price": 87.14,
-   "change": -1.02,
+   "price": 87.17,
+   "change": -0.99,
    "entries": [
     {
      "time": "1:00 pm",
@@ -24815,9 +24815,9 @@
     ],
     [
      "9:50 pm",
+     87.17,
      87.14,
-     87.14,
-     87.16,
+     87.19,
      87.13
     ]
    ],
