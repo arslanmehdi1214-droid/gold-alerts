@@ -1,16 +1,16 @@
 {
- "balance": 1918.19,
+ "balance": 1918.06,
  "balance_ccy": "AED",
  "calendar": {},
  "day": {
   "date": "2026-12-28",
-  "pl": 12.78,
+  "pl": 12.52,
   "start_balance": 1908.44,
   "start_equity": 1908.44,
   "stopped": false
  },
- "open_positions": 1,
- "open_risk_aed": 48.72,
+ "open_positions": 3,
+ "open_risk_aed": 143.24,
  "risk_usd": 13.614703880190607,
  "trades": {
   "BRENT|2026-12-24|9:00 pm|BUY|Rule F \u00b7 day before holiday (buy)": {
@@ -75,6 +75,46 @@
    "side": "BUY",
    "state": "closed",
    "stop": 1.26935
+  },
+  "GBPUSD|2026-12-28|12:00 pm|BUY|Layer 1 \u00b7 hedge funds crowded": {
+   "desk_price": 1.27603,
+   "market": "GBPUSD",
+   "opened_at": "Mon 28 Dec 12:01 PM",
+   "overnight": false,
+   "part_x": 0.0,
+   "px_adj": 0.0,
+   "rest": {
+    "id": "00000000-7d65-8864-0495-7fc60004511e",
+    "level": 1.27584,
+    "open": true,
+    "size": 1700.0,
+    "tp": null
+   },
+   "risk_aed": 47.26,
+   "risk_usd": 13.61,
+   "side": "BUY",
+   "state": "open",
+   "stop": 1.26846
+  },
+  "GBPUSD|2026-12-28|12:00 pm|BUY|Second trade \u00b7 small target, same side": {
+   "desk_price": 1.27603,
+   "market": "GBPUSD",
+   "opened_at": "Mon 28 Dec 12:01 PM",
+   "overnight": false,
+   "part": {
+    "id": "00000000-7d65-886f-0495-7fc60004511e",
+    "level": 1.27584,
+    "open": true,
+    "size": 1700.0,
+    "tp": 1.27735
+   },
+   "part_x": 1.0,
+   "px_adj": 0.0,
+   "risk_aed": 47.26,
+   "risk_usd": 13.61,
+   "side": "BUY",
+   "state": "open",
+   "stop": 1.26846
   },
   "GOLD|2026-12-24|3:00 am|BUY|N3 inside": {
    "desk_price": 3627.63,
