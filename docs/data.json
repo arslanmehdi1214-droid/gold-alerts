@@ -1,5 +1,5 @@
 {
- "updated": "Mon 28 Dec \u00b7 1:00 pm",
+ "updated": "Mon 28 Dec \u00b7 1:01 pm",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -26,9 +26,9 @@
    "feed_error": false,
    "state": "sell",
    "message": "SELL day \u2014 up to 2 SELL trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3599.97,
+   "price": 3600.16,
    "close_at": "12:50 am",
-   "change": -36.01,
+   "change": -35.82,
    "size": 0.1,
    "datr": 84.57,
    "open_now": 1,
@@ -892,10 +892,17 @@
     ],
     [
      "12:55 pm",
-     3599.97,
+     3600.64,
      3605.08,
      3605.31,
      3599.19
+    ],
+    [
+     "1:00 pm",
+     3600.16,
+     3600.67,
+     3600.85,
+     3599.64
     ]
    ],
    "history": [
@@ -2504,8 +2511,8 @@
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "buy",
    "message": "PAPER BUY day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close. Day lock hit: no more trades today.",
-   "price": 162.853,
-   "change_pips": 94.9,
+   "price": 162.846,
+   "change_pips": 94.2,
    "atr_pips": 70.4,
    "entries": [
     {
@@ -3371,6 +3378,13 @@
      162.832,
      162.865,
      162.828
+    ],
+    [
+     "1:00 pm",
+     162.846,
+     162.854,
+     162.857,
+     162.846
     ]
    ],
    "journal": {
@@ -6072,7 +6086,7 @@
     }
    ],
    "feed_error": false,
-   "live_spread_pips": 1.2,
+   "live_spread_pips": 1.4,
    "history_note": "history to 2026-12-27 (300 days)"
   },
   "OIL": {
@@ -6105,8 +6119,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "none",
    "message": "No trading today (not enough history or the day after a long break - same rule as the EA).",
-   "price": 80.965,
-   "change": 0.42,
+   "price": 81.06,
+   "change": 0.52,
    "entries": [],
    "spark": [
     [
@@ -6948,6 +6962,13 @@
      80.66,
      81.0,
      80.66
+    ],
+    [
+     "1:00 pm",
+     81.06,
+     80.97,
+     81.08,
+     80.94
     ]
    ],
    "journal": {
@@ -8188,8 +8209,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": 7397.5,
-   "change": -32.0,
+   "price": 7396.7,
+   "change": -32.8,
    "entries": [],
    "spark": [
     [
@@ -9031,6 +9052,13 @@
      7400.2,
      7400.2,
      7396.7
+    ],
+    [
+     "1:00 pm",
+     7396.7,
+     7397.6,
+     7398.6,
+     7395.7
     ]
    ],
    "journal": {
@@ -12279,8 +12307,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27732.7,
-   "change": -231.0,
+   "price": 27725.4,
+   "change": -238.3,
    "entries": [],
    "spark": [
     [
@@ -13122,6 +13150,13 @@
      27743.4,
      27744.2,
      27727.2
+    ],
+    [
+     "1:00 pm",
+     27725.4,
+     27735.6,
+     27739.6,
+     27714.6
     ]
    ],
    "journal": {
@@ -14706,8 +14741,8 @@
    "regime": 0.404,
    "gap": 0.093,
    "message": "PAPER BUY at 1.27603 (12:00 pm Dubai). Stop 1.26846, no target - it closes at 1:45 am Dubai. CALM day: when price reaches 1.27792, move the stop to 1.27653 (entry + 5 pips). + SECOND BUY (full size) at 1.27603 (12:00 pm Dubai), stop 1.26846, small target 1.27754, closes 1:45 am Dubai.",
-   "price": 1.27579,
-   "change": -0.00111,
+   "price": 1.27568,
+   "change": -0.00122,
    "entries": [
     {
      "time": "12:00 pm",
@@ -14733,7 +14768,7 @@
      "res": null,
      "res_sized": null,
      "r": null,
-     "live": -3.9,
+     "live": -5.0,
      "spread": 1.5,
      "next": "Hold \u00b7 stop 1.26846 \u00b7 no target \u00b7 when price reaches 1.27792, MOVE THE STOP to 1.27653 (entry + 5 pips) \u00b7 no half-close \u00b7 closes at 1:45 am Dubai"
     },
@@ -14761,7 +14796,7 @@
      "res": null,
      "res_sized": null,
      "r": null,
-     "live": -3.9,
+     "live": -5.0,
      "spread": 1.5,
      "next": "Hold \u00b7 SECOND trade \u00b7 stop 1.26846 \u00b7 small target 1.27754 (close it there) \u00b7 no stop move \u00b7 closes at 1:45 am Dubai"
     }
@@ -15690,6 +15725,13 @@
      1.27601,
      1.27605,
      1.27559
+    ],
+    [
+     "1:00 pm",
+     1.27568,
+     1.27579,
+     1.27582,
+     1.27556
     ]
    ],
    "journal": {
@@ -15738,7 +15780,7 @@
        "res": null,
        "res_sized": null,
        "r": null,
-       "live": -3.9,
+       "live": -5.0,
        "spread": 1.5,
        "next": "Hold \u00b7 stop 1.26846 \u00b7 no target \u00b7 when price reaches 1.27792, MOVE THE STOP to 1.27653 (entry + 5 pips) \u00b7 no half-close \u00b7 closes at 1:45 am Dubai"
       },
@@ -15766,7 +15808,7 @@
        "res": null,
        "res_sized": null,
        "r": null,
-       "live": -3.9,
+       "live": -5.0,
        "spread": 1.5,
        "next": "Hold \u00b7 SECOND trade \u00b7 stop 1.26846 \u00b7 small target 1.27754 (close it there) \u00b7 no stop move \u00b7 closes at 1:45 am Dubai"
       }
@@ -18482,11 +18524,32 @@
     ],
     "source": "MT4 BRENT_WED_HOL_v118.mq4 (md5 133efd7d6bab7f1c8b835d3a46128c57), his run 4 Dec 2026. y1 = 2018-21, y2 = 2022-26. My Python replay of the desk port on his M1 file (not MT4): GF 102 closed trades +$10,785 (2018-21 +$2,566 / 2022-26 +$8,219), W5 103 closed +$4,483."
    },
-   "state": "none",
-   "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break). v1.16 Monday gap check: no gap trade (the 10:00 gap was not bigger than 0.5x the range).",
-   "price": 88.4,
-   "change": 0.24,
-   "entries": [],
+   "state": "sell",
+   "message": "Today's signals: SELL (B). Stop 1.0x the 20-day range (rule C, MGAP and GF: 2.0x), no target; closes 11:30 pm Dubai if not stopped first. v1.16 Monday gap check: no gap trade (the 10:00 gap was not bigger than 0.5x the range).",
+   "price": 88.513,
+   "change": 0.35,
+   "entries": [
+    {
+     "time": "1:00 pm",
+     "side": "SELL",
+     "name": "Rule B \u00b7 day after US holiday",
+     "rule": "B",
+     "tag": null,
+     "price": 88.41,
+     "entry": 88.41,
+     "stop": 91.23,
+     "stop0": 91.23,
+     "stop_usd": 2.82,
+     "status": "open",
+     "size": "full",
+     "part": 1.0,
+     "half": false,
+     "exit": null,
+     "exit_time": null,
+     "res": null,
+     "res_sized": null
+    }
+   ],
    "spark": [
     [
      "3:00 am",
@@ -19327,14 +19390,21 @@
      88.08,
      88.44,
      88.07
+    ],
+    [
+     "1:00 pm",
+     88.51,
+     88.41,
+     88.51,
+     88.36
     ]
    ],
    "journal": {
     "since": "30 Nov 2026",
     "weekdays": 21,
-    "trades": 6,
-    "days": 23.8,
-    "perday": 0.29,
+    "trades": 7,
+    "days": 28.6,
+    "perday": 0.33,
     "closed": 5,
     "win": 60.0,
     "pf": 1.42,
@@ -19348,8 +19418,29 @@
      "date": "2026-12-28",
      "rules": "v1.18",
      "label": "Mon 28 Dec",
-     "side": null,
-     "trades": [],
+     "side": "SELL",
+     "trades": [
+      {
+       "time": "1:00 pm",
+       "side": "SELL",
+       "name": "Rule B \u00b7 day after US holiday",
+       "rule": "B",
+       "tag": null,
+       "price": 88.41,
+       "entry": 88.41,
+       "stop": 91.23,
+       "stop0": 91.23,
+       "stop_usd": 2.82,
+       "status": "open",
+       "size": "full",
+       "part": 1.0,
+       "half": false,
+       "exit": null,
+       "exit_time": null,
+       "res": null,
+       "res_sized": null
+      }
+     ],
      "range_usd": 2.82,
      "ruleB": true,
      "ruleD_buy": false,
