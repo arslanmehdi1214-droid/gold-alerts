@@ -1,5 +1,5 @@
 {
- "updated": "Mon 28 Dec \u00b7 12:03 pm",
+ "updated": "Mon 28 Dec \u00b7 12:04 pm",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -26,9 +26,9 @@
    "feed_error": false,
    "state": "sell",
    "message": "SELL day \u2014 up to 2 SELL trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3597.35,
+   "price": 3597.61,
    "close_at": "12:50 am",
-   "change": -38.63,
+   "change": -38.37,
    "size": 0.1,
    "datr": 84.57,
    "open_now": 1,
@@ -815,7 +815,7 @@
     ],
     [
      "12:00 pm",
-     3597.35,
+     3597.61,
      3595.18,
      3599.18,
      3594.91
@@ -2427,8 +2427,8 @@
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "buy",
    "message": "PAPER BUY day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close. Day lock hit: no more trades today.",
-   "price": 162.773,
-   "change_pips": 86.9,
+   "price": 162.785,
+   "change_pips": 88.1,
    "atr_pips": 70.4,
    "entries": [
     {
@@ -3213,9 +3213,9 @@
     ],
     [
      "12:00 pm",
-     162.773,
+     162.785,
      162.669,
-     162.786,
+     162.787,
      162.669
     ]
    ],
@@ -5951,8 +5951,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "none",
    "message": "No trading today (not enough history or the day after a long break - same rule as the EA).",
-   "price": 80.805,
-   "change": 0.26,
+   "price": 80.77,
+   "change": 0.22,
    "entries": [],
    "spark": [
     [
@@ -6713,10 +6713,10 @@
     ],
     [
      "12:00 pm",
-     80.81,
+     80.77,
      80.98,
      81.05,
-     80.79
+     80.7
     ]
    ],
    "journal": {
@@ -7957,8 +7957,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": 7394.1,
-   "change": -35.4,
+   "price": 7394.0,
+   "change": -35.5,
    "entries": [],
    "spark": [
     [
@@ -8719,7 +8719,7 @@
     ],
     [
      "12:00 pm",
-     7394.1,
+     7394.0,
      7389.0,
      7394.7,
      7389.0
@@ -11971,8 +11971,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27692.6,
-   "change": -271.1,
+   "price": 27694.6,
+   "change": -269.1,
    "entries": [],
    "spark": [
     [
@@ -12733,9 +12733,9 @@
     ],
     [
      "12:00 pm",
-     27692.6,
+     27694.6,
      27642.9,
-     27695.4,
+     27697.8,
      27641.9
     ]
    ],
@@ -18022,8 +18022,8 @@
    },
    "state": "none",
    "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break). v1.16 Monday gap check: no gap trade (the 10:00 gap was not bigger than 0.5x the range).",
-   "price": 88.22,
-   "change": 0.06,
+   "price": 88.173,
+   "change": 0.01,
    "entries": [],
    "spark": [
     [
@@ -18784,10 +18784,10 @@
     ],
     [
      "12:00 pm",
-     88.22,
+     88.17,
      88.46,
      88.51,
-     88.2
+     88.1
     ]
    ],
    "journal": {
