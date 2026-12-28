@@ -1,5 +1,5 @@
 {
- "updated": "Mon 28 Dec \u00b7 3:15 pm",
+ "updated": "Mon 28 Dec \u00b7 3:16 pm",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -26,9 +26,9 @@
    "feed_error": false,
    "state": "sell",
    "message": "SELL day \u2014 up to 2 SELL trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3598.27,
+   "price": 3598.13,
    "close_at": "12:50 am",
-   "change": -37.71,
+   "change": -37.85,
    "size": 0.1,
    "datr": 84.57,
    "open_now": 1,
@@ -1081,10 +1081,17 @@
     ],
     [
      "3:10 pm",
-     3598.27,
+     3598.5,
      3599.36,
      3600.4,
-     3598.2
+     3598.09
+    ],
+    [
+     "3:15 pm",
+     3598.13,
+     3598.56,
+     3598.78,
+     3597.87
     ]
    ],
    "history": [
@@ -2693,8 +2700,8 @@
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "buy",
    "message": "PAPER BUY day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close. Day lock hit: no more trades today.",
-   "price": 162.733,
-   "change_pips": 82.9,
+   "price": 162.725,
+   "change_pips": 82.1,
    "atr_pips": 70.4,
    "entries": [
     {
@@ -3749,6 +3756,13 @@
      162.711,
      162.735,
      162.7
+    ],
+    [
+     "3:15 pm",
+     162.725,
+     162.731,
+     162.738,
+     162.724
     ]
    ],
    "journal": {
@@ -6450,7 +6464,7 @@
     }
    ],
    "feed_error": false,
-   "live_spread_pips": 1.0,
+   "live_spread_pips": 1.2,
    "history_note": "history to 2026-12-27 (300 days)"
   },
   "OIL": {
@@ -6483,8 +6497,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "none",
    "message": "No trading today (not enough history or the day after a long break - same rule as the EA).",
-   "price": 80.77,
-   "change": 0.22,
+   "price": 80.745,
+   "change": 0.2,
    "entries": [],
    "spark": [
     [
@@ -7515,6 +7529,13 @@
      80.64,
      80.79,
      80.64
+    ],
+    [
+     "3:15 pm",
+     80.75,
+     80.76,
+     80.77,
+     80.7
     ]
    ],
    "journal": {
@@ -8755,8 +8776,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": 7394.5,
-   "change": -35.0,
+   "price": 7394.7,
+   "change": -34.8,
    "entries": [],
    "spark": [
     [
@@ -9787,6 +9808,13 @@
      7397.3,
      7397.7,
      7394.5
+    ],
+    [
+     "3:15 pm",
+     7394.7,
+     7394.2,
+     7394.8,
+     7394.2
     ]
    ],
    "journal": {
@@ -13035,8 +13063,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27739.3,
-   "change": -224.4,
+   "price": 27739.8,
+   "change": -223.9,
    "entries": [],
    "spark": [
     [
@@ -14067,6 +14095,13 @@
      27754.9,
      27758.1,
      27739.3
+    ],
+    [
+     "3:15 pm",
+     27739.8,
+     27739.2,
+     27740.2,
+     27734.6
     ]
    ],
    "journal": {
@@ -16824,6 +16859,13 @@
      1.27744,
      1.27768,
      1.27732
+    ],
+    [
+     "3:15 pm",
+     1.27732,
+     1.27732,
+     1.27732,
+     1.27729
     ]
    ],
    "journal": {
@@ -19618,8 +19660,8 @@
    },
    "state": "sell",
    "message": "Today's signals: SELL (B). Stop 1.0x the 20-day range (rule C, MGAP and GF: 2.0x), no target; closes 11:30 pm Dubai if not stopped first. v1.16 Monday gap check: no gap trade (the 10:00 gap was not bigger than 0.5x the range).",
-   "price": 88.203,
-   "change": 0.04,
+   "price": 88.173,
+   "change": 0.01,
    "entries": [
     {
      "time": "1:00 pm",
@@ -20671,6 +20713,13 @@
      88.06,
      88.23,
      88.06
+    ],
+    [
+     "3:15 pm",
+     88.17,
+     88.19,
+     88.2,
+     88.11
     ]
    ],
    "journal": {
