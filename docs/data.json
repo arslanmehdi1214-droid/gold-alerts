@@ -1,5 +1,5 @@
 {
- "updated": "Mon 28 Dec \u00b7 12:30 pm",
+ "updated": "Mon 28 Dec \u00b7 12:31 pm",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -26,9 +26,9 @@
    "feed_error": false,
    "state": "sell",
    "message": "SELL day \u2014 up to 2 SELL trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3598.59,
+   "price": 3598.61,
    "close_at": "12:50 am",
-   "change": -37.39,
+   "change": -37.37,
    "size": 0.1,
    "datr": 84.57,
    "open_now": 1,
@@ -850,10 +850,17 @@
     ],
     [
      "12:25 pm",
-     3598.59,
+     3598.95,
      3599.12,
      3600.0,
      3597.11
+    ],
+    [
+     "12:30 pm",
+     3598.61,
+     3598.94,
+     3599.53,
+     3597.84
     ]
    ],
    "history": [
@@ -2462,8 +2469,8 @@
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "buy",
    "message": "PAPER BUY day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close. Day lock hit: no more trades today.",
-   "price": 162.851,
-   "change_pips": 94.7,
+   "price": 162.84,
+   "change_pips": 93.6,
    "atr_pips": 70.4,
    "entries": [
     {
@@ -3287,6 +3294,13 @@
      162.784,
      162.852,
      162.78
+    ],
+    [
+     "12:30 pm",
+     162.84,
+     162.852,
+     162.856,
+     162.839
     ]
    ],
    "journal": {
@@ -6021,8 +6035,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "none",
    "message": "No trading today (not enough history or the day after a long break - same rule as the EA).",
-   "price": 80.635,
-   "change": 0.09,
+   "price": 80.65,
+   "change": 0.11,
    "entries": [],
    "spark": [
     [
@@ -6822,6 +6836,13 @@
      80.78,
      80.89,
      80.58
+    ],
+    [
+     "12:30 pm",
+     80.65,
+     80.63,
+     80.69,
+     80.55
     ]
    ],
    "journal": {
@@ -8029,7 +8050,7 @@
    ],
    "feed_error": false,
    "epic": "OIL_CRUDE",
-   "live_spread": 0.04,
+   "live_spread": 0.033,
    "history_note": "history to 2026-12-27 (60 days)"
   },
   "US500": {
@@ -8062,8 +8083,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": 7393.5,
-   "change": -36.0,
+   "price": 7392.2,
+   "change": -37.3,
    "entries": [],
    "spark": [
     [
@@ -8863,6 +8884,13 @@
      7392.0,
      7394.5,
      7391.1
+    ],
+    [
+     "12:30 pm",
+     7392.2,
+     7393.2,
+     7394.2,
+     7392.2
     ]
    ],
    "journal": {
@@ -12111,8 +12139,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27699.3,
-   "change": -264.4,
+   "price": 27691.8,
+   "change": -271.9,
    "entries": [],
    "spark": [
     [
@@ -12912,6 +12940,13 @@
      27685.3,
      27702.9,
      27681.7
+    ],
+    [
+     "12:30 pm",
+     27691.8,
+     27698.2,
+     27704.9,
+     27691.3
     ]
    ],
    "journal": {
@@ -14496,8 +14531,8 @@
    "regime": 0.404,
    "gap": 0.093,
    "message": "PAPER BUY at 1.27603 (12:00 pm Dubai). Stop 1.26846, no target - it closes at 1:45 am Dubai. CALM day: when price reaches 1.27792, move the stop to 1.27653 (entry + 5 pips). + SECOND BUY (full size) at 1.27603 (12:00 pm Dubai), stop 1.26846, small target 1.27754, closes 1:45 am Dubai.",
-   "price": 1.27558,
-   "change": -0.00132,
+   "price": 1.27579,
+   "change": -0.00111,
    "entries": [
     {
      "time": "12:00 pm",
@@ -14523,7 +14558,7 @@
      "res": null,
      "res_sized": null,
      "r": null,
-     "live": -6.0,
+     "live": -3.9,
      "spread": 1.5,
      "next": "Hold \u00b7 stop 1.26846 \u00b7 no target \u00b7 when price reaches 1.27792, MOVE THE STOP to 1.27653 (entry + 5 pips) \u00b7 no half-close \u00b7 closes at 1:45 am Dubai"
     },
@@ -14551,7 +14586,7 @@
      "res": null,
      "res_sized": null,
      "r": null,
-     "live": -6.0,
+     "live": -3.9,
      "spread": 1.5,
      "next": "Hold \u00b7 SECOND trade \u00b7 stop 1.26846 \u00b7 small target 1.27754 (close it there) \u00b7 no stop move \u00b7 closes at 1:45 am Dubai"
     }
@@ -15438,6 +15473,13 @@
      1.27587,
      1.27602,
      1.27553
+    ],
+    [
+     "12:30 pm",
+     1.27579,
+     1.2756,
+     1.27582,
+     1.27552
     ]
    ],
    "journal": {
@@ -15486,7 +15528,7 @@
        "res": null,
        "res_sized": null,
        "r": null,
-       "live": -6.0,
+       "live": -3.9,
        "spread": 1.5,
        "next": "Hold \u00b7 stop 1.26846 \u00b7 no target \u00b7 when price reaches 1.27792, MOVE THE STOP to 1.27653 (entry + 5 pips) \u00b7 no half-close \u00b7 closes at 1:45 am Dubai"
       },
@@ -15514,7 +15556,7 @@
        "res": null,
        "res_sized": null,
        "r": null,
-       "live": -6.0,
+       "live": -3.9,
        "spread": 1.5,
        "next": "Hold \u00b7 SECOND trade \u00b7 stop 1.26846 \u00b7 small target 1.27754 (close it there) \u00b7 no stop move \u00b7 closes at 1:45 am Dubai"
       }
@@ -18232,8 +18274,8 @@
    },
    "state": "none",
    "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break). v1.16 Monday gap check: no gap trade (the 10:00 gap was not bigger than 0.5x the range).",
-   "price": 87.993,
-   "change": -0.17,
+   "price": 88.005,
+   "change": -0.16,
    "entries": [],
    "spark": [
     [
@@ -19033,6 +19075,13 @@
      88.28,
      88.36,
      87.94
+    ],
+    [
+     "12:30 pm",
+     88.0,
+     87.98,
+     88.06,
+     87.92
     ]
    ],
    "journal": {
