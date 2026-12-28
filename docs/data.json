@@ -1,5 +1,5 @@
 {
- "updated": "Mon 28 Dec \u00b7 1:20 pm",
+ "updated": "Mon 28 Dec \u00b7 1:21 pm",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -26,9 +26,9 @@
    "feed_error": false,
    "state": "sell",
    "message": "SELL day \u2014 up to 2 SELL trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3601.95,
+   "price": 3603.04,
    "close_at": "12:50 am",
-   "change": -34.03,
+   "change": -32.94,
    "size": 0.1,
    "datr": 84.57,
    "open_now": 1,
@@ -920,10 +920,17 @@
     ],
     [
      "1:15 pm",
-     3601.95,
+     3602.09,
      3601.17,
      3603.05,
      3600.33
+    ],
+    [
+     "1:20 pm",
+     3603.04,
+     3602.06,
+     3603.08,
+     3602.06
     ]
    ],
    "history": [
@@ -2532,8 +2539,8 @@
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "buy",
    "message": "PAPER BUY day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close. Day lock hit: no more trades today.",
-   "price": 162.849,
-   "change_pips": 94.5,
+   "price": 162.839,
+   "change_pips": 93.5,
    "atr_pips": 70.4,
    "entries": [
     {
@@ -3427,6 +3434,13 @@
      162.831,
      162.851,
      162.813
+    ],
+    [
+     "1:20 pm",
+     162.839,
+     162.848,
+     162.848,
+     162.833
     ]
    ],
    "journal": {
@@ -6161,8 +6175,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "none",
    "message": "No trading today (not enough history or the day after a long break - same rule as the EA).",
-   "price": 80.795,
-   "change": 0.25,
+   "price": 80.815,
+   "change": 0.27,
    "entries": [],
    "spark": [
     [
@@ -7032,6 +7046,13 @@
      80.94,
      81.08,
      80.78
+    ],
+    [
+     "1:20 pm",
+     80.81,
+     80.8,
+     80.81,
+     80.77
     ]
    ],
    "journal": {
@@ -8272,8 +8293,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": 7394.5,
-   "change": -35.0,
+   "price": 7395.1,
+   "change": -34.4,
    "entries": [],
    "spark": [
     [
@@ -9143,6 +9164,13 @@
      7395.1,
      7395.5,
      7393.0
+    ],
+    [
+     "1:20 pm",
+     7395.1,
+     7394.8,
+     7395.2,
+     7394.2
     ]
    ],
    "journal": {
@@ -12391,8 +12419,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27702.3,
-   "change": -261.4,
+   "price": 27708.3,
+   "change": -255.4,
    "entries": [],
    "spark": [
     [
@@ -13262,6 +13290,13 @@
      27710.2,
      27712.8,
      27696.7
+    ],
+    [
+     "1:20 pm",
+     27708.3,
+     27702.9,
+     27708.3,
+     27700.7
     ]
    ],
    "journal": {
@@ -15858,6 +15893,13 @@
      1.27584,
      1.27635,
      1.27584
+    ],
+    [
+     "1:20 pm",
+     1.27613,
+     1.27615,
+     1.27624,
+     1.27613
     ]
    ],
    "journal": {
@@ -18652,8 +18694,8 @@
    },
    "state": "sell",
    "message": "Today's signals: SELL (B). Stop 1.0x the 20-day range (rule C, MGAP and GF: 2.0x), no target; closes 11:30 pm Dubai if not stopped first. v1.16 Monday gap check: no gap trade (the 10:00 gap was not bigger than 0.5x the range).",
-   "price": 88.193,
-   "change": 0.03,
+   "price": 88.213,
+   "change": 0.05,
    "entries": [
     {
      "time": "1:00 pm",
@@ -19543,6 +19585,13 @@
      88.19,
      88.36,
      88.5,
+     88.17
+    ],
+    [
+     "1:20 pm",
+     88.21,
+     88.19,
+     88.22,
      88.17
     ]
    ],
