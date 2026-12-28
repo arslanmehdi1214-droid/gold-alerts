@@ -1,19 +1,5 @@
 [
  {
-  "action": "OPEN SELL rest",
-  "detail": "GBPUSD|2026-12-11|12:00 pm|SELL|Layer 2 \u00b7 small traders crowded size 1700.0 at 1.29462 stop 1.30216 | trade risk 48.57 AED",
-  "market": "GBPUSD",
-  "ok": true,
-  "t": "Fri 11 Dec 12:01 PM"
- },
- {
-  "action": "OPEN SELL part",
-  "detail": "GBPUSD|2026-12-11|12:00 pm|SELL|Second trade \u00b7 small target, same side size 1700.0 at 1.29464 stop 1.30216 target 1.29282 | trade risk 48.57 AED",
-  "market": "GBPUSD",
-  "ok": true,
-  "t": "Fri 11 Dec 12:01 PM"
- },
- {
   "action": "target moved to fill + desk distance",
   "detail": "GBPUSD|2026-12-11|12:00 pm|SELL|Second trade \u00b7 small target, same side 1.29282 -> 1.29308 ",
   "market": "GBPUSD",
@@ -2798,5 +2784,19 @@
   "market": "GOLD",
   "ok": true,
   "t": "Tue 29 Dec 12:50 AM"
+ },
+ {
+  "action": "close part",
+  "detail": "US100|2026-12-28|9:09 pm|SELL|US+10 H1 U2 only when vol high (>1.1) (desk: eod) ",
+  "market": "US100",
+  "ok": true,
+  "t": "Tue 29 Dec 1:00 AM"
+ },
+ {
+  "action": "close rest",
+  "detail": "US100|2026-12-28|9:09 pm|SELL|US+10 H1 U2 only when vol high (>1.1) (desk: eod) ",
+  "market": "US100",
+  "ok": true,
+  "t": "Tue 29 Dec 1:00 AM"
  }
 ]
