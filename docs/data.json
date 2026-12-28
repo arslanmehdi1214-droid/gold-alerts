@@ -1,5 +1,5 @@
 {
- "updated": "Mon 28 Dec \u00b7 3:40 pm",
+ "updated": "Mon 28 Dec \u00b7 3:41 pm",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -26,9 +26,9 @@
    "feed_error": false,
    "state": "sell",
    "message": "SELL day \u2014 up to 2 SELL trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3598.52,
+   "price": 3597.38,
    "close_at": "12:50 am",
-   "change": -37.46,
+   "change": -38.6,
    "size": 0.1,
    "datr": 84.57,
    "open_now": 1,
@@ -1116,10 +1116,17 @@
     ],
     [
      "3:35 pm",
-     3598.52,
+     3598.46,
      3597.74,
      3599.51,
      3596.91
+    ],
+    [
+     "3:40 pm",
+     3597.38,
+     3598.47,
+     3598.54,
+     3597.28
     ]
    ],
    "history": [
@@ -2728,8 +2735,8 @@
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "buy",
    "message": "PAPER BUY day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close. Day lock hit: no more trades today.",
-   "price": 162.716,
-   "change_pips": 81.2,
+   "price": 162.711,
+   "change_pips": 80.7,
    "atr_pips": 70.4,
    "entries": [
     {
@@ -3819,6 +3826,13 @@
      162.733,
      162.736,
      162.705
+    ],
+    [
+     "3:40 pm",
+     162.711,
+     162.715,
+     162.716,
+     162.707
     ]
    ],
    "journal": {
@@ -6553,8 +6567,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "none",
    "message": "No trading today (not enough history or the day after a long break - same rule as the EA).",
-   "price": 80.885,
-   "change": 0.34,
+   "price": 80.915,
+   "change": 0.37,
    "entries": [],
    "spark": [
     [
@@ -7620,6 +7634,13 @@
      80.86,
      80.91,
      80.83
+    ],
+    [
+     "3:40 pm",
+     80.92,
+     80.89,
+     80.92,
+     80.86
     ]
    ],
    "journal": {
@@ -8860,8 +8881,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": 7392.5,
-   "change": -37.0,
+   "price": 7391.2,
+   "change": -38.3,
    "entries": [],
    "spark": [
     [
@@ -9927,6 +9948,13 @@
      7393.6,
      7394.0,
      7392.0
+    ],
+    [
+     "3:40 pm",
+     7391.2,
+     7392.6,
+     7392.7,
+     7391.2
     ]
    ],
    "journal": {
@@ -13175,8 +13203,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27727.2,
-   "change": -236.5,
+   "price": 27717.4,
+   "change": -246.3,
    "entries": [],
    "spark": [
     [
@@ -14242,6 +14270,13 @@
      27740.7,
      27743.2,
      27722.3
+    ],
+    [
+     "3:40 pm",
+     27717.4,
+     27726.9,
+     27727.4,
+     27717.1
     ]
    ],
    "journal": {
@@ -17034,6 +17069,13 @@
      1.27671,
      1.2772,
      1.27661
+    ],
+    [
+     "3:40 pm",
+     1.27713,
+     1.27713,
+     1.27715,
+     1.27709
     ]
    ],
    "journal": {
@@ -19828,8 +19870,8 @@
    },
    "state": "sell",
    "message": "Today's signals: SELL (B). Stop 1.0x the 20-day range (rule C, MGAP and GF: 2.0x), no target; closes 11:30 pm Dubai if not stopped first. v1.16 Monday gap check: no gap trade (the 10:00 gap was not bigger than 0.5x the range).",
-   "price": 88.323,
-   "change": 0.16,
+   "price": 88.363,
+   "change": 0.2,
    "entries": [
     {
      "time": "1:00 pm",
@@ -20916,6 +20958,13 @@
      88.28,
      88.33,
      88.23
+    ],
+    [
+     "3:40 pm",
+     88.36,
+     88.33,
+     88.36,
+     88.31
     ]
    ],
    "journal": {
