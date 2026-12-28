@@ -1,20 +1,6 @@
 [
  {
   "action": "OPEN BUY part",
-  "detail": "USDJPY|2026-12-11|8:00 am|BUY|Heikin-Ashi 7am size 1200.0 at 161.618 stop 161.001 target 161.927 | trade risk 16.55 AED",
-  "market": "USDJPY",
-  "ok": true,
-  "t": "Fri 11 Dec 8:01 AM"
- },
- {
-  "action": "target moved to fill + desk distance",
-  "detail": "USDJPY|2026-12-11|8:00 am|BUY|Heikin-Ashi 7am 161.927 -> 161.937 ",
-  "market": "USDJPY",
-  "ok": true,
-  "t": "Fri 11 Dec 8:01 AM"
- },
- {
-  "action": "OPEN BUY part",
   "detail": "USDJPY|2026-12-11|9:00 am|BUY|HAM (Heikin-Ashi, 2nd hour) size 1200.0 at 161.675 stop 161.041 target 161.967 | trade risk 16.55 AED",
   "market": "USDJPY",
   "ok": true,
@@ -2798,5 +2784,19 @@
   "market": "US100",
   "ok": true,
   "t": "Mon 28 Dec 7:11 PM"
+ },
+ {
+  "action": "OPEN SELL part",
+  "detail": "US100|2026-12-28|9:09 pm|SELL|US+10 H1 U2 only when vol high (>1.1) size 0.003 at 27801.0 stop 27981.3 target 27707.9 | trade risk 16.07 AED",
+  "market": "US100",
+  "ok": true,
+  "t": "Mon 28 Dec 9:10 PM"
+ },
+ {
+  "action": "OPEN SELL rest",
+  "detail": "US100|2026-12-28|9:09 pm|SELL|US+10 H1 U2 only when vol high (>1.1) size 0.021 at 27801.7 stop 27981.3 | trade risk 16.07 AED",
+  "market": "US100",
+  "ok": true,
+  "t": "Mon 28 Dec 9:10 PM"
  }
 ]

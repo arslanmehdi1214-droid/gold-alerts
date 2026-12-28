@@ -1,16 +1,16 @@
 {
- "balance": 1944.73,
+ "balance": 1945.47,
  "balance_ccy": "AED",
  "calendar": {},
  "day": {
   "date": "2026-12-28",
-  "pl": 51.12,
+  "pl": 52.6,
   "start_balance": 1908.44,
   "start_equity": 1908.44,
   "stopped": false
  },
- "open_positions": 4,
- "open_risk_aed": 196.85,
+ "open_positions": 6,
+ "open_risk_aed": 212.92,
  "risk_usd": 13.614703880190607,
  "trades": {
   "BRENT|2026-12-24|9:00 pm|BUY|Rule F \u00b7 day before holiday (buy)": {
@@ -331,6 +331,33 @@
    "side": "SELL",
    "state": "closed",
    "stop": 27800.0
+  },
+  "US100|2026-12-28|9:09 pm|SELL|US+10 H1 U2 only when vol high (>1.1)": {
+   "desk_price": 27799.0,
+   "market": "US100",
+   "opened_at": "Mon 28 Dec 9:10 PM",
+   "overnight": false,
+   "part": {
+    "id": "00000000-7d97-a649-0495-7fc60004511e",
+    "level": 27801.0,
+    "open": true,
+    "size": 0.003,
+    "tp": 27707.9
+   },
+   "part_x": 0.15,
+   "px_adj": 0.0,
+   "rest": {
+    "id": "00000000-7d97-a658-0495-7fc60004511e",
+    "level": 27801.7,
+    "open": true,
+    "size": 0.021,
+    "tp": null
+   },
+   "risk_aed": 16.07,
+   "risk_usd": 4.54,
+   "side": "SELL",
+   "state": "open",
+   "stop": 27981.3
   },
   "US500|2026-12-24|6:32 pm|BUY|Nasdaq signal copied": {
    "desk_price": 7403.4,
