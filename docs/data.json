@@ -1,5 +1,5 @@
 {
- "updated": "Mon 28 Dec \u00b7 11:43 am",
+ "updated": "Mon 28 Dec \u00b7 11:44 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -26,9 +26,9 @@
    "feed_error": false,
    "state": "sell",
    "message": "SELL day \u2014 up to 2 SELL trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3595.85,
+   "price": 3595.43,
    "close_at": "12:50 am",
-   "change": -40.13,
+   "change": -40.55,
    "size": 0.1,
    "datr": 84.57,
    "open_now": 1,
@@ -787,7 +787,7 @@
     ],
     [
      "11:40 am",
-     3595.85,
+     3595.43,
      3594.34,
      3596.46,
      3593.83
@@ -2399,8 +2399,8 @@
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "buy",
    "message": "PAPER BUY day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close. Day lock hit: no more trades today.",
-   "price": 162.691,
-   "change_pips": 78.7,
+   "price": 162.722,
+   "change_pips": 81.8,
    "atr_pips": 70.4,
    "entries": [
     {
@@ -3157,9 +3157,9 @@
     ],
     [
      "11:40 am",
-     162.691,
+     162.722,
      162.66,
-     162.693,
+     162.743,
      162.647
     ]
    ],
@@ -5895,8 +5895,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "none",
    "message": "No trading today (not enough history or the day after a long break - same rule as the EA).",
-   "price": 81.125,
-   "change": 0.58,
+   "price": 81.16,
+   "change": 0.61,
    "entries": [],
    "spark": [
     [
@@ -6629,9 +6629,9 @@
     ],
     [
      "11:40 am",
-     81.12,
+     81.16,
      80.94,
-     81.13,
+     81.23,
      80.9
     ]
    ],
@@ -7873,8 +7873,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": 7389.0,
-   "change": -40.5,
+   "price": 7389.2,
+   "change": -40.3,
    "entries": [],
    "spark": [
     [
@@ -8607,7 +8607,7 @@
     ],
     [
      "11:40 am",
-     7389.0,
+     7389.2,
      7390.2,
      7392.5,
      7388.6
@@ -11859,8 +11859,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27658.1,
-   "change": -305.6,
+   "price": 27658.3,
+   "change": -305.4,
    "entries": [],
    "spark": [
     [
@@ -12593,10 +12593,10 @@
     ],
     [
      "11:40 am",
-     27658.1,
+     27658.3,
      27662.7,
      27680.6,
-     27656.2
+     27653.9
     ]
    ],
    "journal": {
@@ -14181,8 +14181,8 @@
    "regime": 0.404,
    "gap": null,
    "message": "Today is a BUY day (hedge funds crowded). Two trades open at 12:00 pm Dubai (10:00 broker): the main trade + a SECOND trade (same side, small target 0.2 x stop). CALM market: at 10:00 the side can switch if GBP runs away from EUR overnight, or by the v1.12 price vote; no target; stop moves to entry + 5 pips once +0.25 x stop in profit.",
-   "price": 1.27645,
-   "change": -0.00045,
+   "price": 1.27638,
+   "change": -0.00052,
    "entries": [],
    "spark": [
     [
@@ -14999,7 +14999,7 @@
     ],
     [
      "11:40 am",
-     1.27645,
+     1.27638,
      1.27675,
      1.27678,
      1.27629
@@ -17729,8 +17729,8 @@
    },
    "state": "none",
    "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break). v1.16 Monday gap check: runs at 10:00 broker.",
-   "price": 88.48,
-   "change": 0.32,
+   "price": 88.51,
+   "change": 0.35,
    "entries": [],
    "spark": [
     [
@@ -18463,9 +18463,9 @@
     ],
     [
      "11:40 am",
-     88.48,
+     88.51,
      88.33,
-     88.5,
+     88.6,
      88.25
     ]
    ],
