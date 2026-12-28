@@ -1,5 +1,5 @@
 {
- "updated": "Mon 28 Dec \u00b7 12:15 pm",
+ "updated": "Mon 28 Dec \u00b7 12:16 pm",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -26,9 +26,9 @@
    "feed_error": false,
    "state": "sell",
    "message": "SELL day \u2014 up to 2 SELL trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3599.56,
+   "price": 3600.25,
    "close_at": "12:50 am",
-   "change": -36.42,
+   "change": -35.73,
    "size": 0.1,
    "datr": 84.57,
    "open_now": 1,
@@ -829,10 +829,17 @@
     ],
     [
      "12:10 pm",
-     3599.56,
+     3598.83,
      3598.09,
      3602.62,
      3597.82
+    ],
+    [
+     "12:15 pm",
+     3600.25,
+     3598.92,
+     3601.06,
+     3598.92
     ]
    ],
    "history": [
@@ -2441,8 +2448,8 @@
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "buy",
    "message": "PAPER BUY day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close. Day lock hit: no more trades today.",
-   "price": 162.776,
-   "change_pips": 87.2,
+   "price": 162.79,
+   "change_pips": 88.6,
    "atr_pips": 70.4,
    "entries": [
     {
@@ -3245,6 +3252,13 @@
      162.776,
      162.82,
      162.751
+    ],
+    [
+     "12:15 pm",
+     162.79,
+     162.775,
+     162.795,
+     162.764
     ]
    ],
    "journal": {
@@ -5979,8 +5993,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "none",
    "message": "No trading today (not enough history or the day after a long break - same rule as the EA).",
-   "price": 80.785,
-   "change": 0.24,
+   "price": 80.755,
+   "change": 0.21,
    "entries": [],
    "spark": [
     [
@@ -6759,6 +6773,13 @@
      80.66,
      80.81,
      80.61
+    ],
+    [
+     "12:15 pm",
+     80.75,
+     80.78,
+     80.8,
+     80.72
     ]
    ],
    "journal": {
@@ -7966,7 +7987,7 @@
    ],
    "feed_error": false,
    "epic": "OIL_CRUDE",
-   "live_spread": 0.037,
+   "live_spread": 0.04,
    "history_note": "history to 2026-12-27 (60 days)"
   },
   "US500": {
@@ -7999,8 +8020,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": 7391.7,
-   "change": -37.8,
+   "price": 7392.7,
+   "change": -36.8,
    "entries": [],
    "spark": [
     [
@@ -8779,6 +8800,13 @@
      7391.3,
      7393.7,
      7389.2
+    ],
+    [
+     "12:15 pm",
+     7392.7,
+     7391.8,
+     7393.2,
+     7391.5
     ]
    ],
    "journal": {
@@ -12027,8 +12055,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27684.7,
-   "change": -279.0,
+   "price": 27691.7,
+   "change": -272.0,
    "entries": [],
    "spark": [
     [
@@ -12807,6 +12835,13 @@
      27680.7,
      27697.6,
      27670.3
+    ],
+    [
+     "12:15 pm",
+     27691.7,
+     27684.8,
+     27694.9,
+     27684.6
     ]
    ],
    "journal": {
@@ -15312,6 +15347,13 @@
      1.27578,
      1.27623,
      1.27571
+    ],
+    [
+     "12:15 pm",
+     1.27612,
+     1.27613,
+     1.27626,
+     1.27611
     ]
    ],
    "journal": {
@@ -18106,8 +18148,8 @@
    },
    "state": "none",
    "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break). v1.16 Monday gap check: no gap trade (the 10:00 gap was not bigger than 0.5x the range).",
-   "price": 88.223,
-   "change": 0.06,
+   "price": 88.2,
+   "change": 0.04,
    "entries": [],
    "spark": [
     [
@@ -18886,6 +18928,13 @@
      88.05,
      88.25,
      88.02
+    ],
+    [
+     "12:15 pm",
+     88.2,
+     88.21,
+     88.23,
+     88.12
     ]
    ],
    "journal": {
