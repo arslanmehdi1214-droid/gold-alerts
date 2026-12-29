@@ -1,16 +1,16 @@
 {
- "balance": 1895.88,
+ "balance": 1896.16,
  "balance_ccy": "AED",
  "calendar": {},
  "day": {
   "date": "2026-12-29",
-  "pl": -34.7,
+  "pl": -34.14,
   "start_balance": 1913.23,
   "start_equity": 1913.23,
   "stopped": false
  },
- "open_positions": 2,
- "open_risk_aed": 49.85,
+ "open_positions": 3,
+ "open_risk_aed": 66.39,
  "risk_usd": 13.614703880190607,
  "trades": {
   "BRENT|2026-12-28|1:00 pm|SELL|Rule B \u00b7 day after US holiday": {
@@ -123,6 +123,26 @@
    "side": "SELL",
    "state": "closed",
    "stop": 3627.66
+  },
+  "OIL|2026-12-29|5:00 am|BUY|Last week's high/low": {
+   "desk_price": 80.07,
+   "market": "OIL",
+   "opened_at": "Tue 29 Dec 5:01 AM",
+   "overnight": false,
+   "part_x": 0.35,
+   "px_adj": 0.0,
+   "rest": {
+    "id": "00000000-7d9a-bcad-0495-7fc60004511e",
+    "level": 80.113,
+    "open": true,
+    "size": 1.7,
+    "tp": null
+   },
+   "risk_aed": 16.54,
+   "risk_usd": 4.54,
+   "side": "BUY",
+   "state": "open",
+   "stop": 77.42
   },
   "US100|2026-12-28|5:36 pm|SELL|REV H2 round $200 break, close beyond, then retest -> follow, from 4pm": {
    "desk_price": 27800.0,
