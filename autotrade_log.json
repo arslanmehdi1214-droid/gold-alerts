@@ -1,40 +1,5 @@
 [
  {
-  "action": "close rest",
-  "detail": "GBPUSD|2026-12-11|12:00 pm|SELL|Layer 2 \u00b7 small traders crowded (desk: eod) ",
-  "market": "GBPUSD",
-  "ok": true,
-  "t": "Sat 12 Dec 1:46 AM"
- },
- {
-  "action": "error",
-  "detail": "HTTPError: 429 Client Error:  for url: https://demo-api-capital.backend-capital.com/api/v1/session",
-  "market": "ALL",
-  "ok": false,
-  "t": "Sun 13 Dec 7:06 PM"
- },
- {
-  "action": "OPEN SELL rest",
-  "detail": "GOLD|2026-12-14|8:00 am|SELL|N2 near100 size 0.35 at 3703.72 stop 3761.18 | trade risk 74.0 AED",
-  "market": "GOLD",
-  "ok": true,
-  "t": "Mon 14 Dec 8:01 AM"
- },
- {
-  "action": "OPEN SELL part",
-  "detail": "USDJPY|2026-12-14|8:00 am|SELL|Heikin-Ashi 7am size 1200.0 at 161.415 stop 162.013 target 161.098 | trade risk 16.66 AED",
-  "market": "USDJPY",
-  "ok": true,
-  "t": "Mon 14 Dec 8:01 AM"
- },
- {
-  "action": "target moved to fill + desk distance",
-  "detail": "USDJPY|2026-12-14|8:00 am|SELL|Heikin-Ashi 7am 161.098 -> 161.11 ",
-  "market": "USDJPY",
-  "ok": true,
-  "t": "Mon 14 Dec 8:01 AM"
- },
- {
   "action": "OPEN BUY rest",
   "detail": "GBPUSD|2026-12-14|12:00 pm|BUY|Layer 1 \u00b7 hedge funds crowded size 1800.0 at 1.28946 stop 1.28169 | trade risk 48.72 AED",
   "market": "GBPUSD",
@@ -2798,5 +2763,40 @@
   "market": "USDJPY",
   "ok": true,
   "t": "Tue 29 Dec 4:38 PM"
+ },
+ {
+  "action": "close part",
+  "detail": "USDJPY|2026-12-29|8:00 am|BUY|Heikin-Ashi 7am (desk: reversed) ",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Tue 29 Dec 6:31 PM"
+ },
+ {
+  "action": "close part",
+  "detail": "USDJPY|2026-12-29|4:37 pm|BUY|Hourly squeeze 3pm (desk: reversed) ",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Tue 29 Dec 6:31 PM"
+ },
+ {
+  "action": "close rest",
+  "detail": "USDJPY|2026-12-29|4:37 pm|BUY|Hourly squeeze 3pm (desk: reversed) ",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Tue 29 Dec 6:31 PM"
+ },
+ {
+  "action": "OPEN SELL part",
+  "detail": "USDJPY|2026-12-29|6:30 pm|SELL|Squeeze 4pm size 3400.0 at 162.704 stop 162.872 target 162.605 | trade risk 49.59 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Tue 29 Dec 6:31 PM"
+ },
+ {
+  "action": "OPEN SELL rest",
+  "detail": "USDJPY|2026-12-29|6:30 pm|SELL|Squeeze 4pm size 8100.0 at 162.703 stop 162.872 | trade risk 49.59 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Tue 29 Dec 6:31 PM"
  }
 ]
