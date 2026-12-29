@@ -3247,12 +3247,12 @@
      "layer": 1,
      "price": 1.27718,
      "entry": 1.27718,
-     "stop": 1.26961,
+     "stop": 1.27768,
      "stop0": 1.26961,
      "stop_pips": 75.7,
      "mode": "calm",
      "lock_px": 1.27869,
-     "locked": false,
+     "locked": true,
      "half_px": null,
      "half": false,
      "part": 1.0,
@@ -3264,9 +3264,9 @@
      "res": null,
      "res_sized": null,
      "r": null,
-     "live": 11.6,
+     "live": 19.4,
      "spread": 1.5,
-     "next": "Hold \u00b7 stop 1.26961 \u00b7 no target \u00b7 when price reaches 1.27869, MOVE THE STOP to 1.27768 (entry + 5 pips) \u00b7 no half-close \u00b7 closes at 1:45 am Dubai"
+     "next": "Hold \u00b7 stop MOVED to 1.27768 (entry + 5 pips, locked) \u00b7 no target \u00b7 closes at 1:45 am Dubai"
     },
     {
      "time": "12:00 pm",
@@ -3282,19 +3282,19 @@
      "lock_px": null,
      "locked": false,
      "half_px": 1.27869,
-     "half": false,
+     "half": true,
      "part": 1.0,
      "size": "full",
-     "status": "open",
-     "exit": null,
-     "exit_time": null,
-     "pips": null,
-     "res": null,
-     "res_sized": null,
-     "r": null,
-     "live": 11.6,
+     "status": "target",
+     "exit": 1.27869,
+     "exit_time": "12:16 pm",
+     "pips": 13.6,
+     "res": 13.6,
+     "res_sized": 13.6,
+     "r": 0.18,
+     "live": null,
      "spread": 1.5,
-     "next": "Hold \u00b7 SECOND trade \u00b7 stop 1.26961 \u00b7 small target 1.27869 (close it there) \u00b7 no stop move \u00b7 closes at 1:45 am Dubai"
+     "next": null
     },
     {
      "time": "12:00 pm",
@@ -3320,7 +3320,7 @@
      "res": null,
      "res_sized": null,
      "r": null,
-     "live": -14.6,
+     "live": -22.4,
      "spread": 1.5,
      "next": "Hold \u00b7 HALF-size holiday sell \u00b7 stop 1.28853 \u00b7 no target \u00b7 closes at 1:45 am Dubai"
     }
@@ -3361,13 +3361,13 @@
   "trades": 36,
   "days": 94.4,
   "perday": 2.0,
-  "closed": 30,
-  "win": 43.3,
-  "inprofit": 83.3,
-  "pf": 2.28,
-  "net": 186.2,
+  "closed": 31,
+  "win": 45.2,
+  "inprofit": 83.9,
+  "pf": 2.38,
+  "net": 199.8,
   "rules": "v1.14",
   "direction": null,
-  "green": 72.2
+  "green": 77.8
  }
 }
