@@ -1,19 +1,5 @@
 [
  {
-  "action": "OPEN SELL rest",
-  "detail": "US100|2026-12-11|2:21 pm|SELL|REV H2 round $400 break, close beyond, then retest -> follow, from 1pm size 0.019 at 26031.0 stop 26201.8 | trade risk 16.3 AED",
-  "market": "US100",
-  "ok": true,
-  "t": "Fri 11 Dec 2:22 PM"
- },
- {
-  "action": "OPEN SELL rest",
-  "detail": "BRENT|2026-12-11|4:00 pm|SELL|C14 size 4.1 at 84.084 stop 87.39 | trade risk 48.94 AED",
-  "market": "BRENT",
-  "ok": true,
-  "t": "Fri 11 Dec 4:01 PM"
- },
- {
   "action": "part closed on demo",
   "detail": "GBPUSD|2026-12-11|12:00 pm|SELL|Second trade \u00b7 small target, same side",
   "market": "GBPUSD",
@@ -2798,5 +2784,19 @@
   "market": "OIL",
   "ok": true,
   "t": "Tue 29 Dec 5:06 AM"
+ },
+ {
+  "action": "OPEN BUY part",
+  "detail": "USDJPY|2026-12-29|8:00 am|BUY|Heikin-Ashi 7am size 1300.0 at 162.739 stop 162.184 target 163.014 | trade risk 15.93 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Tue 29 Dec 8:01 AM"
+ },
+ {
+  "action": "target moved to fill + desk distance",
+  "detail": "USDJPY|2026-12-29|8:00 am|BUY|Heikin-Ashi 7am 163.014 -> 163.026 ",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Tue 29 Dec 8:01 AM"
  }
 ]
