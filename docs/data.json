@@ -1,5 +1,5 @@
 {
- "updated": "Wed 30 Dec \u00b7 4:10 pm",
+ "updated": "Wed 30 Dec \u00b7 4:11 pm",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -20,9 +20,9 @@
    "feed_error": false,
    "state": "buy",
    "message": "BUY day \u2014 up to 2 BUY trades (a 3rd only when every open trade is up 1.25x its stop). Each runs to its stop or the day-end close at 12:50 am Dubai. Day lock: once today reaches +2R, close all if it falls back to +0.5R.",
-   "price": 3536.77,
+   "price": 3538.77,
    "close_at": "12:50 am",
-   "change": -4.27,
+   "change": -2.27,
    "size": 0.1,
    "datr": 86.43,
    "open_now": 1,
@@ -1152,10 +1152,17 @@
     ],
     [
      "4:05 pm",
-     3536.77,
+     3536.85,
      3537.5,
      3537.72,
      3536.09
+    ],
+    [
+     "4:10 pm",
+     3538.77,
+     3536.87,
+     3538.86,
+     3536.84
     ]
    ],
    "history": [
@@ -2764,8 +2771,8 @@
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "buy",
    "message": "PAPER SELL day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close.",
-   "price": 162.473,
-   "change_pips": -24.2,
+   "price": 162.474,
+   "change_pips": -24.1,
    "atr_pips": 69.6,
    "entries": [
     {
@@ -2880,7 +2887,7 @@
      "r": null,
      "r_sized": null,
      "usd_risk": null,
-     "r_now": -0.2663,
+     "r_now": -0.2683,
      "rwf": 0,
      "spread": 1.0
     }
@@ -3984,6 +3991,13 @@
      162.468,
      162.484,
      162.468
+    ],
+    [
+     "4:10 pm",
+     162.474,
+     162.474,
+     162.475,
+     162.473
     ]
    ],
    "journal": {
@@ -4124,7 +4138,7 @@
        "r": null,
        "r_sized": null,
        "usd_risk": null,
-       "r_now": -0.2663,
+       "r_now": -0.2683,
        "rwf": 0,
        "spread": 1.0
       }
@@ -6805,8 +6819,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "sell",
    "message": "PAPER SELL day \u2014 later signals today are SELL only. Close 35% at the part level, then move the stop to entry; everything closes at 11:00 pm Dubai. No new trades after 5:30 pm (one late first trade allowed).",
-   "price": 76.542,
-   "change": -2.0,
+   "price": 76.562,
+   "change": -1.98,
    "entries": [
     {
      "time": "1:44 pm",
@@ -7959,6 +7973,13 @@
      76.46,
      76.56,
      76.45
+    ],
+    [
+     "4:10 pm",
+     76.56,
+     76.54,
+     76.58,
+     76.53
     ]
    ],
    "journal": {
@@ -10319,6 +10340,13 @@
      7403.3,
      7406.2,
      7403.1
+    ],
+    [
+     "4:10 pm",
+     7406.1,
+     7405.9,
+     7406.8,
+     7405.9
     ]
    ],
    "journal": {
@@ -13488,8 +13516,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27901.2,
-   "change": 167.0,
+   "price": 27902.4,
+   "change": 168.2,
    "entries": [],
    "spark": [
     [
@@ -14674,6 +14702,13 @@
      27886.1,
      27902.4,
      27885.4
+    ],
+    [
+     "4:10 pm",
+     27902.4,
+     27901.1,
+     27906.6,
+     27900.9
     ]
    ],
    "journal": {
@@ -16200,7 +16235,7 @@
     "stop": 27500.9,
     "target": 28006.3,
     "r": 252.67,
-    "live": 147.6,
+    "live": 148.8,
     "note": "Turnaround Tuesday: long from 2026-12-29 22:59:00, stop 27500.9 / target 28006.3 (R=252.67), force-closes at the next trading day's RTH close if neither hits first."
    },
    "bigup": {
@@ -16288,8 +16323,8 @@
    "regime": 0.52,
    "gap": null,
    "message": "PAPER BUY at 1.27206 (12:00 pm Dubai). Stop 1.26419, target 1.27993 - close the WHOLE trade at the target; otherwise it closes at 1:45 am Dubai. + SECOND BUY (full size) at 1.27206 (12:00 pm Dubai), stop 1.26419, small target 1.27363, closes 1:45 am Dubai.",
-   "price": 1.27135,
-   "change": -0.00153,
+   "price": 1.27143,
+   "change": -0.00145,
    "entries": [
     {
      "time": "12:00 pm",
@@ -16315,7 +16350,7 @@
      "res": null,
      "res_sized": null,
      "r": null,
-     "live": -8.6,
+     "live": -7.8,
      "spread": 1.5,
      "next": "Hold \u00b7 stop 1.26419 \u00b7 target 1.27993 (close the WHOLE trade there) \u00b7 no half-close, no stop move \u00b7 closes at 1:45 am Dubai"
     },
@@ -16343,7 +16378,7 @@
      "res": null,
      "res_sized": null,
      "r": null,
-     "live": -8.6,
+     "live": -7.8,
      "spread": 1.5,
      "next": "Hold \u00b7 SECOND trade \u00b7 stop 1.26419 \u00b7 small target 1.27363 (close it there) \u00b7 no stop move \u00b7 closes at 1:45 am Dubai"
     }
@@ -17531,6 +17566,13 @@
      1.27094,
      1.27146,
      1.27093
+    ],
+    [
+     "4:10 pm",
+     1.27143,
+     1.27135,
+     1.27143,
+     1.27131
     ]
    ],
    "journal": {
@@ -17579,7 +17621,7 @@
        "res": null,
        "res_sized": null,
        "r": null,
-       "live": -8.6,
+       "live": -7.8,
        "spread": 1.5,
        "next": "Hold \u00b7 stop 1.26419 \u00b7 target 1.27993 (close the WHOLE trade there) \u00b7 no half-close, no stop move \u00b7 closes at 1:45 am Dubai"
       },
@@ -17607,7 +17649,7 @@
        "res": null,
        "res_sized": null,
        "r": null,
-       "live": -8.6,
+       "live": -7.8,
        "spread": 1.5,
        "next": "Hold \u00b7 SECOND trade \u00b7 stop 1.26419 \u00b7 small target 1.27363 (close it there) \u00b7 no stop move \u00b7 closes at 1:45 am Dubai"
       }
@@ -20430,8 +20472,8 @@
    },
    "state": "sell",
    "message": "Today's signals: SELL (E). Stop 1.0x the 20-day range (rule C, MGAP and GF: 2.0x), no target; closes 11:30 pm Dubai if not stopped first. v1.15 mid-range skip: yesterday's close sits 48% of the way up its past-250-close range (middle third) - rule A, AW, A16 and A12K sit out today.",
-   "price": 84.93,
-   "change": -1.85,
+   "price": 84.96,
+   "change": -1.82,
    "entries": [
     {
      "time": "12:00 pm",
@@ -21476,6 +21518,13 @@
      84.88,
      84.95,
      84.87
+    ],
+    [
+     "4:10 pm",
+     84.96,
+     84.92,
+     84.96,
+     84.92
     ]
    ],
    "journal": {
