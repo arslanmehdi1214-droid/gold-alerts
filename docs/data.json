@@ -1,5 +1,5 @@
 {
- "updated": "Thu 31 Dec \u00b7 3:06 am",
+ "updated": "Thu 31 Dec \u00b7 3:07 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -13,9 +13,9 @@
    "feed_error": false,
    "state": "waiting",
    "message": "Waiting for the first signal (signals can come until 9:00 pm Dubai).",
-   "price": 3523.55,
+   "price": 3523.26,
    "close_at": "12:50 am",
-   "change": -3.43,
+   "change": -3.72,
    "size": 0.1,
    "datr": 80.9,
    "open_now": 0,
@@ -30,9 +30,9 @@
     ],
     [
      "3:05 am",
-     3523.55,
+     3523.26,
      3523.53,
-     3523.6,
+     3523.89,
      3522.82
     ]
    ],
@@ -1682,7 +1682,7 @@
      162.404,
      162.405,
      162.406,
-     162.404
+     162.403
     ]
    ],
    "journal": {
@@ -5614,8 +5614,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": 7330.1,
-   "change": 1.3,
+   "price": 7330.0,
+   "change": 1.2,
    "entries": [],
    "spark": [
     [
@@ -5704,7 +5704,7 @@
     ],
     [
      "3:05 am",
-     7330.1,
+     7330.0,
      7330.1,
      7331.1,
      7329.4
@@ -8769,8 +8769,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27544.9,
-   "change": 5.2,
+   "price": 27540.7,
+   "change": 1.0,
    "entries": [],
    "spark": [
     [
@@ -8859,7 +8859,7 @@
     ],
     [
      "3:05 am",
-     27544.9,
+     27540.7,
      27545.6,
      27552.1,
      27537.4
@@ -10376,7 +10376,7 @@
     "note": "Big Up Continuation (2026-12-17): hit stop, -235.4 pts."
    },
    "down3": {
-    "live": 7.9,
+    "live": 3.7,
     "tag": "N741",
     "proof": "MT4 (his run, 2018.01.02-2026.10.30, spread 18): pick (to 2021) 36 trades, avgR +0.218, 64% hit target, 64% closed in profit; judge (2022 on) 115 trades, avgR +0.061, 55% hit target, 56% closed in profit",
     "forward": {
@@ -10419,7 +10419,7 @@
     "stop": 27293.7,
     "target": 27780.3,
     "r": 243.29,
-    "live_pts": 7.9,
+    "live_pts": 3.7,
     "note": "NDX-vs-WTI Continuation (LIVE): long from 2026-12-30 22:59:00, stop 27293.7 / target 27780.3 (R=243.29), force-closes at the next trading day's RTH close if neither hits first."
    }
   },
@@ -13416,7 +13416,7 @@
     "source": "MT4 BRENT_WED_HOL_v118.mq4 (md5 133efd7d6bab7f1c8b835d3a46128c57), his run 4 Dec 2026. y1 = 2018-21, y2 = 2022-26. My Python replay of the desk port on his M1 file (not MT4): GF 102 closed trades +$10,785 (2018-21 +$2,566 / 2022-26 +$8,219), W5 103 closed +$4,483."
    },
    "state": "none",
-   "message": "Brent paper update failed at 3:06 am Dubai (FeedError: newest closed price bar (2:59 am Dubai) is 6 min old) \u2014 shows the last good update; retries every minute. (If this persists, the Capital.com epic 'OIL_BRENT' may be wrong - tell the Trading Dashboard chat.)",
+   "message": "Brent paper update failed at 3:07 am Dubai (FeedError: newest closed price bar (2:59 am Dubai) is 7 min old) \u2014 shows the last good update; retries every minute. (If this persists, the Capital.com epic 'OIL_BRENT' may be wrong - tell the Trading Dashboard chat.)",
    "price": 85.31,
    "change": -0.01,
    "entries": [],
