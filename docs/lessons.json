@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-29T23:44:24Z",
+ "generated": "2026-12-30T06:40:43Z",
  "trading_day": "2026-12-30",
  "advice_only": "Nothing here changes the live trader. A rule only goes live after Arslan says yes.",
  "method": "R = result / the trade's own first stop (approximate when closed in parts). Source: docs/demo_hist.json (Capital.com demo deals, AED) + docs/journal*.json (desk journals) since 2026-11-01.",
@@ -49,29 +49,29 @@
    "cleared": []
   },
   "USD/JPY": {
-   "deals": 198,
-   "net_aed": -167.0,
-   "last7_aed": -29.2,
-   "pf": 0.75,
+   "deals": 203,
+   "net_aed": -224.3,
+   "last7_aed": -86.5,
+   "pf": 0.7,
    "avg_win": 4.4,
-   "avg_loss": 10.0,
+   "avg_loss": 10.4,
    "weekly_net": [
     -88,
     -25,
     -89,
     -67,
     -17,
-    -29
+    -87
    ],
    "desk": {
-    "trades": 115,
-    "net_R": -7.4,
+    "trades": 118,
+    "net_R": -8.8,
     "exits": {
+     "be": 32,
      "target": 31,
-     "be": 31,
      "eod": 23,
+     "reversed": 15,
      "stopped": 14,
-     "reversed": 13,
      "open": 3
     }
    },
@@ -79,52 +79,52 @@
     {
      "id": "USD/JPY:first_stop",
      "kind": "first_stop",
-     "text": "14 of 115 trades hit the first stop",
+     "text": "14 of 118 trades hit the first stop",
      "first_seen": "2026-12-07",
      "last_seen": "2026-12-30",
      "status": "quiet this week",
      "quiet_since": "2026-12-18",
      "count": 14,
-     "of": 115,
+     "of": 118,
      "R": -14.0,
      "last7": 0,
-     "of7": 7
+     "of7": 10
     },
     {
      "id": "USD/JPY:day_end_loss",
      "kind": "day_end_loss",
-     "text": "6 of 115 trades closed at day end at a loss",
+     "text": "6 of 118 trades closed at day end at a loss",
      "first_seen": "2026-12-24",
      "last_seen": "2026-12-30",
      "status": "getting worse",
      "quiet_since": null,
      "count": 6,
-     "of": 115,
+     "of": 118,
      "R": -2.5,
      "last7": 2,
-     "of7": 7
+     "of7": 10
     },
     {
      "id": "USD/JPY:payoff",
      "kind": "payoff",
-     "text": "average win 4.4 AED vs average loss 10.0 AED",
+     "text": "average win 4.4 AED vs average loss 10.4 AED",
      "first_seen": "2026-12-07",
      "last_seen": "2026-12-30",
      "status": "getting worse",
      "quiet_since": null,
-     "count": 68,
-     "of": 198,
+     "count": 71,
+     "of": 203,
      "R": null,
-     "last7": 7,
-     "of7": 12,
+     "last7": 10,
+     "of7": 17,
      "avg_win": 4.4,
-     "avg_loss": 10.0
+     "avg_loss": 10.4
     }
    ],
    "cleared": []
   },
   "Oil (WTI)": {
-   "deals": 55,
+   "deals": 56,
    "net_aed": 101.6,
    "last7_aed": 0.2,
    "pf": 2.64,
@@ -139,10 +139,10 @@
     0
    ],
    "desk": {
-    "trades": 63,
+    "trades": 64,
     "net_R": 5.6,
     "exits": {
-     "be": 40,
+     "be": 41,
      "eod": 21,
      "stopped": 2
     }
@@ -151,16 +151,16 @@
     {
      "id": "Oil (WTI):fell_back",
      "kind": "fell_back",
-     "text": "40 of 63 trades reached the part target and then fell back to entry",
+     "text": "41 of 64 trades reached the part target and then fell back to entry",
      "first_seen": "2026-12-07",
      "last_seen": "2026-12-30",
      "status": "getting worse",
      "quiet_since": null,
-     "count": 40,
-     "of": 63,
-     "R": 0.5,
-     "last7": 3,
-     "of7": 3
+     "count": 41,
+     "of": 64,
+     "R": 0.6,
+     "last7": 4,
+     "of7": 4
     }
    ],
    "cleared": []
