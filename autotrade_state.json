@@ -1,16 +1,16 @@
 {
- "balance": 1843.54,
+ "balance": 1842.73,
  "balance_ccy": "AED",
  "calendar": {},
  "day": {
   "date": "2026-12-30",
-  "pl": -64.15,
+  "pl": -65.77,
   "start_balance": 1904.28,
   "start_equity": 1904.28,
   "stopped": false
  },
- "open_positions": 5,
- "open_risk_aed": 212.86,
+ "open_positions": 7,
+ "open_risk_aed": 262.35,
  "risk_usd": 13.614703880190607,
  "trades": {
   "BRENT|2026-12-28|1:00 pm|SELL|Rule B \u00b7 day after US holiday": {
@@ -443,6 +443,33 @@
    "side": "SELL",
    "state": "closed",
    "stop": 27799.4
+  },
+  "US100|2026-12-30|4:11 pm|BUY|J1 Camarilla H4/L4 first touch from 1pm break": {
+   "desk_price": 27907.4,
+   "market": "US100",
+   "opened_at": "Wed 30 Dec 4:12 PM",
+   "overnight": false,
+   "part": {
+    "id": "00000000-7dd5-904d-0495-7fc60004511e",
+    "level": 27895.5,
+    "open": true,
+    "size": 0.012,
+    "tp": 28047.7
+   },
+   "part_x": 0.25,
+   "px_adj": 0.0,
+   "rest": {
+    "id": "00000000-7dd5-905c-0495-7fc60004511e",
+    "level": 27895.5,
+    "open": true,
+    "size": 0.037,
+    "tp": null
+   },
+   "risk_aed": 49.49,
+   "risk_usd": 13.61,
+   "side": "BUY",
+   "state": "open",
+   "stop": 27632.4
   },
   "US500|2026-12-28|6:40 pm|SELL|S&P 9:40 am New York opening move": {
    "desk_price": 7386.0,
