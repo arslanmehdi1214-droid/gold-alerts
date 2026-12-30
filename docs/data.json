@@ -1,5 +1,5 @@
 {
- "updated": "Wed 30 Dec \u00b7 4:46 am",
+ "updated": "Wed 30 Dec \u00b7 4:47 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -13,9 +13,9 @@
    "feed_error": false,
    "state": "waiting",
    "message": "Waiting for the first signal (signals can come until 9:00 pm Dubai).",
-   "price": 3544.77,
+   "price": 3545.34,
    "close_at": "12:50 am",
-   "change": 3.73,
+   "change": 4.3,
    "size": 0.1,
    "datr": 86.43,
    "open_now": 0,
@@ -170,9 +170,9 @@
     ],
     [
      "4:45 am",
-     3544.77,
+     3545.34,
      3544.55,
-     3545.43,
+     3545.46,
      3544.45
     ]
    ],
@@ -1782,8 +1782,8 @@
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "buy",
    "message": "PAPER BUY day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close.",
-   "price": 162.735,
-   "change_pips": 2.0,
+   "price": 162.738,
+   "change_pips": 2.3,
    "atr_pips": 69.6,
    "entries": [
     {
@@ -1811,7 +1811,7 @@
      "r": null,
      "r_sized": null,
      "usd_risk": null,
-     "r_now": 0.0575,
+     "r_now": 0.0747,
      "rwf": null,
      "spread": 1.0
     }
@@ -1959,7 +1959,7 @@
     ],
     [
      "4:45 am",
-     162.735,
+     162.738,
      162.731,
      162.748,
      162.73
@@ -2016,7 +2016,7 @@
        "r": null,
        "r_sized": null,
        "usd_risk": null,
-       "r_now": 0.0575,
+       "r_now": 0.0747,
        "rwf": null,
        "spread": 1.0
       }
@@ -4697,8 +4697,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 78.442,
-   "change": -0.11,
+   "price": 78.467,
+   "change": -0.08,
    "entries": [],
    "spark": [
     [
@@ -4850,9 +4850,9 @@
     ],
     [
      "4:45 am",
+     78.47,
      78.44,
-     78.44,
-     78.44,
+     78.48,
      78.44
     ]
    ],
@@ -5983,8 +5983,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": 7391.3,
-   "change": 2.0,
+   "price": 7391.9,
+   "change": 2.6,
    "entries": [],
    "spark": [
     [
@@ -6213,9 +6213,9 @@
     ],
     [
      "4:45 am",
-     7391.3,
+     7391.9,
      7391.6,
-     7391.6,
+     7392.1,
      7391.0
     ]
    ],
@@ -9351,8 +9351,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27756.9,
-   "change": 22.7,
+   "price": 27760.1,
+   "change": 25.9,
    "entries": [],
    "spark": [
     [
@@ -9581,9 +9581,9 @@
     ],
     [
      "4:45 am",
-     27756.9,
+     27760.1,
      27758.6,
-     27759.8,
+     27761.8,
      27753.6
     ]
    ],
@@ -11111,7 +11111,7 @@
     "stop": 27500.9,
     "target": 28006.3,
     "r": 252.67,
-    "live": 3.3,
+    "live": 6.5,
     "note": "Turnaround Tuesday: long from 2026-12-29 22:59:00, stop 27500.9 / target 28006.3 (R=252.67), force-closes at the next trading day's RTH close if neither hits first."
    },
    "bigup": {
@@ -11199,8 +11199,8 @@
    "regime": 0.52,
    "gap": null,
    "message": "Today is a BUY day (hedge funds crowded). Two trades open at 12:00 pm Dubai (10:00 broker): the main trade + a SECOND trade (same side, small target 0.2 x stop).",
-   "price": 1.27315,
-   "change": 0.00027,
+   "price": 1.27321,
+   "change": 0.00033,
    "entries": [],
    "spark": [
     [
@@ -11429,9 +11429,9 @@
     ],
     [
      "4:45 am",
-     1.27315,
+     1.27321,
      1.27311,
-     1.27317,
+     1.27321,
      1.2731
     ]
    ],
@@ -14263,7 +14263,7 @@
     "source": "MT4 BRENT_WED_HOL_v118.mq4 (md5 133efd7d6bab7f1c8b835d3a46128c57), his run 4 Dec 2026. y1 = 2018-21, y2 = 2022-26. My Python replay of the desk port on his M1 file (not MT4): GF 102 closed trades +$10,785 (2018-21 +$2,566 / 2022-26 +$8,219), W5 103 closed +$4,483."
    },
    "state": "waiting",
-   "message": "Brent paper update failed at 4:46 am Dubai (FeedError: newest closed price bar (2:59 am Dubai) is 106 min old) \u2014 shows the last good update; retries every minute. (If this persists, the Capital.com epic 'OIL_BRENT' may be wrong - tell the Trading Dashboard chat.)",
+   "message": "Brent paper update failed at 4:47 am Dubai (FeedError: newest closed price bar (2:59 am Dubai) is 107 min old) \u2014 shows the last good update; retries every minute. (If this persists, the Capital.com epic 'OIL_BRENT' may be wrong - tell the Trading Dashboard chat.)",
    "price": 86.92,
    "change": 0.14,
    "entries": [],
