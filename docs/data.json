@@ -1,5 +1,5 @@
 {
- "updated": "Thu 31 Dec \u00b7 2:22 am",
+ "updated": "Thu 31 Dec \u00b7 2:33 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -1627,7 +1627,7 @@
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 162.351,
+   "price": 162.359,
    "change_pips": null,
    "atr_pips": 68.0,
    "entries": [],
@@ -4330,7 +4330,7 @@
     }
    ],
    "feed_error": false,
-   "live_spread_pips": 9.0,
+   "live_spread_pips": 8.0,
    "history_note": "history to 2026-12-30 (300 days)"
   },
   "OIL": {
@@ -5516,8 +5516,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": 7330.4,
-   "change": 1.6,
+   "price": 7330.0,
+   "change": 1.2,
    "entries": [],
    "spark": [
     [
@@ -5543,10 +5543,24 @@
     ],
     [
      "2:20 am",
-     7330.4,
+     7330.5,
      7330.3,
      7330.6,
      7330.3
+    ],
+    [
+     "2:25 am",
+     7330.3,
+     7330.6,
+     7331.1,
+     7329.8
+    ],
+    [
+     "2:30 am",
+     7330.0,
+     7330.3,
+     7330.3,
+     7330.0
     ]
    ],
    "journal": {
@@ -8608,8 +8622,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27552.9,
-   "change": 13.2,
+   "price": 27549.6,
+   "change": 9.9,
    "entries": [],
    "spark": [
     [
@@ -8635,10 +8649,24 @@
     ],
     [
      "2:20 am",
-     27552.9,
+     27552.6,
      27548.3,
      27554.3,
      27548.3
+    ],
+    [
+     "2:25 am",
+     27553.1,
+     27552.8,
+     27555.5,
+     27552.3
+    ],
+    [
+     "2:30 am",
+     27549.6,
+     27552.7,
+     27552.7,
+     27547.9
     ]
    ],
    "journal": {
@@ -10152,7 +10180,7 @@
     "note": "Big Up Continuation (2026-12-17): hit stop, -235.4 pts."
    },
    "down3": {
-    "live": 15.9,
+    "live": 12.6,
     "tag": "N741",
     "proof": "MT4 (his run, 2018.01.02-2026.10.30, spread 18): pick (to 2021) 36 trades, avgR +0.218, 64% hit target, 64% closed in profit; judge (2022 on) 115 trades, avgR +0.061, 55% hit target, 56% closed in profit",
     "forward": {
@@ -10195,7 +10223,7 @@
     "stop": 27293.7,
     "target": 27780.3,
     "r": 243.29,
-    "live_pts": 15.9,
+    "live_pts": 12.6,
     "note": "NDX-vs-WTI Continuation (LIVE): long from 2026-12-30 22:59:00, stop 27293.7 / target 27780.3 (R=243.29), force-closes at the next trading day's RTH close if neither hits first."
    }
   },
@@ -10231,8 +10259,8 @@
    "regime": 0.388,
    "gap": null,
    "message": "Today is a BUY day (hedge funds crowded). Two trades open at 12:00 pm Dubai (10:00 broker): the main trade + a SECOND trade (same side, small target 0.2 x stop). CALM market: at 10:00 the side can switch if GBP runs away from EUR overnight, or by the v1.12 price vote; no target; stop moves to entry + 5 pips once +0.25 x stop in profit.",
-   "price": 1.2701,
-   "change": 9e-05,
+   "price": 1.27026,
+   "change": 0.00025,
    "entries": [],
    "spark": [
     [
@@ -10258,10 +10286,24 @@
     ],
     [
      "2:20 am",
-     1.2701,
+     1.27029,
      1.27024,
-     1.27028,
+     1.2703,
      1.2701
+    ],
+    [
+     "2:25 am",
+     1.27034,
+     1.27029,
+     1.27035,
+     1.27019
+    ],
+    [
+     "2:30 am",
+     1.27026,
+     1.27011,
+     1.2704,
+     1.27011
     ]
    ],
    "journal": {
@@ -13130,8 +13172,8 @@
    },
    "state": "none",
    "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break).",
-   "price": 85.345,
-   "change": 0.03,
+   "price": 85.355,
+   "change": 0.04,
    "entries": [],
    "spark": [
     [
@@ -13161,6 +13203,27 @@
      85.36,
      85.36,
      85.34
+    ],
+    [
+     "2:20 am",
+     85.36,
+     85.36,
+     85.47,
+     85.36
+    ],
+    [
+     "2:25 am",
+     85.36,
+     85.35,
+     85.36,
+     85.35
+    ],
+    [
+     "2:30 am",
+     85.36,
+     85.36,
+     85.36,
+     85.36
     ]
    ],
    "journal": {
