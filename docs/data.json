@@ -1,5 +1,5 @@
 {
- "updated": "Wed 30 Dec \u00b7 8:43 am",
+ "updated": "Wed 30 Dec \u00b7 8:44 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -13,9 +13,9 @@
    "feed_error": false,
    "state": "waiting",
    "message": "Waiting for the first signal (signals can come until 9:00 pm Dubai).",
-   "price": 3549.17,
+   "price": 3548.73,
    "close_at": "12:50 am",
-   "change": 8.13,
+   "change": 7.69,
    "size": 0.1,
    "datr": 86.43,
    "open_now": 0,
@@ -499,9 +499,9 @@
     ],
     [
      "8:40 am",
-     3549.17,
+     3548.73,
      3548.88,
-     3549.26,
+     3549.49,
      3548.35
     ]
    ],
@@ -2110,9 +2110,9 @@
    "cost_note": "Pips are for the whole trade (\u2153-size trades count one third), after a fixed 1.0-pip spread (as in the MT4 test; fixed so shown levels never change). $ = at $100 risk per full-size trade, like the MT4 test.",
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "buy",
-   "message": "PAPER BUY day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close.",
-   "price": 162.556,
-   "change_pips": -15.9,
+   "message": "PAPER SELL day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close.",
+   "price": 162.508,
+   "change_pips": -20.7,
    "atr_pips": 69.6,
    "entries": [
     {
@@ -2132,15 +2132,15 @@
      "size": "full",
      "quiet": true,
      "first": true,
-     "status": "open",
-     "exit": null,
-     "exit_time": null,
-     "pips": null,
-     "usd": null,
-     "r": null,
-     "r_sized": null,
-     "usd_risk": null,
-     "r_now": -0.9715,
+     "status": "reversed",
+     "exit": 162.548,
+     "exit_time": "8:43 am",
+     "pips": -17.7,
+     "usd": -10.88,
+     "r": -1.0175,
+     "r_sized": -1.018,
+     "usd_risk": -101.8,
+     "r_now": -1.0175,
      "rwf": null,
      "spread": 1.0
     },
@@ -2161,6 +2161,35 @@
      "size": "third",
      "quiet": false,
      "first": false,
+     "status": "reversed",
+     "exit": 162.548,
+     "exit_time": "8:43 am",
+     "pips": -6.9,
+     "usd": -4.24,
+     "r": -0.3966,
+     "r_sized": -0.132,
+     "usd_risk": -13.2,
+     "r_now": -0.3966,
+     "rwf": 0,
+     "spread": 1.0
+    },
+    {
+     "time": "8:43 am",
+     "side": "SELL",
+     "sig": "N3",
+     "name": "Inside-day break",
+     "price": 162.548,
+     "entry": 162.548,
+     "stop": 162.732,
+     "stop0": 162.732,
+     "stop_pips": 18.4,
+     "half_px": 162.474,
+     "half": false,
+     "part": 0.3,
+     "half_time": null,
+     "size": "full",
+     "quiet": true,
+     "first": false,
      "status": "open",
      "exit": null,
      "exit_time": null,
@@ -2169,7 +2198,7 @@
      "r": null,
      "r_sized": null,
      "usd_risk": null,
-     "r_now": -0.3813,
+     "r_now": 0.1724,
      "rwf": null,
      "spread": 1.0
     }
@@ -2646,29 +2675,29 @@
     ],
     [
      "8:40 am",
-     162.556,
+     162.508,
      162.612,
      162.621,
-     162.552
+     162.508
     ]
    ],
    "journal": {
     "since": "21 Dec 2026",
     "weekdays": 8,
-    "trades": 19,
-    "decided": 6,
-    "direction": 50.0,
+    "trades": 20,
+    "decided": 7,
+    "direction": 42.9,
     "days": 87.5,
-    "perday": 2.38,
-    "closed": 17,
-    "win": 41.2,
-    "pf": 0.47,
-    "pf_pips": 0.48,
-    "net_pips": -29.5,
-    "net_usd": -18.2,
+    "perday": 2.5,
+    "closed": 19,
+    "win": 36.8,
+    "pf": 0.31,
+    "pf_pips": 0.33,
+    "net_pips": -54.1,
+    "net_usd": -33.32,
     "rules": "v1.08",
-    "net_r": -1.14,
-    "net_usd_risk": -113.6,
+    "net_r": -2.29,
+    "net_usd_risk": -228.6,
     "green": 25.0
    },
    "jdays": [
@@ -2695,15 +2724,15 @@
        "size": "full",
        "quiet": true,
        "first": true,
-       "status": "open",
-       "exit": null,
-       "exit_time": null,
-       "pips": null,
-       "usd": null,
-       "r": null,
-       "r_sized": null,
-       "usd_risk": null,
-       "r_now": -0.9715,
+       "status": "reversed",
+       "exit": 162.548,
+       "exit_time": "8:43 am",
+       "pips": -17.7,
+       "usd": -10.88,
+       "r": -1.0175,
+       "r_sized": -1.018,
+       "usd_risk": -101.8,
+       "r_now": -1.0175,
        "rwf": null,
        "spread": 1.0
       },
@@ -2724,6 +2753,35 @@
        "size": "third",
        "quiet": false,
        "first": false,
+       "status": "reversed",
+       "exit": 162.548,
+       "exit_time": "8:43 am",
+       "pips": -6.9,
+       "usd": -4.24,
+       "r": -0.3966,
+       "r_sized": -0.132,
+       "usd_risk": -13.2,
+       "r_now": -0.3966,
+       "rwf": 0,
+       "spread": 1.0
+      },
+      {
+       "time": "8:43 am",
+       "side": "SELL",
+       "sig": "N3",
+       "name": "Inside-day break",
+       "price": 162.548,
+       "entry": 162.548,
+       "stop": 162.732,
+       "stop0": 162.732,
+       "stop_pips": 18.4,
+       "half_px": 162.474,
+       "half": false,
+       "part": 0.3,
+       "half_time": null,
+       "size": "full",
+       "quiet": true,
+       "first": false,
        "status": "open",
        "exit": null,
        "exit_time": null,
@@ -2732,7 +2790,7 @@
        "r": null,
        "r_sized": null,
        "usd_risk": null,
-       "r_now": -0.3813,
+       "r_now": 0.1724,
        "rwf": null,
        "spread": 1.0
       }
@@ -5413,8 +5471,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 77.757,
-   "change": -0.79,
+   "price": 77.742,
+   "change": -0.8,
    "entries": [],
    "spark": [
     [
@@ -5895,7 +5953,7 @@
     ],
     [
      "8:40 am",
-     77.76,
+     77.74,
      77.73,
      77.78,
      77.72
@@ -10760,8 +10818,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27774.5,
-   "change": 40.3,
+   "price": 27773.4,
+   "change": 39.2,
    "entries": [],
    "spark": [
     [
@@ -11319,10 +11377,10 @@
     ],
     [
      "8:40 am",
-     27774.5,
+     27773.4,
      27784.4,
      27784.8,
-     27773.6
+     27772.3
     ]
    ],
    "journal": {
@@ -12849,7 +12907,7 @@
     "stop": 27500.9,
     "target": 28006.3,
     "r": 252.67,
-    "live": 20.9,
+    "live": 19.8,
     "note": "Turnaround Tuesday: long from 2026-12-29 22:59:00, stop 27500.9 / target 28006.3 (R=252.67), force-closes at the next trading day's RTH close if neither hits first."
    },
    "bigup": {
@@ -12937,8 +12995,8 @@
    "regime": 0.52,
    "gap": null,
    "message": "Today is a BUY day (hedge funds crowded). Two trades open at 12:00 pm Dubai (10:00 broker): the main trade + a SECOND trade (same side, small target 0.2 x stop).",
-   "price": 1.27285,
-   "change": -3e-05,
+   "price": 1.27291,
+   "change": 3e-05,
    "entries": [],
    "spark": [
     [
@@ -13496,9 +13554,9 @@
     ],
     [
      "8:40 am",
-     1.27285,
+     1.27291,
      1.27266,
-     1.27286,
+     1.27291,
      1.27262
     ]
    ],
@@ -16331,8 +16389,8 @@
    },
    "state": "waiting",
    "message": "Wednesday - checking the 10:00\u219214:00 broker move against its 60-day spread (enters 14:00 broker if big enough). v1.15 mid-range skip: yesterday's close sits 48% of the way up its past-250-close range (middle third) - rule A, AW, A16 and A12K sit out today.",
-   "price": 85.965,
-   "change": -0.81,
+   "price": 85.95,
+   "change": -0.83,
    "entries": [],
    "spark": [
     [
@@ -16729,7 +16787,7 @@
     ],
     [
      "8:40 am",
-     85.97,
+     85.95,
      85.94,
      85.98,
      85.91

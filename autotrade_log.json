@@ -1,40 +1,5 @@
 [
  {
-  "action": "part closed on demo",
-  "detail": "US100|2026-12-14|6:31 pm|BUY|REV H2 round $400 break, close beyond, then retest -> follow, from 1pm",
-  "market": "US100",
-  "ok": true,
-  "t": "Mon 14 Dec 6:36 PM"
- },
- {
-  "action": "stop moved",
-  "detail": "US100|2026-12-14|6:31 pm|BUY|REV H2 round $400 break, close beyond, then retest -> follow, from 1pm to 26401.8 (stop to entry: each position at its own fill price)",
-  "market": "US100",
-  "ok": true,
-  "t": "Mon 14 Dec 6:36 PM"
- },
- {
-  "action": "part closed on demo",
-  "detail": "US100|2026-12-11|12:49 am|BUY|N754",
-  "market": "US100",
-  "ok": true,
-  "t": "Mon 14 Dec 6:39 PM"
- },
- {
-  "action": "open rest REJECTED",
-  "detail": "US500|2026-12-14|6:40 pm|BUY|S&P 9:40 am New York opening move size 0.14 stop 7018.7: REJECTED None",
-  "market": "US500",
-  "ok": false,
-  "t": "Mon 14 Dec 6:41 PM"
- },
- {
-  "action": "rest closed on demo",
-  "detail": "US100|2026-12-14|6:31 pm|BUY|REV H2 round $400 break, close beyond, then retest -> follow, from 1pm",
-  "market": "US100",
-  "ok": true,
-  "t": "Mon 14 Dec 8:32 PM"
- },
- {
   "action": "OPEN SELL part",
   "detail": "US100|2026-12-14|9:16 pm|SELL|US+10 H1 U2 only when vol high (>1.1) size 0.003 at 26141.7 stop 26355.7 target 26075.1 | trade risk 16.49 AED",
   "market": "US100",
@@ -2798,5 +2763,40 @@
   "market": "USDJPY",
   "ok": true,
   "t": "Wed 30 Dec 8:01 AM"
+ },
+ {
+  "action": "part closed on demo",
+  "detail": "USDJPY|2026-12-30|3:05 am|BUY|Inside-week break",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Wed 30 Dec 8:44 AM"
+ },
+ {
+  "action": "rest closed on demo",
+  "detail": "USDJPY|2026-12-30|3:05 am|BUY|Inside-week break",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Wed 30 Dec 8:44 AM"
+ },
+ {
+  "action": "close part",
+  "detail": "USDJPY|2026-12-30|8:00 am|BUY|Heikin-Ashi 7am (desk: reversed) ",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Wed 30 Dec 8:44 AM"
+ },
+ {
+  "action": "OPEN SELL part",
+  "detail": "USDJPY|2026-12-30|8:43 am|SELL|Inside-day break size 3600.0 at 162.5 stop 162.732 target 162.474 | trade risk 49.89 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Wed 30 Dec 8:44 AM"
+ },
+ {
+  "action": "OPEN SELL rest",
+  "detail": "USDJPY|2026-12-30|8:43 am|SELL|Inside-day break size 8400.0 at 162.501 stop 162.732 | trade risk 49.89 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Wed 30 Dec 8:44 AM"
  }
 ]
