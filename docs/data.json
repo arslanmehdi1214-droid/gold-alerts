@@ -1,5 +1,5 @@
 {
- "updated": "Thu 31 Dec \u00b7 2:00 am",
+ "updated": "Thu 31 Dec \u00b7 2:11 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -1627,7 +1627,7 @@
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": null,
+   "price": 162.341,
    "change_pips": null,
    "atr_pips": 68.0,
    "entries": [],
@@ -4330,8 +4330,8 @@
     }
    ],
    "feed_error": false,
-   "live_spread_pips": null,
-   "history_note": "history to 2026-12-30 (300 days) \u00b7 added 2026-12-30"
+   "live_spread_pips": 9.0,
+   "history_note": "history to 2026-12-30 (300 days)"
   },
   "OIL": {
    "code": "OIL",
@@ -5484,7 +5484,7 @@
    "feed_error": false,
    "epic": "OIL_CRUDE",
    "live_spread": null,
-   "history_note": "history to 2026-12-30 (60 days) \u00b7 added 2026-12-30"
+   "history_note": "history to 2026-12-30 (60 days)"
   },
   "US500": {
    "code": "US500",
@@ -5516,10 +5516,25 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": null,
-   "change": null,
+   "price": 7329.1,
+   "change": 0.3,
    "entries": [],
-   "spark": [],
+   "spark": [
+    [
+     "2:05 am",
+     7329.0,
+     7328.8,
+     7329.0,
+     7328.3
+    ],
+    [
+     "2:10 am",
+     7329.1,
+     7329.5,
+     7329.6,
+     7328.8
+    ]
+   ],
    "journal": {
     "since": "26 Nov 2026",
     "weekdays": 26,
@@ -8547,7 +8562,7 @@
    "picks_stale": false,
    "epic": "US500",
    "close_at": "12:30 am",
-   "history_note": "history to 2026-12-30 (69 days) \u00b7 added 2026-12-30"
+   "history_note": "history to 2026-12-30 (69 days)"
   },
   "US100": {
    "code": "US100",
@@ -8579,10 +8594,25 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": null,
-   "change": null,
+   "price": 27548.7,
+   "change": 9.0,
    "entries": [],
-   "spark": [],
+   "spark": [
+    [
+     "2:05 am",
+     27543.6,
+     27539.7,
+     27543.6,
+     27538.8
+    ],
+    [
+     "2:10 am",
+     27548.7,
+     27544.2,
+     27548.7,
+     27544.2
+    ]
+   ],
    "journal": {
     "since": "19 Oct 2026",
     "weekdays": 54,
@@ -10048,7 +10078,7 @@
    "feed_error": false,
    "epic": "US100",
    "close_at": "1:00 am",
-   "history_note": "history to 2026-12-30 (409 days) \u00b7 added 2026-12-30",
+   "history_note": "history to 2026-12-30 (409 days)",
    "fomc": {
     "state": "closed",
     "decision_date": "2026-12-09",
@@ -10094,7 +10124,7 @@
     "note": "Big Up Continuation (2026-12-17): hit stop, -235.4 pts."
    },
    "down3": {
-    "live": 1.8,
+    "live": 11.7,
     "tag": "N741",
     "proof": "MT4 (his run, 2018.01.02-2026.10.30, spread 18): pick (to 2021) 36 trades, avgR +0.218, 64% hit target, 64% closed in profit; judge (2022 on) 115 trades, avgR +0.061, 55% hit target, 56% closed in profit",
     "forward": {
@@ -10137,7 +10167,7 @@
     "stop": 27293.7,
     "target": 27780.3,
     "r": 243.29,
-    "live_pts": 1.8,
+    "live_pts": 11.7,
     "note": "NDX-vs-WTI Continuation (LIVE): long from 2026-12-30 22:59:00, stop 27293.7 / target 27780.3 (R=243.29), force-closes at the next trading day's RTH close if neither hits first."
    }
   },
@@ -10173,10 +10203,25 @@
    "regime": 0.388,
    "gap": null,
    "message": "Today is a BUY day (hedge funds crowded). Two trades open at 12:00 pm Dubai (10:00 broker): the main trade + a SECOND trade (same side, small target 0.2 x stop). CALM market: at 10:00 the side can switch if GBP runs away from EUR overnight, or by the v1.12 price vote; no target; stop moves to entry + 5 pips once +0.25 x stop in profit.",
-   "price": null,
-   "change": null,
+   "price": 1.27005,
+   "change": 4e-05,
    "entries": [],
-   "spark": [],
+   "spark": [
+    [
+     "2:05 am",
+     1.27021,
+     1.27001,
+     1.27021,
+     1.26995
+    ],
+    [
+     "2:10 am",
+     1.27005,
+     1.27021,
+     1.27021,
+     1.27005
+    ]
+   ],
    "journal": {
     "since": "04 Dec 2026",
     "weekdays": 20,
@@ -13043,10 +13088,32 @@
    },
    "state": "none",
    "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break).",
-   "price": null,
-   "change": null,
+   "price": 85.335,
+   "change": 0.02,
    "entries": [],
-   "spark": [],
+   "spark": [
+    [
+     "2:00 am",
+     85.28,
+     85.32,
+     85.32,
+     85.25
+    ],
+    [
+     "2:05 am",
+     85.34,
+     85.28,
+     85.36,
+     85.23
+    ],
+    [
+     "2:10 am",
+     85.33,
+     85.33,
+     85.33,
+     85.33
+    ]
+   ],
    "journal": {
     "since": "30 Nov 2026",
     "weekdays": 24,
