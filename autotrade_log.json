@@ -1,34 +1,6 @@
 [
  {
   "action": "rest closed on demo",
-  "detail": "GBPUSD|2026-12-15|12:00 pm|BUY|Layer 1 \u00b7 hedge funds crowded",
-  "market": "GBPUSD",
-  "ok": true,
-  "t": "Tue 15 Dec 1:03 PM"
- },
- {
-  "action": "OPEN SELL rest",
-  "detail": "BRENT|2026-12-15|2:14 pm|SELL|Rule C \u00b7 20-day range break size 2.0 at 82.921 stop 89.48 | trade risk 48.33 AED",
-  "market": "BRENT",
-  "ok": true,
-  "t": "Tue 15 Dec 2:15 PM"
- },
- {
-  "action": "OPEN SELL rest",
-  "detail": "OIL|2026-12-15|2:20 pm|SELL|Yesterday's high/low size 1.9 at 76.087 stop 78.47 | trade risk 15.91 AED",
-  "market": "OIL",
-  "ok": true,
-  "t": "Tue 15 Dec 2:21 PM"
- },
- {
-  "action": "stop moved",
-  "detail": "OIL|2026-12-15|2:20 pm|SELL|Yesterday's high/low to 76.15 (stop to entry: each position at its own fill price)",
-  "market": "OIL",
-  "ok": true,
-  "t": "Tue 15 Dec 2:26 PM"
- },
- {
-  "action": "rest closed on demo",
   "detail": "OIL|2026-12-15|2:20 pm|SELL|Yesterday's high/low",
   "market": "OIL",
   "ok": true,
@@ -2798,5 +2770,33 @@
   "market": "US100",
   "ok": true,
   "t": "Wed 30 Dec 4:12 PM"
+ },
+ {
+  "action": "close part",
+  "detail": "USDJPY|2026-12-30|9:00 am|SELL|HAM (Heikin-Ashi, 2nd hour) (desk: reversed) ",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Wed 30 Dec 5:11 PM"
+ },
+ {
+  "action": "sized down (free margin)",
+  "detail": "USDJPY|2026-12-30|5:10 pm|BUY|Squeeze 4pm: sized down to fit free margin: full size needs 1554.7 AED, 1648.9 AED free (leverage 30) | trade risk now 47.18 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Wed 30 Dec 5:11 PM"
+ },
+ {
+  "action": "OPEN BUY part",
+  "detail": "USDJPY|2026-12-30|5:10 pm|BUY|Squeeze 4pm size 3600.0 at 162.541 stop 162.359 target 162.617 | trade risk 47.18 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Wed 30 Dec 5:11 PM"
+ },
+ {
+  "action": "OPEN BUY rest",
+  "detail": "USDJPY|2026-12-30|5:10 pm|BUY|Squeeze 4pm size 8400.0 at 162.542 stop 162.359 | trade risk 47.18 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Wed 30 Dec 5:11 PM"
  }
 ]
