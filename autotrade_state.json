@@ -1,16 +1,16 @@
 {
- "balance": 1877.35,
+ "balance": 1871.83,
  "balance_ccy": "AED",
  "calendar": {},
  "day": {
   "date": "2026-12-30",
-  "pl": 3.47,
+  "pl": -7.57,
   "start_balance": 1904.28,
   "start_equity": 1904.28,
   "stopped": false
  },
- "open_positions": 1,
- "open_risk_aed": 0.0,
+ "open_positions": 3,
+ "open_risk_aed": 27.52,
  "risk_usd": 13.614703880190607,
  "trades": {
   "BRENT|2026-12-28|1:00 pm|SELL|Rule B \u00b7 day after US holiday": {
@@ -234,6 +234,26 @@
    "side": "BUY",
    "state": "closed",
    "stop": 80.11
+  },
+  "OIL|2026-12-30|9:00 am|SELL|Side sell (weak close)": {
+   "desk_price": 77.81,
+   "market": "OIL",
+   "opened_at": "Wed 30 Dec 9:01 AM",
+   "overnight": false,
+   "part_x": 0.35,
+   "px_adj": 0.04,
+   "rest": {
+    "id": "00000000-7da4-efce-0495-7fc60004511e",
+    "level": 77.757,
+    "open": true,
+    "size": 1.6,
+    "tp": null
+   },
+   "risk_aed": 11.87,
+   "risk_usd": 3.4,
+   "side": "SELL",
+   "state": "open",
+   "stop": 79.83
   },
   "US100|2026-12-28|5:36 pm|SELL|REV H2 round $200 break, close beyond, then retest -> follow, from 4pm": {
    "desk_price": 27800.0,
@@ -578,6 +598,26 @@
    "side": "SELL",
    "state": "open",
    "stop": 162.548
+  },
+  "USDJPY|2026-12-30|9:00 am|SELL|HAM (Heikin-Ashi, 2nd hour)": {
+   "desk_price": 162.344,
+   "market": "USDJPY",
+   "opened_at": "Wed 30 Dec 9:01 AM",
+   "overnight": false,
+   "part": {
+    "id": "00000000-7da4-efba-0495-7fc60004511e",
+    "level": 162.368,
+    "open": true,
+    "size": 1300.0,
+    "tp": 162.102
+   },
+   "part_x": 1.0,
+   "px_adj": 0.0,
+   "risk_aed": 15.65,
+   "risk_usd": 4.54,
+   "side": "SELL",
+   "state": "open",
+   "stop": 162.876
   }
  },
  "untracked_seen": {}

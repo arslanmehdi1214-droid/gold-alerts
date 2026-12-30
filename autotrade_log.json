@@ -1,26 +1,5 @@
 [
  {
-  "action": "part closed on demo",
-  "detail": "US100|2026-12-14|9:16 pm|SELL|US+10 H1 U2 only when vol high (>1.1)",
-  "market": "US100",
-  "ok": true,
-  "t": "Mon 14 Dec 9:28 PM"
- },
- {
-  "action": "stop moved",
-  "detail": "US100|2026-12-14|9:16 pm|SELL|US+10 H1 U2 only when vol high (>1.1) to 26168.6 (stop to entry: each position at its own fill price)",
-  "market": "US100",
-  "ok": true,
-  "t": "Mon 14 Dec 9:28 PM"
- },
- {
-  "action": "rest closed on demo",
-  "detail": "US100|2026-12-14|9:16 pm|SELL|US+10 H1 U2 only when vol high (>1.1)",
-  "market": "US100",
-  "ok": true,
-  "t": "Mon 14 Dec 9:34 PM"
- },
- {
   "action": "close rest",
   "detail": "US500|2026-12-14|6:32 pm|BUY|Nasdaq signal copied (desk: eod) ",
   "market": "US500",
@@ -2798,5 +2777,26 @@
   "market": "USDJPY",
   "ok": true,
   "t": "Wed 30 Dec 8:48 AM"
+ },
+ {
+  "action": "OPEN SELL part",
+  "detail": "USDJPY|2026-12-30|9:00 am|SELL|HAM (Heikin-Ashi, 2nd hour) size 1300.0 at 162.368 stop 162.876 target 162.078 | trade risk 15.65 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Wed 30 Dec 9:01 AM"
+ },
+ {
+  "action": "target moved to fill + desk distance",
+  "detail": "USDJPY|2026-12-30|9:00 am|SELL|HAM (Heikin-Ashi, 2nd hour) 162.078 -> 162.102 ",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Wed 30 Dec 9:01 AM"
+ },
+ {
+  "action": "OPEN SELL rest",
+  "detail": "OIL|2026-12-30|9:00 am|SELL|Side sell (weak close) size 1.6 at 77.757 stop 79.87 | trade risk 11.87 AED",
+  "market": "OIL",
+  "ok": true,
+  "t": "Wed 30 Dec 9:01 AM"
  }
 ]
