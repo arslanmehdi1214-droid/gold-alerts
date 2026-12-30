@@ -4808,7 +4808,17 @@
    "picks_seen": {
     "2026-12-30 14:11:00|1": "2026-12-30 14:12:11.147315"
    },
-   "legs_frozen": [],
+   "legs_frozen": [
+    {
+     "t": "2026-12-30 16:40:00",
+     "dir": -1,
+     "src": 1,
+     "name": "S&P 9:40 am New York opening move",
+     "leg": 1,
+     "entry": 7394.9,
+     "sd": 99.34821428571414
+    }
+   ],
    "stress": false,
    "v3": false,
    "v3_detail": {
@@ -4847,17 +4857,43 @@
    "date": "2026-12-30",
    "rules": "v1.27",
    "label": "Wed 30 Dec",
-   "side": null,
-   "trades": [],
+   "side": "SELL",
+   "trades": [
+    {
+     "time": "6:40 pm",
+     "side": "SELL",
+     "name": "S&P 9:40 am New York opening move",
+     "src": "S&P",
+     "leg": 1,
+     "night": false,
+     "price": 7394.9,
+     "entry": 7394.9,
+     "stop": 7494.2,
+     "stop0": 7494.2,
+     "stop_pts": 99.3,
+     "half_px": null,
+     "half": false,
+     "size": "full",
+     "status": "open",
+     "exit": null,
+     "exit_time": null,
+     "res": null,
+     "res_sized": null,
+     "r": null,
+     "r_sized": null,
+     "live": -1.1,
+     "spread": 0.8
+    }
+   ],
    "final": false
   }
  ],
  "summary": {
   "since": "26 Nov 2026",
   "weekdays": 25,
-  "trades": 25,
-  "days": 80.0,
-  "perday": 1.0,
+  "trades": 26,
+  "days": 84.0,
+  "perday": 1.04,
   "closed": 25,
   "win": 44.0,
   "pf": 0.72,
