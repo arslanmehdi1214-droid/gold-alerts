@@ -1,16 +1,16 @@
 {
- "balance": 1781.21,
+ "balance": 1781.15,
  "balance_ccy": "AED",
  "calendar": {},
  "day": {
   "date": "2026-12-30",
-  "pl": -137.86,
+  "pl": -137.98,
   "start_balance": 1904.28,
   "start_equity": 1904.28,
   "stopped": false
  },
- "open_positions": 1,
- "open_risk_aed": 49.13,
+ "open_positions": 0,
+ "open_risk_aed": 0,
  "risk_usd": 13.614703880190607,
  "trades": {
   "BRENT|2026-12-28|1:00 pm|SELL|Rule B \u00b7 day after US holiday": {
@@ -178,9 +178,10 @@
    "opened_at": "Wed 30 Dec 12:01 PM",
    "overnight": false,
    "part": {
+    "closed_by": "desk: eod",
     "id": "00000000-7dd3-c66f-0495-7fc60004511e",
     "level": 1.27245,
-    "open": true,
+    "open": false,
     "size": 1700.0,
     "tp": 1.28032
    },
@@ -189,7 +190,7 @@
    "risk_aed": 49.13,
    "risk_usd": 13.61,
    "side": "BUY",
-   "state": "open",
+   "state": "closed",
    "stop": 1.26419
   },
   "GBPUSD|2026-12-30|12:00 pm|BUY|Second trade \u00b7 small target, same side": {
