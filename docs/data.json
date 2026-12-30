@@ -1,5 +1,5 @@
 {
- "updated": "Thu 31 Dec \u00b7 3:18 am",
+ "updated": "Thu 31 Dec \u00b7 3:20 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -13,9 +13,9 @@
    "feed_error": false,
    "state": "waiting",
    "message": "Waiting for the first signal (signals can come until 9:00 pm Dubai).",
-   "price": 3522.43,
+   "price": 3523.45,
    "close_at": "12:50 am",
-   "change": -4.55,
+   "change": -3.53,
    "size": 0.1,
    "datr": 80.9,
    "open_now": 0,
@@ -44,7 +44,7 @@
     ],
     [
      "3:15 am",
-     3522.43,
+     3523.45,
      3523.63,
      3523.92,
      3522.3
@@ -1656,8 +1656,8 @@
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "buy",
    "message": "PAPER BUY day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close.",
-   "price": 162.392,
-   "change_pips": -1.3,
+   "price": 162.394,
+   "change_pips": -1.1,
    "atr_pips": 68.0,
    "entries": [
     {
@@ -1685,7 +1685,7 @@
      "r": null,
      "r_sized": null,
      "usd_risk": null,
-     "r_now": -0.1352,
+     "r_now": -0.1235,
      "rwf": null,
      "spread": 1.0
     }
@@ -1707,10 +1707,10 @@
     ],
     [
      "3:15 am",
+     162.394,
      162.392,
-     162.392,
-     162.393,
-     162.391
+     162.396,
+     162.389
     ]
    ],
    "journal": {
@@ -1764,7 +1764,7 @@
        "r": null,
        "r_sized": null,
        "usd_risk": null,
-       "r_now": -0.1352,
+       "r_now": -0.1235,
        "rwf": null,
        "spread": 1.0
       }
@@ -4441,7 +4441,7 @@
     }
    ],
    "feed_error": false,
-   "live_spread_pips": 1.9,
+   "live_spread_pips": 1.4,
    "history_note": "history to 2026-12-30 (300 days)"
   },
   "OIL": {
@@ -4474,8 +4474,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 77.107,
-   "change": -0.07,
+   "price": 77.077,
+   "change": -0.1,
    "entries": [],
    "spark": [
     [
@@ -4501,10 +4501,10 @@
     ],
     [
      "3:15 am",
-     77.11,
+     77.08,
      77.12,
      77.14,
-     77.09
+     77.08
     ]
    ],
    "journal": {
@@ -5650,14 +5650,14 @@
     "pf": 1.15,
     "months": 3
    },
-   "day_note": "14-day range \u2014 \u00b7 stop 0.75 x range \u00b7 no half-close \u00b7 the day's first signal sets BUY or SELL, later signals the same way add (max 3 trades) \u00b7 v1.04: no 2nd/3rd trade from 11:00 am New York or once the day is up half a stop \u00b7 signals: Nasdaq desk signals copied in US hours + S&P 9:40 am New York move, yesterday high/low sweep, big move by 10 am New York \u00b7 close 3:30 pm New York \u00b7 NIGHT trade on high-fear nights (VIX above VIX3M, or VIX / VVIX in their 1-year top 10%): BUY 6:01 pm New York (v1.07: Mon/Tue/Wed broker-days only), stop 1 x range (v1.07, was 2x), close 10:00 am New York \u00b7 v1.07 TURN-OF-MONTH: on the last broker weekday of the month and the first 3 of the next, BUY 9:30 am New York, stop 0.75 x range, close 3:30 pm New York - only on a day with no other S&P trade \u00b7 v1.08 NIGHT V3: a 2nd, independent night trigger (only fires when the night trade above does not - never both), broker-day Wed/Thu/Fri only, on a gold+WTI combined overnight shock (the smaller of gold's and WTI's own 252-day-percentile |daily move|, from 2 days before, >= 0.70): BUY 6:01 pm New York, stop 1 x range, close 10:00 am New York - same mechanics as the night leg above \u00b7 v1.09 NIGHT V4: a 3rd, independent night trigger (only fires when the two night trades above do not - never more than one a night), no weekday restriction, on a weak last-hour close (252-day percentile of the 15:00-16:00 New York return <= 0.30) combined with a last-hour volume spike (z-score vs its own trailing 20-day average >= 2.0): BUY 6:01 pm New York, stop 1 x range, close 10:00 am New York - same mechanics as the other night trades. WATCH ITEM (only 25 historical occurrences, mostly overlapping the VIX night trade above) - needs ~2-4 weeks of its own live volume history before it can fire at all \u00b7 v1.10 NIGHT V5: a 4th, independent night trigger (only fires when the three night trades above do not - never more than one a night), no weekday restriction, on the US Dollar Index weakening over 5 days (252-day percentile of the 5-day % change <= 0.20) combined with the market narrowing on both a 10-day AND a 20-day horizon (252-day percentile of the RSP/SPY equal-weight/cap-weight ratio's 10-day and 20-day % change, both <= 0.20): BUY 6:01 pm New York, stop 1 x range, close 10:00 am New York - same mechanics as the other night trades. WATCH ITEM (20 historical Python occurrences, 18 confirmed in MT4) - unlike Night V4, this data is available from day one, no live warm-up needed \u00b7 v1.11 NIGHT V6: a 5th, independent night trigger (only fires when the four night trades above do not - never more than one a night), no weekday restriction, on the broad trade-weighted US Dollar index (FRED DTWEXBGS, 26-currency basket) being broadly weak (252-day percentile of its level <= 0.15) combined with the pan-European STOXX50E index having a shock move the prior session (252-day percentile of its |daily % close move| >= 0.85): BUY 6:01 pm New York, stop 1 x range, close 10:00 am New York - same mechanics as the other night trades. WATCH ITEM (24 historical Python occurrences, 14 confirmed in MT4) - like Night V5, this data is available from day one, no live warm-up needed \u00b7 v1.12 NIGHT V7: a 6th, independent night trigger (only fires when the five night trades above do not - never more than one a night), no weekday restriction, on the materials sector (XLB) being relatively weak vs SPY (252-day percentile of the XLB/SPY ratio level <= 0.30) combined with the communications-services sector (XLC) rallying sharply vs SPY (252-day percentile of the 10-day % change in the XLC/SPY ratio >= 0.85): BUY 6:01 pm New York, stop 1 x range, close 10:00 am New York - same mechanics as the other night trades. WATCH ITEM (93 historical Python occurrences, the biggest sample of any night trigger this project; 78 confirmed in MT4) - like Night V5/V6, this data is available from day one, no live warm-up needed",
+   "day_note": "14-day range 129 pts \u00b7 stop 0.75 x range (= 97 pts) \u00b7 no half-close \u00b7 the day's first signal sets BUY or SELL, later signals the same way add (max 3 trades) \u00b7 v1.04: no 2nd/3rd trade from 11:00 am New York or once the day is up half a stop \u00b7 signals: Nasdaq desk signals copied in US hours + S&P 9:40 am New York move, yesterday high/low sweep, big move by 10 am New York \u00b7 close 3:30 pm New York \u00b7 NIGHT trade on high-fear nights (VIX above VIX3M, or VIX / VVIX in their 1-year top 10%): BUY 6:01 pm New York (v1.07: Mon/Tue/Wed broker-days only), stop 1 x range (v1.07, was 2x), close 10:00 am New York \u00b7 v1.07 TURN-OF-MONTH: on the last broker weekday of the month and the first 3 of the next, BUY 9:30 am New York, stop 0.75 x range, close 3:30 pm New York - only on a day with no other S&P trade \u00b7 v1.08 NIGHT V3: a 2nd, independent night trigger (only fires when the night trade above does not - never both), broker-day Wed/Thu/Fri only, on a gold+WTI combined overnight shock (the smaller of gold's and WTI's own 252-day-percentile |daily move|, from 2 days before, >= 0.70): BUY 6:01 pm New York, stop 1 x range, close 10:00 am New York - same mechanics as the night leg above \u00b7 v1.09 NIGHT V4: a 3rd, independent night trigger (only fires when the two night trades above do not - never more than one a night), no weekday restriction, on a weak last-hour close (252-day percentile of the 15:00-16:00 New York return <= 0.30) combined with a last-hour volume spike (z-score vs its own trailing 20-day average >= 2.0): BUY 6:01 pm New York, stop 1 x range, close 10:00 am New York - same mechanics as the other night trades. WATCH ITEM (only 25 historical occurrences, mostly overlapping the VIX night trade above) - needs ~2-4 weeks of its own live volume history before it can fire at all \u00b7 v1.10 NIGHT V5: a 4th, independent night trigger (only fires when the three night trades above do not - never more than one a night), no weekday restriction, on the US Dollar Index weakening over 5 days (252-day percentile of the 5-day % change <= 0.20) combined with the market narrowing on both a 10-day AND a 20-day horizon (252-day percentile of the RSP/SPY equal-weight/cap-weight ratio's 10-day and 20-day % change, both <= 0.20): BUY 6:01 pm New York, stop 1 x range, close 10:00 am New York - same mechanics as the other night trades. WATCH ITEM (20 historical Python occurrences, 18 confirmed in MT4) - unlike Night V4, this data is available from day one, no live warm-up needed \u00b7 v1.11 NIGHT V6: a 5th, independent night trigger (only fires when the four night trades above do not - never more than one a night), no weekday restriction, on the broad trade-weighted US Dollar index (FRED DTWEXBGS, 26-currency basket) being broadly weak (252-day percentile of its level <= 0.15) combined with the pan-European STOXX50E index having a shock move the prior session (252-day percentile of its |daily % close move| >= 0.85): BUY 6:01 pm New York, stop 1 x range, close 10:00 am New York - same mechanics as the other night trades. WATCH ITEM (24 historical Python occurrences, 14 confirmed in MT4) - like Night V5, this data is available from day one, no live warm-up needed \u00b7 v1.12 NIGHT V7: a 6th, independent night trigger (only fires when the five night trades above do not - never more than one a night), no weekday restriction, on the materials sector (XLB) being relatively weak vs SPY (252-day percentile of the XLB/SPY ratio level <= 0.30) combined with the communications-services sector (XLC) rallying sharply vs SPY (252-day percentile of the 10-day % change in the XLC/SPY ratio >= 0.85): BUY 6:01 pm New York, stop 1 x range, close 10:00 am New York - same mechanics as the other night trades. WATCH ITEM (93 historical Python occurrences, the biggest sample of any night trigger this project; 78 confirmed in MT4) - like Night V5/V6, this data is available from day one, no live warm-up needed",
    "what_note": "Tracks whether live S&P signals do as well as the v1.12 MT4 test (500109 + Night V3 + Night V4 + Night V5 + Night V6 + Night V7). Decision after about 3 months.",
    "cost_note": "Results are index points per trade after 0.8 points of cost (Capital.com spread + slippage).",
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
-   "message": "S&P paper update failed at 3:18 am Dubai (FeedError: price bars missing between 2:30 am-2:35 am Dubai) \u2014 shows the last good update; retries every minute.",
-   "price": 7327.4,
-   "change": -1.4,
+   "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
+   "price": 7325.6,
+   "change": -3.2,
    "entries": [],
    "spark": [
     [
@@ -5753,10 +5753,17 @@
     ],
     [
      "3:10 am",
-     7327.4,
+     7326.4,
      7329.7,
      7329.9,
-     7327.4
+     7325.0
+    ],
+    [
+     "3:15 am",
+     7325.6,
+     7326.6,
+     7327.1,
+     7324.7
     ]
    ],
    "journal": {
@@ -8782,7 +8789,7 @@
      "final": true
     }
    ],
-   "feed_error": true,
+   "feed_error": false,
    "picks_stale": false,
    "epic": "US500",
    "close_at": "12:30 am",
@@ -8818,8 +8825,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27510.7,
-   "change": -29.0,
+   "price": 27507.9,
+   "change": -31.8,
    "entries": [],
    "spark": [
     [
@@ -8922,10 +8929,10 @@
     ],
     [
      "3:15 am",
-     27510.7,
+     27507.9,
      27513.8,
      27519.2,
-     27507.1
+     27504.2
     ]
    ],
    "journal": {
@@ -10439,7 +10446,7 @@
     "note": "Big Up Continuation (2026-12-17): hit stop, -235.4 pts."
    },
    "down3": {
-    "live": -26.3,
+    "live": -29.1,
     "tag": "N741",
     "proof": "MT4 (his run, 2018.01.02-2026.10.30, spread 18): pick (to 2021) 36 trades, avgR +0.218, 64% hit target, 64% closed in profit; judge (2022 on) 115 trades, avgR +0.061, 55% hit target, 56% closed in profit",
     "forward": {
@@ -10482,7 +10489,7 @@
     "stop": 27293.7,
     "target": 27780.3,
     "r": 243.29,
-    "live_pts": -26.3,
+    "live_pts": -29.1,
     "note": "NDX-vs-WTI Continuation (LIVE): long from 2026-12-30 22:59:00, stop 27293.7 / target 27780.3 (R=243.29), force-closes at the next trading day's RTH close if neither hits first."
    }
   },
@@ -10625,7 +10632,7 @@
      1.26992,
      1.27001,
      1.27001,
-     1.26991
+     1.26988
     ]
    ],
    "journal": {
@@ -13493,7 +13500,7 @@
     "source": "MT4 BRENT_WED_HOL_v118.mq4 (md5 133efd7d6bab7f1c8b835d3a46128c57), his run 4 Dec 2026. y1 = 2018-21, y2 = 2022-26. My Python replay of the desk port on his M1 file (not MT4): GF 102 closed trades +$10,785 (2018-21 +$2,566 / 2022-26 +$8,219), W5 103 closed +$4,483."
    },
    "state": "none",
-   "message": "Brent paper update failed at 3:18 am Dubai (FeedError: newest closed price bar (2:59 am Dubai) is 18 min old) \u2014 shows the last good update; retries every minute. (If this persists, the Capital.com epic 'OIL_BRENT' may be wrong - tell the Trading Dashboard chat.)",
+   "message": "Brent paper update failed at 3:20 am Dubai (FeedError: newest closed price bar (2:59 am Dubai) is 20 min old) \u2014 shows the last good update; retries every minute. (If this persists, the Capital.com epic 'OIL_BRENT' may be wrong - tell the Trading Dashboard chat.)",
    "price": 85.31,
    "change": -0.01,
    "entries": [],
