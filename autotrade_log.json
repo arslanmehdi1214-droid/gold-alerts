@@ -1,19 +1,5 @@
 [
  {
-  "action": "OPEN BUY rest",
-  "detail": "US100|2026-12-14|6:31 pm|BUY|REV H2 round $400 break, close beyond, then retest -> follow, from 1pm size 0.034 at 26450.2 stop 26103.5 | trade risk 49.0 AED",
-  "market": "US100",
-  "ok": true,
-  "t": "Mon 14 Dec 6:32 PM"
- },
- {
-  "action": "OPEN BUY rest",
-  "detail": "US500|2026-12-14|6:32 pm|BUY|Nasdaq signal copied size 0.14 at 7087.9 stop 6997.1 | trade risk 49.77 AED",
-  "market": "US500",
-  "ok": true,
-  "t": "Mon 14 Dec 6:33 PM"
- },
- {
   "action": "part closed on demo",
   "detail": "US100|2026-12-14|6:31 pm|BUY|REV H2 round $400 break, close beyond, then retest -> follow, from 1pm",
   "market": "US100",
@@ -2798,5 +2784,19 @@
   "market": "USDJPY",
   "ok": true,
   "t": "Wed 30 Dec 3:06 AM"
+ },
+ {
+  "action": "OPEN BUY part",
+  "detail": "USDJPY|2026-12-30|8:00 am|BUY|Heikin-Ashi 7am size 1400.0 at 162.76 stop 162.223 target 163.021 | trade risk 16.49 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Wed 30 Dec 8:01 AM"
+ },
+ {
+  "action": "target moved to fill + desk distance",
+  "detail": "USDJPY|2026-12-30|8:00 am|BUY|Heikin-Ashi 7am 163.021 -> 163.036 ",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Wed 30 Dec 8:01 AM"
  }
 ]
