@@ -1,5 +1,5 @@
 {
- "updated": "Thu 31 Dec \u00b7 5:23 am",
+ "updated": "Thu 31 Dec \u00b7 5:24 am",
  "source": "Capital.com",
  "markets": {
   "GOLD": {
@@ -13,9 +13,9 @@
    "feed_error": false,
    "state": "waiting",
    "message": "Waiting for the first signal (signals can come until 9:00 pm Dubai).",
-   "price": 3522.65,
+   "price": 3523.11,
    "close_at": "12:50 am",
-   "change": -4.33,
+   "change": -3.87,
    "size": 0.1,
    "datr": 80.9,
    "open_now": 0,
@@ -219,7 +219,7 @@
     ],
     [
      "5:20 am",
-     3522.65,
+     3523.11,
      3518.29,
      3523.53,
      3518.27
@@ -1831,8 +1831,8 @@
    "net_label": "Net R / $ at $100 risk (v1.08 sizes)",
    "state": "buy",
    "message": "PAPER BUY day now. The 7am Heikin-Ashi trade closes whole at its tiny target; other trades close half at the \u00bd level, then the rest's stop moves to the entry. A quiet breakout the other way closes open trades and switches the side (once a day). Everything closes at the 8:00 pm Dubai close.",
-   "price": 162.269,
-   "change_pips": -13.6,
+   "price": 162.223,
+   "change_pips": -18.2,
    "atr_pips": 68.0,
    "entries": [
     {
@@ -1852,15 +1852,15 @@
      "size": "full",
      "quiet": true,
      "first": true,
-     "status": "open",
-     "exit": null,
-     "exit_time": null,
-     "pips": null,
-     "usd": null,
-     "r": null,
-     "r_sized": null,
-     "usd_risk": null,
-     "r_now": -0.8585,
+     "status": "stopped",
+     "exit": 162.235,
+     "exit_time": "5:23 am",
+     "pips": -18.0,
+     "usd": -11.08,
+     "r": -1.0588,
+     "r_sized": -1.059,
+     "usd_risk": -105.9,
+     "r_now": -1.0588,
      "rwf": null,
      "spread": 1.0
     }
@@ -2057,10 +2057,10 @@
     ],
     [
      "5:20 am",
-     162.269,
+     162.223,
      162.293,
      162.304,
-     162.266
+     162.214
     ]
    ],
    "journal": {
@@ -2071,15 +2071,15 @@
     "direction": 36.4,
     "days": 88.9,
     "perday": 2.56,
-    "closed": 22,
-    "win": 36.4,
-    "pf": 0.26,
-    "pf_pips": 0.28,
-    "net_pips": -76.9,
-    "net_usd": -47.36,
+    "closed": 23,
+    "win": 34.8,
+    "pf": 0.21,
+    "pf_pips": 0.24,
+    "net_pips": -94.9,
+    "net_usd": -58.44,
     "rules": "v1.08",
-    "net_r": -3.34,
-    "net_usd_risk": -334.4,
+    "net_r": -4.4,
+    "net_usd_risk": -440.3,
     "green": 22.2
    },
    "jdays": [
@@ -2106,15 +2106,15 @@
        "size": "full",
        "quiet": true,
        "first": true,
-       "status": "open",
-       "exit": null,
-       "exit_time": null,
-       "pips": null,
-       "usd": null,
-       "r": null,
-       "r_sized": null,
-       "usd_risk": null,
-       "r_now": -0.8585,
+       "status": "stopped",
+       "exit": 162.235,
+       "exit_time": "5:23 am",
+       "pips": -18.0,
+       "usd": -11.08,
+       "r": -1.0588,
+       "r_sized": -1.059,
+       "usd_risk": -105.9,
+       "r_now": -1.0588,
        "rwf": null,
        "spread": 1.0
       }
@@ -4824,8 +4824,8 @@
    "net_label": "Net $ per barrel (v1.21)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 78.277,
-   "change": 1.1,
+   "price": 78.317,
+   "change": 1.14,
    "entries": [],
    "spark": [
     [
@@ -5026,10 +5026,10 @@
     ],
     [
      "5:20 am",
-     78.28,
+     78.32,
      78.42,
      78.47,
-     78.24
+     78.23
     ]
    ],
    "journal": {
@@ -6181,8 +6181,8 @@
    "net_label": "Net points (v1.12 rules)",
    "state": "waiting",
    "message": "Waiting for the first day signal (from 6:40 pm Dubai: 9:40 am New York move, Nasdaq signals; earlier: yesterday high/low sweep). (Night-trade check: Cboe data not available - HTTPError: 403 Client Error: Forbidden for url: https://cdn-api.cboe.com/api/global/delayed_quotes/quotes/_VIX..)",
-   "price": 7327.6,
-   "change": -1.2,
+   "price": 7327.1,
+   "change": -1.7,
    "entries": [],
    "spark": [
     [
@@ -6460,7 +6460,7 @@
     ],
     [
      "5:20 am",
-     7327.6,
+     7327.1,
      7327.0,
      7329.2,
      7326.7
@@ -9525,8 +9525,8 @@
    "net_label": "Net points (v1.02 rules)",
    "state": "waiting",
    "message": "Waiting for the first signal.",
-   "price": 27543.7,
-   "change": 4.0,
+   "price": 27540.1,
+   "change": 0.4,
    "entries": [],
    "spark": [
     [
@@ -9804,7 +9804,7 @@
     ],
     [
      "5:20 am",
-     27543.7,
+     27540.1,
      27542.0,
      27555.0,
      27538.1
@@ -11321,7 +11321,7 @@
     "note": "Big Up Continuation (2026-12-17): hit stop, -235.4 pts."
    },
    "down3": {
-    "live": 6.7,
+    "live": 3.1,
     "tag": "N741",
     "proof": "MT4 (his run, 2018.01.02-2026.10.30, spread 18): pick (to 2021) 36 trades, avgR +0.218, 64% hit target, 64% closed in profit; judge (2022 on) 115 trades, avgR +0.061, 55% hit target, 56% closed in profit",
     "forward": {
@@ -11364,7 +11364,7 @@
     "stop": 27293.7,
     "target": 27780.3,
     "r": 243.29,
-    "live_pts": 6.7,
+    "live_pts": 3.1,
     "note": "NDX-vs-WTI Continuation (LIVE): long from 2026-12-30 22:59:00, stop 27293.7 / target 27780.3 (R=243.29), force-closes at the next trading day's RTH close if neither hits first."
    }
   },
@@ -11400,8 +11400,8 @@
    "regime": 0.388,
    "gap": null,
    "message": "Today is a BUY day (hedge funds crowded). Two trades open at 12:00 pm Dubai (10:00 broker): the main trade + a SECOND trade (same side, small target 0.2 x stop). CALM market: at 10:00 the side can switch if GBP runs away from EUR overnight, or by the v1.12 price vote; no target; stop moves to entry + 5 pips once +0.25 x stop in profit.",
-   "price": 1.26997,
-   "change": -4e-05,
+   "price": 1.26991,
+   "change": -0.0001,
    "entries": [],
    "spark": [
     [
@@ -11679,10 +11679,10 @@
     ],
     [
      "5:20 am",
-     1.26997,
+     1.26991,
      1.27018,
      1.27022,
-     1.26997
+     1.26987
     ]
    ],
    "journal": {
@@ -14551,8 +14551,8 @@
    },
    "state": "none",
    "message": "No Brent signal today (not a Wednesday, US-holiday day-after, UK bank holiday, pre-holiday day, or 20-day range break).",
-   "price": 86.53,
-   "change": 1.21,
+   "price": 86.58,
+   "change": 1.26,
    "entries": [],
    "spark": [
     [
@@ -14669,7 +14669,7 @@
     ],
     [
      "5:20 am",
-     86.53,
+     86.58,
      86.63,
      86.7,
      86.48
