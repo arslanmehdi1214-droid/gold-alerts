@@ -1,16 +1,16 @@
 {
- "balance": 1796.78,
+ "balance": 1796.61,
  "balance_ccy": "AED",
  "calendar": {},
  "day": {
   "date": "2026-12-31",
-  "pl": 51.07,
+  "pl": 50.73,
   "start_balance": 1781.15,
   "start_equity": 1781.15,
   "stopped": false
  },
- "open_positions": 4,
- "open_risk_aed": 197.21,
+ "open_positions": 3,
+ "open_risk_aed": 148.47,
  "risk_usd": 13.614703880190607,
  "trades": {
   "BRENT|2026-12-28|1:00 pm|SELL|Rule B \u00b7 day after US holiday": {
@@ -90,16 +90,17 @@
    "part_x": 0.0,
    "px_adj": 0.04,
    "rest": {
+    "closed_by": "desk: exit",
     "id": "00000000-7e22-1a10-0495-7fc60004511e",
     "level": 89.785,
-    "open": true,
+    "open": false,
     "size": 2.4,
     "tp": null
    },
    "risk_aed": 48.74,
    "risk_usd": 13.61,
    "side": "SELL",
-   "state": "open",
+   "state": "closed",
    "stop": 95.31
   },
   "GBPUSD|2026-12-28|12:00 pm|BUY|Layer 1 \u00b7 hedge funds crowded": {
