@@ -1,19 +1,5 @@
 [
  {
-  "action": "rest closed on demo",
-  "detail": "US100|2026-12-16|2:06 pm|BUY|REV H2 round $400 break, close beyond, then retest -> follow, from 1pm",
-  "market": "US100",
-  "ok": true,
-  "t": "Wed 16 Dec 6:46 PM"
- },
- {
-  "action": "close part",
-  "detail": "USDJPY|2026-12-16|8:00 am|BUY|Heikin-Ashi 7am (desk: close_now) ",
-  "market": "USDJPY",
-  "ok": true,
-  "t": "Wed 16 Dec 8:00 PM"
- },
- {
   "action": "close part",
   "detail": "USDJPY|2026-12-16|9:00 am|BUY|HAM (Heikin-Ashi, 2nd hour) (desk: close_now) ",
   "market": "USDJPY",
@@ -2798,5 +2784,19 @@
   "market": "BRENT",
   "ok": true,
   "t": "Thu 31 Dec 9:01 PM"
+ },
+ {
+  "action": "OPEN SELL part",
+  "detail": "US100|2026-12-31|9:42 pm|SELL|US+10 H16 price crosses month open after 7am follow size 0.003 at 27028.7 stop 27210.9 target 26953.9 | trade risk 16.36 AED",
+  "market": "US100",
+  "ok": true,
+  "t": "Thu 31 Dec 9:43 PM"
+ },
+ {
+  "action": "OPEN SELL rest",
+  "detail": "US100|2026-12-31|9:42 pm|SELL|US+10 H16 price crosses month open after 7am follow size 0.023 at 27028.7 stop 27210.9 | trade risk 16.36 AED",
+  "market": "US100",
+  "ok": true,
+  "t": "Thu 31 Dec 9:43 PM"
  }
 ]

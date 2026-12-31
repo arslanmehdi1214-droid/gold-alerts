@@ -1,16 +1,16 @@
 {
- "balance": 1797.65,
+ "balance": 1797.87,
  "balance_ccy": "AED",
  "calendar": {},
  "day": {
   "date": "2026-12-31",
-  "pl": 54.13,
+  "pl": 54.57,
   "start_balance": 1781.15,
   "start_equity": 1781.15,
   "stopped": false
  },
- "open_positions": 3,
- "open_risk_aed": 148.47,
+ "open_positions": 5,
+ "open_risk_aed": 164.83,
  "risk_usd": 13.614703880190607,
  "trades": {
   "BRENT|2026-12-28|1:00 pm|SELL|Rule B \u00b7 day after US holiday": {
@@ -641,6 +641,33 @@
    "side": "BUY",
    "state": "closed",
    "stop": 27128.7
+  },
+  "US100|2026-12-31|9:42 pm|SELL|US+10 H16 price crosses month open after 7am follow": {
+   "desk_price": 27039.6,
+   "market": "US100",
+   "opened_at": "Thu 31 Dec 9:43 PM",
+   "overnight": false,
+   "part": {
+    "id": "00000000-7e24-245f-0495-7fc60004511e",
+    "level": 27028.7,
+    "open": true,
+    "size": 0.003,
+    "tp": 26953.9
+   },
+   "part_x": 0.15,
+   "px_adj": 0.0,
+   "rest": {
+    "id": "00000000-7e24-2472-0495-7fc60004511e",
+    "level": 27028.7,
+    "open": true,
+    "size": 0.023,
+    "tp": null
+   },
+   "risk_aed": 16.36,
+   "risk_usd": 4.54,
+   "side": "SELL",
+   "state": "open",
+   "stop": 27210.9
   },
   "US500|2026-12-28|6:40 pm|SELL|S&P 9:40 am New York opening move": {
    "desk_price": 7386.0,
