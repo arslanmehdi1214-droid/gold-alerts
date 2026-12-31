@@ -1,26 +1,5 @@
 [
  {
-  "action": "stop moved",
-  "detail": "USDJPY|2026-12-16|12:03 pm|BUY|Week-so-far break to 162.146 (stop to entry: each position at its own fill price)",
-  "market": "USDJPY",
-  "ok": true,
-  "t": "Wed 16 Dec 12:11 PM"
- },
- {
-  "action": "close rest",
-  "detail": "USDJPY|2026-12-16|12:03 pm|BUY|Week-so-far break (desk: be) ",
-  "market": "USDJPY",
-  "ok": true,
-  "t": "Wed 16 Dec 12:14 PM"
- },
- {
-  "action": "OPEN BUY part",
-  "detail": "US100|2026-12-16|2:06 pm|BUY|REV H2 round $400 break, close beyond, then retest -> follow, from 1pm size 0.012 at 26006.4 stop 25731.0 target 26137.2 | trade risk 49.4 AED",
-  "market": "US100",
-  "ok": true,
-  "t": "Wed 16 Dec 2:07 PM"
- },
- {
   "action": "OPEN BUY rest",
   "detail": "US100|2026-12-16|2:06 pm|BUY|REV H2 round $400 break, close beyond, then retest -> follow, from 1pm size 0.038 at 26006.8 stop 25731.0 | trade risk 49.4 AED",
   "market": "US100",
@@ -2798,5 +2777,26 @@
   "market": "US100",
   "ok": true,
   "t": "Thu 31 Dec 4:20 PM"
+ },
+ {
+  "action": "sized down (free margin)",
+  "detail": "USDJPY|2026-12-31|5:01 pm|BUY|Squeeze 4pm: sized down to fit free margin: full size needs 1591.4 AED, 1625.8 AED free (leverage 30) | trade risk now 45.32 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Thu 31 Dec 5:02 PM"
+ },
+ {
+  "action": "OPEN BUY part",
+  "detail": "USDJPY|2026-12-31|5:01 pm|BUY|Squeeze 4pm size 3500.0 at 162.581 stop 162.399 target 162.651 | trade risk 45.32 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Thu 31 Dec 5:02 PM"
+ },
+ {
+  "action": "OPEN BUY rest",
+  "detail": "USDJPY|2026-12-31|5:01 pm|BUY|Squeeze 4pm size 8300.0 at 162.582 stop 162.399 | trade risk 45.32 AED",
+  "market": "USDJPY",
+  "ok": true,
+  "t": "Thu 31 Dec 5:02 PM"
  }
 ]
