@@ -1,16 +1,16 @@
 {
- "balance": 1763.29,
+ "balance": 1758.39,
  "balance_ccy": "AED",
  "calendar": {},
  "day": {
   "date": "2026-12-31",
-  "pl": -9.35,
+  "pl": -19.15,
   "start_balance": 1781.15,
   "start_equity": 1781.15,
   "stopped": false
  },
- "open_positions": 2,
- "open_risk_aed": 98.65,
+ "open_positions": 0,
+ "open_risk_aed": 0,
  "risk_usd": 13.614703880190607,
  "trades": {
   "BRENT|2026-12-28|1:00 pm|SELL|Rule B \u00b7 day after US holiday": {
@@ -369,16 +369,17 @@
    "part_x": 0.0,
    "px_adj": 0.0,
    "rest": {
+    "closed_by": "desk: close_now",
     "id": "00000000-7de1-9ef2-0495-7fc60004511e",
     "level": 3555.31,
-    "open": true,
+    "open": false,
     "size": 0.33,
     "tp": null
    },
    "risk_aed": 49.02,
    "risk_usd": 13.61,
    "side": "BUY",
-   "state": "open",
+   "state": "closed",
    "stop": 3515.16
   },
   "GOLD|2026-12-31|6:09 pm|BUY|N6 bigrange": {
@@ -389,16 +390,17 @@
    "part_x": 0.0,
    "px_adj": 0.0,
    "rest": {
+    "closed_by": "desk: close_now",
     "id": "00000000-7e21-11a6-0495-7fc60004511e",
     "level": 3584.59,
-    "open": true,
+    "open": false,
     "size": 0.33,
     "tp": null
    },
    "risk_aed": 49.63,
    "risk_usd": 13.61,
    "side": "BUY",
-   "state": "open",
+   "state": "closed",
    "stop": 3538.81
   },
   "OIL|2026-12-29|5:00 am|BUY|Last week's high/low": {
