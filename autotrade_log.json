@@ -1,12 +1,5 @@
 [
  {
-  "action": "OPEN BUY part",
-  "detail": "USDJPY|2026-12-17|9:00 am|BUY|HAM (Heikin-Ashi, 2nd hour) size 1200.0 at 162.095 stop 161.514 target 162.401 | trade risk 15.8 AED",
-  "market": "USDJPY",
-  "ok": true,
-  "t": "Thu 17 Dec 9:01 AM"
- },
- {
   "action": "OPEN BUY rest",
   "detail": "GBPUSD|2026-12-17|12:00 pm|BUY|Layer 1 \u00b7 hedge funds crowded size 1700.0 at 1.27629 stop 1.26858 | trade risk 47.89 AED",
   "market": "GBPUSD",
@@ -2798,5 +2791,12 @@
   "market": "US100",
   "ok": false,
   "t": "Fri 1 Jan 1:00 AM"
+ },
+ {
+  "action": "error",
+  "detail": "HTTPError: 429 Client Error:  for url: https://demo-api-capital.backend-capital.com/api/v1/session",
+  "market": "ALL",
+  "ok": false,
+  "t": "Sat 2 Jan 12:43 PM"
  }
 ]
